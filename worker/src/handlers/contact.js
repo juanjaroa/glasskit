@@ -112,6 +112,27 @@ export async function handleContactForm(request, env, ctx) {
 			});
 		}
 
+		if (trimmedName.length > 100) {
+			return new Response(JSON.stringify({ error: 'Name is too long (max 100 characters)' }), {
+				status: 400,
+				headers: { 'Content-Type': 'application/json', ...getCorsHeaders(origin) },
+			});
+		}
+
+		if (trimmedEmail.length > 254) {
+			return new Response(JSON.stringify({ error: 'Email is too long (max 254 characters)' }), {
+				status: 400,
+				headers: { 'Content-Type': 'application/json', ...getCorsHeaders(origin) },
+			});
+		}
+
+		if (trimmedMessage.length > 1000) {
+			return new Response(JSON.stringify({ error: 'Message is too long (max 1000 characters)' }), {
+				status: 400,
+				headers: { 'Content-Type': 'application/json', ...getCorsHeaders(origin) },
+			});
+		}
+
 		const safeName = escapeHTML(trimmedName);
 		const safeEmail = escapeHTML(trimmedEmail);
 		const safeMessage = escapeHTML(trimmedMessage);
