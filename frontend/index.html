@@ -97,7 +97,7 @@
                             </a>
                         </li>
                         <li>
-                            <a href="#" class="see-resume" title="Curriculum Vitae" rel="noopener noreferrer">
+                            <a href="#" class="see-resume" data-modal-open="modal" title="Curriculum Vitae" rel="noopener noreferrer">
                                 <i class="icon-file-word" /></i>
                             </a>
                         </li>
@@ -406,20 +406,7 @@ function hello() {
 
         </div>
     </dialog>
-    <script>
-        const modal = document.getElementById('modal');
-        const resumeBtn = document.querySelector('.see-resume');
-        const closeBtn = modal.querySelector('.close-btn');
-
-        resumeBtn.addEventListener('click', () => {
-            modal.showModal();
-        });
-
-        closeBtn.addEventListener('click', () => {
-            modal.close();
-        });
-    </script>
-
+    <script type="module" src="js/ui/modal.js"></script>
     <script type="module" src="js/ui/theme-toggle.js"></script>
     <script type="module" src="js/ui/menu-toggle.js"></script>
     <script type="module" src="js/ui/scroll-controls.js"></script>
