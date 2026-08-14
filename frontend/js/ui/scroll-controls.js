@@ -3,7 +3,6 @@ const scrollPrevButton = document.querySelector(".scroll-prev");
 let viewportMainContent = document.querySelector("main > .content-wrapper");
 
 scrollNextButton.addEventListener("click", () => {
-  console.log("Scroll next clicked");
   if (!viewportMainContent) {
     viewportMainContent = document.querySelector("main > .content-wrapper");
   }

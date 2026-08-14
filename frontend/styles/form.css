@@ -5,10 +5,7 @@ form {
   border-radius: 0.5rem 1.5rem 0.5rem 1.5rem;
   width: 100%;
   max-width: 500px;
-  display: block;
-    margin: 0 auto;
-  /* border: 2px solid var(--surface-color); */
-  /* background: var(--surface-light-color); */
+  margin: 0 auto;
 }
 input,
 textarea {
@@ -55,16 +52,12 @@ textarea {
     box-shadow: 0 0 0px 1000px var(--form-surface) inset !important;
     outline: 3px solid var(--form-accent) !important;
     &:placeholder-shown {
-      
       color: var(--accent-color) !important;
     }
-    &:valid {
-      /*outline: 3px solid var(--form-success);*/
+    &:not(:placeholder-shown):invalid {
+      outline: 3px solid var(--form-error);
+      color: var(--form-error);
     }
-  }
-  &:focus &:focus:not(:placeholder-shown):invalid {
-    outline: 3px solid var(--form-error);
-    color: var(--form-error);
   }
   &:not(:placeholder-shown):invalid {
     outline: 3px solid var(--form-error);

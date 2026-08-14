@@ -106,7 +106,7 @@ export async function handleContactForm(request, env, ctx) {
 			trimmedMessage.length < 10 ||
 			!EMAIL_REGEX.test(trimmedEmail)
 		) {
-			return new Response(JSON.stringify({ error: 'Todos los campos son requeridos' }), {
+			return new Response(JSON.stringify({ error: 'All fields are required' }), {
 				status: 400,
 				headers: { 'Content-Type': 'application/json', ...getCorsHeaders(origin) },
 			});
