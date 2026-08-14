@@ -396,9 +396,9 @@ function hello() {
                 <button class="close-btn">✕</button>
             </header>
 
-            <main class="modal-body">
-                <iframe src="/api/cv" width="100%" height="500px"></iframe>
-            </main>
+            <div class="modal-body">
+                <iframe data-src="/api/cv" width="100%" height="500" loading="lazy"></iframe>
+            </div>
 
             <footer class="modal-footer">
                 <a href="/api/cv" download class="regular-btn">Download PDF</a>
