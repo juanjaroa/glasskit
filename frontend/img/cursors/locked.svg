@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <!-- Arrow + tiny lock (hotspot: arrow tip at 2 2) -->
+  <path d="M2 2 L2 17.3 L5.9 13.7 L8.5 19.5 L10.8 18.5 L8.3 12.8 L13.4 12.8 Z" fill="#1a1a1a" stroke="#ffffff" stroke-width="1.25" stroke-linejoin="round"/>
+  <!-- shackle: white halo + dark stroke -->
+  <path d="M16.6 18.2 v-1.6 a2.4 2.4 0 0 1 4.8 0 v1.6" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M16.6 18.2 v-1.6 a2.4 2.4 0 0 1 4.8 0 v1.6" fill="none" stroke="#1a1a1a" stroke-width="1.4" stroke-linecap="round"/>
+  <!-- body + keyhole -->
+  <rect x="15.3" y="18" width="7.4" height="6.2" rx="1.6" fill="#1a1a1a" stroke="#ffffff" stroke-width="1.25"/>
+  <circle cx="19" cy="21.1" r="0.8" fill="#ffffff"/>
+</svg>

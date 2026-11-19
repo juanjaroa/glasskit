@@ -33,8 +33,8 @@
   }
   @media (max-width: 900px) {
     height: initial;
+    /* header is position: fixed here, no grid row for it */
     grid-template-areas:
-      "header header"
       "aside aside"
       "main main";
     grid-template-columns: auto 1fr;
@@ -94,19 +94,24 @@
     display: flex;
     align-items: center;
     justify-content: end;
-    padding: 1rem 2rem;
+    padding: 1rem clamp(1rem, 2.5cqi, 2rem);
     /* width: max-content; */
     max-width: 100%;
     justify-self: end;
     align-self: start;
-    gap: 2rem;
+    gap: clamp(0.75rem, 2.5cqi, 2rem);
     z-index: 999;
     position: relative;
 
     @media (max-width: 900px) {
       position: fixed;
       top: 1rem;
+      right: 1rem;
       min-width: initial;
+      /* fullscreen menu (styles.css): this file loads later, so restore the full inset here */
+      &.menu-open {
+        inset: 0;
+      }
     }
 
     & > * {
@@ -178,24 +183,104 @@
   }
 
   main {
+    /* Horizontal space between the card edge and the content.
+       Applied as padding (not inset) on .content-wrapper, so the scroll
+       box spans the full card width and full-bleed blocks (e.g. the
+       Projects band) can reach the card edges. Text position is unchanged. */
+    --content-inline: clamp(1rem, 5vw, 3rem);
+    /* Vertical space at the top/bottom of the scroll area (desktop) */
+    --content-block: clamp(1rem, 5vw, 3rem);
+    /* Vertical space between sections (Projects keeps the tighter one) */
+    --section-gap: clamp(4.5rem, 9vw, 7rem);
+    --section-gap-tight: clamp(3rem, 6vw, 5rem);
+    /* Where a section's number lands after an anchor jump: the Projects
+       band's top padding, so every section aligns the same way */
+    --section-anchor: clamp(2.5rem, 6vw, 4rem);
     @media (max-width: 900px) {
+      --content-inline: clamp(0.5rem, 5vw, 2rem);
+      /* a bit more room so the anchor offset never reveals the previous section */
+      --section-gap: clamp(5.5rem, 14vw, 7rem);
       height: initial;
-      padding: clamp(0.5rem, 5vw, 2rem);
+      padding-block: clamp(0.5rem, 5vw, 2rem);
     }
     grid-area: main;
     position: relative;
 
+    /* Desktop: the scroll area fills the whole card (inset: 0); the space
+       around the content is padding, so at rest everything sits where it
+       always did. Instead of a hard cut, content fades out over the top and
+       bottom --content-block while scrolling (mask layer 1). Layer 2 keeps
+       the scrollbar lane on the right fully visible. */
     .content-wrapper {
       position: absolute;
       max-height: 100%;
-      inset: clamp(1rem, 5vw, 3rem);
+      inset: 0;
+      padding-block: var(--content-block);
+      padding-inline: var(--content-inline);
       overflow: auto;
+      /* Fade lengths per edge (registered with @property at the end of this
+         file, so they can transition). js/ui/edge-fade.js turns an edge's
+         fade off while a [data-edge-flush] block fully covers it. */
+      /* Fade zone height: taller than the padding for a softer, wider fade.
+         At rest nothing visible is affected (the intro title starts ~80px
+         from the top and the content ends ~88px from the bottom). */
+      --fade-size: calc(var(--content-block) * 1.6);
+      --fade-top: var(--fade-size);
+      --fade-bottom: var(--fade-size);
+      &[data-fade-top="off"] {
+        --fade-top: 0px;
+      }
+      &[data-fade-bottom="off"] {
+        --fade-bottom: 0px;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        transition:
+          --fade-top 0.35s ease,
+          --fade-bottom 0.35s ease;
+      }
+
+      /* Layer 1: eased (smoothstep) alpha ramp instead of a linear one,
+         so the fade has no visible edge where it ends. */
+      mask-image:
+        linear-gradient(
+          to bottom,
+          rgba(0, 0, 0, 0) 0,
+          rgba(0, 0, 0, 0.028) calc(var(--fade-top) * 0.1),
+          rgba(0, 0, 0, 0.104) calc(var(--fade-top) * 0.2),
+          rgba(0, 0, 0, 0.216) calc(var(--fade-top) * 0.3),
+          rgba(0, 0, 0, 0.352) calc(var(--fade-top) * 0.4),
+          rgba(0, 0, 0, 0.5) calc(var(--fade-top) * 0.5),
+          rgba(0, 0, 0, 0.648) calc(var(--fade-top) * 0.6),
+          rgba(0, 0, 0, 0.784) calc(var(--fade-top) * 0.7),
+          rgba(0, 0, 0, 0.896) calc(var(--fade-top) * 0.8),
+          rgba(0, 0, 0, 0.972) calc(var(--fade-top) * 0.9),
+          #000 var(--fade-top),
+          #000 calc(100% - var(--fade-bottom)),
+          rgba(0, 0, 0, 0.972) calc(100% - var(--fade-bottom) * 0.9),
+          rgba(0, 0, 0, 0.896) calc(100% - var(--fade-bottom) * 0.8),
+          rgba(0, 0, 0, 0.784) calc(100% - var(--fade-bottom) * 0.7),
+          rgba(0, 0, 0, 0.648) calc(100% - var(--fade-bottom) * 0.6),
+          rgba(0, 0, 0, 0.5) calc(100% - var(--fade-bottom) * 0.5),
+          rgba(0, 0, 0, 0.352) calc(100% - var(--fade-bottom) * 0.4),
+          rgba(0, 0, 0, 0.216) calc(100% - var(--fade-bottom) * 0.3),
+          rgba(0, 0, 0, 0.104) calc(100% - var(--fade-bottom) * 0.2),
+          rgba(0, 0, 0, 0.028) calc(100% - var(--fade-bottom) * 0.1),
+          rgba(0, 0, 0, 0) 100%
+        ),
+        linear-gradient(#000, #000);
+      /* --scrollbar-w: real scrollbar width, measured in js/ui/edge-fade.js
+         (0 with overlay scrollbars: macOS, mobile) */
+      mask-size: 100% 100%, var(--scrollbar-w, 0px) 100%;
+      mask-position: 0 0, 100% 0;
+      mask-repeat: no-repeat;
       > div {
         scroll-behavior: smooth;
       }
       @media (max-width: 900px) {
         position: relative;
         inset: initial;
+        padding-block: 0;
+        mask-image: none;
         > div {
           /* overflow: clip; */
         }
@@ -205,58 +290,1130 @@
       }
     }
     section {
-      margin-bottom: 3rem;
+      margin-bottom: var(--section-gap);
+      /* the Projects band has its own padding: keep its original spacing */
+      &.projects-band,
+      &:has(+ .projects-band) {
+        margin-bottom: var(--section-gap-tight);
+      }
       &:last-child {
         margin-bottom: 0;
       }
     }
   }
+}
+
+/* =========================================================
+   CONTENT SCOPE
+   Everything below is shared by the page (.layout) and the visual
+   kit dialog (.kit-popup): same classes, same specificity, no copies.
+========================================================= */
+:is(.layout, .kit-popup) {
+
+  /* =========================
+     CONTENT STRUCTURE
+  ========================= */
+
+  .content-wrapper {
+    counter-reset: section;
+
+    p,
+    ul,
+    ol,
+    blockquote {
+      max-inline-size: var(--measure);
+    }
+
+    /* No container-type here: it implies style containment,
+       which would scope the section counter inside each section. */
+    /* Anchor offset (--section-anchor, set on main). Projects lands flush
+       with the top edge: its band turns the fade off (js/ui/edge-fade.js)
+       and its top padding (same token) places the number; the other
+       sections get that same distance as scroll margin, so all align. */
+    > section {
+      scroll-margin-top: var(--section-anchor);
+      &.projects-band {
+        scroll-margin-top: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      scroll-behavior: smooth;
+    }
+  }
+
   section {
-    > p.lead {
-      margin-left: 1em;
+    /* Intro / hero */
+    &.hero {
+      /* name scales with the glass card, not the viewport.
+         Safe here: the hero has no numbered h2 (see .content-wrapper note) */
+      container-type: inline-size;
+      padding-block: clamp(0.5rem, 3vw, 2rem) clamp(0.5rem, 2vw, 1rem);
+      /* Desktop: the scroll area has a fixed height (.content-wrapper is
+         absolute, inset 0), so 100% = its visible content box. The intro
+         fills it, content centered, and "Sobre mí" only appears on scroll. */
+      @media (min-width: 901px) {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-height: 100%;
+        padding-block: 0;
+      }
+      > .lead {
+        max-inline-size: 48ch;
+        margin-bottom: 1.75rem;
+      }
     }
+
+    /* Section header with automatic numbering */
     > h2 {
-      padding-bottom: 0.25em;
-      border-bottom: 1px solid var(--surface-color);
+      counter-increment: section;
+      position: relative;
+      padding-bottom: 0.6em;
+      margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+      border-bottom: 1px solid var(--line-color);
+      &::before {
+        content: counter(section, decimal-leading-zero);
+        display: block;
+        margin-bottom: 0.6em;
+        font-family: var(--font-body);
+        font-size: var(--fs-8);
+        font-weight: 400;
+        letter-spacing: 0;
+        font-variant-numeric: tabular-nums;
+        color: var(--text-muted);
+      }
     }
+
     article {
-      margin-top: clamp(.5rem, 5vw, 1.5rem);
-      margin-bottom: clamp(.5rem, 5vw, 2.5rem);
+      margin-block: 0 clamp(2rem, 5vw, 3rem);
       &:last-child {
         margin-bottom: 0;
-      }
-      &:first-of-type {
-        margin-top: 0;
       }
       > h3:first-of-type {
-        padding-left: 0.5em;
-        border-left: 0.25em solid
-          color-mix(in srgb, var(--accent-color) 30%, transparent);
-        line-height: 1em;
+        margin-bottom: 1rem;
       }
-      > :not(h3:first-of-type) {
-        margin-inline: clamp(0.25rem, 4vw, 1.5rem);
-      }
-      h4 {
-        &:not(.example) {
-          margin-block: 2rem 1rem;
-        }
-      }
-      &.two-columns {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 0rem;
-        @media (max-width: 900px) {
-          grid-template-columns: 1fr;
-        }
-      }
-      &.three-columns {
-        display: grid;
-        grid-template-columns: 1fr 1fr 1fr;
-        gap: 0rem;
-        @media (max-width: 900px) {
-          grid-template-columns: 1fr;
-        }
     }
   }
+
+  /* ---------- Columns ----------
+     Generic grids for any element (article, div, ul…). Columns collapse
+     on their own when the content area gets narrow (no breakpoints).
+     .two-columns: plain text columns.
+     .three-columns: short notes, each topped by a hairline. */
+  .content-wrapper .two-columns,
+  .content-wrapper .three-columns {
+    display: grid;
+    gap: clamp(1rem, 3vw, 2.5rem);
+    padding: 0;
+    max-inline-size: none;
+    > * {
+      margin: 0;
+      padding: 0;
+      max-inline-size: none;
+    }
+  }
+  .content-wrapper .two-columns {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  }
+  .content-wrapper .three-columns {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    list-style: none;
+    > * {
+      padding-top: 1rem;
+      font-size: var(--fs-6);
+      color: var(--text-muted);
+      border-top: 1px solid var(--line-color);
+    }
+  }
+
+  /* =========================
+     CONTENT COMPONENTS
+  ========================= */
+
+  /* ---------- Hero ---------- */
+  .hero__name {
+    /* tight: the typed line continues the role ("Web Developer con …") */
+    margin-bottom: 0.5rem;
+    font-size: clamp(2.75rem, 12cqi, 5rem);
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  .hero__name > .hero__role {
+    display: block;
+    margin-top: 0;
+    font-family: var(--font-display);
+    /* from --fs-2 (phones) up to 2.25rem (wide cards) */
+    font-size: clamp(1.375rem, 0.9rem + 3cqi, 2.25rem);
+    font-weight: 500;
+    line-height: var(--lh-snug);
+    letter-spacing: -0.01em;
+    color: var(--accent-color);
+  }
+
+  /* typed line: mono, single line with reserved height (no layout shift).
+     "Con" and the rotating phrase share the same style.
+     Size fits the longest phrase (~31ch) on one line on phones. */
+  .hero__typed {
+    /* divider below: closes the "name · role · con …" block */
+    margin-bottom: 1.25rem;
+    padding-bottom: 1.25rem;
+    font-family: var(--font-mono);
+    font-size: clamp(0.95rem, 0.8rem + 1cqi, 1.25rem);
+    font-weight: 500;
+    color: var(--accent-color);
+    border-bottom: 1px solid var(--line-color);
+  }
+  .hero__typed-line {
+    display: block;
+    min-height: 1lh;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: clip;
+  }
+  .hero__caret {
+    display: inline-block;
+    width: 0.55em;
+    height: 1.1em;
+    margin-left: 0.1em;
+    vertical-align: -0.2em;
+    background: currentColor;
+    opacity: 0.7;
+    @media (prefers-reduced-motion: no-preference) {
+      animation: hero-caret-blink 1s steps(1) infinite;
+    }
+    /* solid while typing/deleting; blinks only in the pauses */
+    .is-typing & {
+      animation: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      display: none;
+    }
+  }
+
+  /* CTAs: same shape language as .exp-more */
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .hero__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6em;
+    padding: 0.65em 1.2em;
+    font-size: var(--fs-8);
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--accent-color);
+    text-decoration: none;
+    border: 1px solid var(--line-color);
+    border-radius: var(--radius-chip);
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        opacity 0.2s ease;
+    }
+    /* arrow → (secondary only) */
+    &:not(.hero__cta--primary)::after {
+      content: "";
+      width: 0.9em;
+      height: 0.9em;
+      background: currentColor;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8h10M9 4l4 4-4 4'/%3E%3C/svg%3E")
+        center / contain no-repeat;
+      @media (prefers-reduced-motion: no-preference) {
+        transition: transform 0.2s ease;
+      }
+    }
+    &:hover {
+      background: var(--surface-color);
+      border-color: color-mix(in srgb, var(--accent-color) 35%, transparent);
+      &::after {
+        transform: translateX(0.2em);
+      }
+    }
+    &:focus-visible {
+      outline: 2px solid var(--form-accent);
+      outline-offset: 2px;
+    }
+  }
+  .hero__cta--primary {
+    color: var(--accent-color-contrast);
+    background: var(--accent-color);
+    border-color: var(--accent-color);
+    &:hover {
+      background: var(--accent-color);
+      border-color: var(--accent-color);
+      opacity: 0.85;
+    }
+  }
+
+  /* ---------- Shared badge ---------- */
+  .badge {
+    display: inline-block;
+    padding: 0.15em 0.65em;
+    font-size: var(--fs-9);
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--text-muted);
+    border: 1px solid var(--line-color);
+    border-radius: 1em;
+    /* may wrap on narrow screens instead of overflowing the content */
+    max-width: 100%;
+    text-wrap: balance;
+  }
+
+  /* ---------- Read more (text-link trigger that opens a popup) ---------- */
+  .read-more-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    padding: 0.25rem 0;
+    font-size: var(--fs-8);
+    font-weight: 500;
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--line-color);
+    text-underline-offset: 0.25em;
+    &::after {
+      content: "";
+      width: 0.4em;
+      height: 0.4em;
+      border-right: 1.5px solid currentColor;
+      border-bottom: 1.5px solid currentColor;
+      transform: rotate(-45deg);
+      @media (prefers-reduced-motion: no-preference) {
+        transition: transform 0.2s ease;
+      }
+    }
+    &:hover {
+      text-decoration-color: currentColor;
+      &::after {
+        transform: translateX(0.15em) rotate(-45deg);
+      }
+    }
+    &:focus-visible {
+      outline: 2px solid var(--form-accent);
+      outline-offset: 2px;
+      border-radius: 0.25em;
+    }
+  }
+
+  /* ---------- Experience "Ver detalles" trigger ----------
+     Chip-style button (more visible than a text link): it opens
+     the experience drawer, so the arrow points to the side panel. */
+  .exp-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6em;
+    justify-self: start;
+    margin-top: 0.25rem;
+    padding: 0.45em 0.85em 0.45em 1em;
+    font: inherit;
+    font-size: var(--fs-8);
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--accent-color);
+    background: var(--surface-light-color);
+    border: 1px solid var(--line-color);
+    border-radius: var(--radius-chip);
+    cursor: pointer;
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+    }
+    /* arrow → */
+    &::after {
+      content: "";
+      width: 0.9em;
+      height: 0.9em;
+      background: currentColor;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8h10M9 4l4 4-4 4'/%3E%3C/svg%3E")
+        center / contain no-repeat;
+      @media (prefers-reduced-motion: no-preference) {
+        transition: transform 0.2s ease;
+      }
+    }
+    &:hover {
+      background: var(--surface-color);
+      border-color: color-mix(in srgb, var(--accent-color) 35%, transparent);
+      &::after {
+        transform: translateX(0.2em);
+      }
+    }
+    &:focus-visible {
+      outline: 2px solid var(--form-accent);
+      outline-offset: 2px;
+    }
+  }
+
+  /* ---------- Timeline ---------- */
+  .timeline {
+    --period-col: 8.5rem;
+    container-type: inline-size;
+    list-style: none;
+    /* room for the marker, which sits on the line (left edge) */
+    padding: 0 0 0 0.35rem;
+    margin: 0;
+    max-inline-size: none;
+  }
+
+  .timeline__item {
+    position: relative;
+    margin: 0;
+    padding: 0 0 1.75rem 1.5rem;
+    max-inline-size: calc(var(--measure) + 1.5rem);
+    &:last-child {
+      padding-bottom: 0;
+    }
+    /* vertical line */
+    &::after {
+      content: "";
+      position: absolute;
+      top: 0.4rem;
+      bottom: -0.4rem;
+      left: 0;
+      border-left: 1px solid var(--line-color);
+    }
+    &:last-child::after {
+      bottom: 0;
+    }
+    /* marker */
+    &::before {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      top: 0.4rem;
+      left: -0.25rem;
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 50%;
+      background: var(--text-muted);
+    }
+    &[data-type="exploration"] {
+      &::before {
+        background: transparent;
+        border: 1.5px solid var(--text-muted);
+      }
+      &::after {
+        border-left-style: dashed;
+      }
+    }
+  }
+
+  .timeline__header {
+    margin-bottom: 0.75rem;
+  }
+
+  /* Single column: one line ("feb. 2024 – ago. 2025").
+     Each date stays whole (nowrap); only the gaps can wrap. */
+  .timeline__period {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.4em;
+    margin-bottom: 0.3rem;
+    font-size: var(--fs-8);
+    font-variant-numeric: tabular-nums;
+    color: var(--text-muted);
+    > * {
+      white-space: nowrap;
+    }
+  }
+
+  .timeline__org {
+    margin-bottom: 0.1rem;
+    font-size: var(--fs-4);
+  }
+
+  .timeline__aka {
+    font-family: var(--font-body);
+    font-size: var(--fs-8);
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--text-muted);
+  }
+
+  .timeline__role {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.1rem 0.6rem;
+    margin-bottom: 0;
+    font-size: var(--fs-8);
+    line-height: var(--lh-snug);
+    color: var(--text-muted);
+  }
+
+  /* "Cargo · Remoto": pulls back part of the flex gap of .timeline__role */
+  .timeline__mode {
+    margin-inline-start: -0.3rem;
+    &::before {
+      content: "· ";
+    }
+  }
+
+  /* Company location on its own line, with a pin icon (LinkedIn-style) */
+  .timeline__location {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    flex-basis: 100%;
+    &::before {
+      content: "";
+      flex: none;
+      width: 1em;
+      height: 1em;
+      background: currentColor;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z'/%3E%3Ccircle cx='12' cy='9.5' r='2.5'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+  }
+
+  /* Short summary: slightly smaller and tighter than body text (full text is in the drawer) */
+  .timeline__summary {
+    max-inline-size: var(--measure);
+    margin-bottom: 0.5rem;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    /* even line lengths instead of a short last line (no hard <br>) */
+    text-wrap: balance;
+  }
+
+  @container (min-width: 42rem) {
+    .timeline__item {
+      display: grid;
+      grid-template-columns: var(--period-col) minmax(0, 1fr);
+      column-gap: 2.5rem;
+      padding-left: 0;
+      max-inline-size: calc(var(--measure) + var(--period-col) + 2.5rem);
+      &::after {
+        left: calc(var(--period-col) + 1.25rem);
+      }
+      &::before {
+        left: calc(var(--period-col) + 1rem);
+      }
+    }
+    .timeline__header {
+      display: contents;
+    }
+    /* Side column: start date on top, end date right below */
+    .timeline__period {
+      grid-column: 1;
+      grid-row: 1 / span 3;
+      align-self: start;
+      flex-direction: column;
+      align-items: flex-end;
+      margin: 0.15rem 0 0;
+      line-height: 1.4;
+      text-align: right;
+    }
+    /* the "–" stays in the DOM for screen readers, hidden visually */
+    .timeline__sep {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .timeline__org,
+    .timeline__role,
+    .timeline__summary,
+    .timeline__item > .exp-more {
+      grid-column: 2;
+    }
+    .timeline__role {
+      margin-bottom: 0.75rem;
+    }
+  }
+
+  /* ---------- Skills ---------- */
+
+  /* Level badge colors: each level sets its own variables
+     (tokens live in theme.css, per light/dark theme) */
+  [data-level="dominio"] {
+    --badge-bg: var(--lvl-dominio-bg);
+    --badge-fg: var(--lvl-dominio-fg);
+    --badge-border: var(--lvl-dominio-border);
+  }
+  [data-level="buen-manejo"] {
+    --badge-bg: var(--lvl-buen-manejo-bg);
+    --badge-fg: var(--lvl-buen-manejo-fg);
+    --badge-border: var(--lvl-buen-manejo-border);
+  }
+  [data-level="funcional"] {
+    --badge-bg: var(--lvl-funcional-bg);
+    --badge-fg: var(--lvl-funcional-fg);
+    --badge-border: var(--lvl-funcional-border);
+  }
+  [data-level="exploracion"] {
+    --badge-bg: var(--lvl-exploracion-bg);
+    --badge-fg: var(--lvl-exploracion-fg);
+    --badge-border: var(--lvl-exploracion-border);
+    --badge-border-style: dashed;
+  }
+
+  /* Shared badge shape (technology tags and legend badges) */
+  .content-wrapper .tags li,
+  .skill-legend .level-badge {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    margin: 0;
+    padding: 0.2em 0.7em;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--badge-fg, inherit);
+    background: var(--badge-bg, var(--form-surface));
+    border: 1px var(--badge-border-style, solid) var(--badge-border, var(--line-color));
+    border-radius: var(--radius-tag);
+  }
+
+  /* ---------- Tooltips ----------
+     A single floating tooltip (.skill-tip, created by js/ui/skill-tooltips.js
+     and styled at the end of this file) shows level info on hover, focus
+     or tap. It lives outside main's scroll area, so it can't cause
+     horizontal scroll. */
+  .tags li[data-level] {
+    cursor: help;
+    /* iOS only delivers taps on non-interactive elements with a pointer cursor */
+    @media (hover: none) {
+      cursor: pointer;
+    }
+  }
+
+  /* Accessible level text for screen readers (no visual output) */
+  .tags [data-level="dominio"]::after { content: "" / ", nivel: dominio"; }
+  .tags [data-level="buen-manejo"]::after { content: "" / ", nivel: buen manejo"; }
+  .tags [data-level="funcional"]::after { content: "" / ", nivel: conocimientos funcionales"; }
+  .tags [data-level="exploracion"]::after { content: "" / ", nivel: en exploración"; }
+
+  /* ---------- Legend: badges only, meaning in a tooltip ---------- */
+  .content-wrapper .skill-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 1.75rem;
+    padding: 0;
+    list-style: none;
+    max-inline-size: none;
+    > li {
+      margin: 0;
+      padding: 0;
+    }
+    .level-badge {
+      cursor: help;
+      &:focus-visible {
+        outline: 2px solid var(--form-accent);
+        outline-offset: 2px;
+      }
+    }
+    /* Description stays in the DOM for aria-describedby, visually hidden;
+       the floating tooltip displays it. */
+    .tooltip {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  }
+
+  /* Hide the legend until at least one technology has a level... */
+  #habilidades:not(:has(.tags [data-level])) .skill-legend {
+    display: none;
+  }
+
+  /* ...and only list the levels actually in use */
+  #habilidades:not(:has(.tags [data-level="dominio"])) .skill-legend [data-level="dominio"],
+  #habilidades:not(:has(.tags [data-level="buen-manejo"])) .skill-legend [data-level="buen-manejo"],
+  #habilidades:not(:has(.tags [data-level="funcional"])) .skill-legend [data-level="funcional"],
+  #habilidades:not(:has(.tags [data-level="exploracion"])) .skill-legend [data-level="exploracion"] {
+    display: none;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 1rem;
+  }
+
+  section .skill-area {
+    margin: 0;
+    padding: 1.25rem;
+    background: var(--surface-color);
+    border: 1px solid var(--line-color);
+    border-radius: var(--radius-card);
+    > h3:first-of-type {
+      margin-bottom: 0.5rem;
+      font-size: var(--fs-4);
+    }
+    > p {
+      font-size: var(--fs-8);
+      color: var(--text-muted);
+    }
+  }
+
+  .content-wrapper .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+    max-inline-size: none;
+
+    /* Concepts (no level): plain neutral chips, clearly not a level */
+    &.tags--concepts {
+      margin-top: 0.5rem;
+      li {
+        font-weight: 400;
+        color: var(--text-muted);
+        background: var(--surface-color);
+        border-color: transparent;
+      }
+    }
+  }
+
+  /* ---------- Principles: editorial rows ----------
+     One principle per row, all with the same weight, no numbering.
+     Wide (container ≥ 36rem): title column | explanation column.
+     Narrow: title stacked above its explanation.
+     Hairlines separate rows; the first row has none because the
+     section title already draws a line right above it. */
+  .principles-wrap {
+    container-type: inline-size;
+  }
+
+  .content-wrapper .principles {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    max-inline-size: none;
+
+    > li {
+      margin: 0;
+      padding: 1.5rem 0;
+      border-top: 1px solid var(--line-color);
+      &:first-child {
+        padding-top: 0;
+        border-top: 0;
+      }
+      &:last-child {
+        padding-bottom: 0;
+      }
+    }
+
+    h3 {
+      margin-bottom: 0.5rem;
+      font-size: var(--fs-3);
+      line-height: var(--lh-tight);
+    }
+
+    p {
+      margin: 0;
+      font-size: var(--fs-6);
+      color: var(--text-muted);
+    }
+  }
+
+  @container (min-width: 36rem) {
+    .content-wrapper .principles > li {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      column-gap: clamp(1.5rem, 4cqi, 3rem);
+      align-items: start;
+      h3 {
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  /* ---------- Projects: full-bleed dark glass band with locked slots ----------
+     The band reaches the card edges through negative margins equal to the
+     content's horizontal padding (--content-inline, set on main), and
+     re-applies that padding inside, so its content keeps the same
+     alignment as every other section. */
+  section.projects-band {
+    /* local tokens: the section title, counter, text and lines adapt by themselves */
+    --accent-color: rgb(228, 228, 234);
+    --text-muted: rgba(228, 228, 234, 0.62);
+    --line-color: rgba(255, 255, 255, 0.12);
+    --surface-color: rgba(255, 255, 255, 0.04);
+    /* glow colors follow the theme, like .glass */
+    --band-glow-a: rgba(0, 255, 255, 0.35);
+    --band-glow-b: rgba(255, 0, 255, 0.28);
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    margin-inline: calc(var(--content-inline) * -1);
+    padding: var(--section-anchor) var(--content-inline);
+    color: var(--accent-color);
+    /* dark glass: translucent tint, so the card shows through */
+    background: rgba(12, 12, 18, 0.55);
+    border-block: 1px solid rgba(255, 255, 255, 0.08);
+    outline: 1px solid rgba(255, 255, 255, 0.06);
+    outline-offset: -1px;
+
+    /* soft color glows, as in .glass (behind the content) */
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 420px;
+      height: 420px;
+      filter: blur(60px);
+      opacity: 0.35;
+      pointer-events: none;
+    }
+    &::before {
+      top: -160px;
+      left: -140px;
+      background: radial-gradient(circle, var(--band-glow-a), transparent 70%);
+    }
+    &::after {
+      right: -140px;
+      bottom: -160px;
+      background: radial-gradient(circle, var(--band-glow-b), transparent 70%);
+    }
+
+    .dark & {
+      --band-glow-a: rgba(0, 255, 119, 0.35);
+      --band-glow-b: rgba(132, 0, 255, 0.28);
+      background: rgba(6, 6, 10, 0.42);
+    }
+  }
+
+  /* Explicit columns by real width; 6 slots never leave orphans:
+     1 column (very narrow) → 2 → 3 */
+  .projects-wrap {
+    container-type: inline-size;
+  }
+
+  .content-wrapper .projects {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    max-inline-size: none;
+  }
+
+  /* ---------- Slot: vertical "locked poster" ---------- */
+  .project {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-height: 8rem;
+    margin: 0;
+    padding: 1.25rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px dashed rgba(255, 255, 255, 0.16);
+    border-radius: var(--radius-card);
+
+    /* name + description sit at the bottom, state at the top */
+    h3 {
+      margin: auto 0 0;
+      font-size: var(--fs-4);
+    }
+  }
+
+  @container (min-width: 18rem) {
+    .content-wrapper .projects {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    /* Square slots: min-height = column width (container units).
+       Not aspect-ratio: with it, a slot whose content doesn't fit would be
+       clipped instead of growing. This way a slot is square while its
+       content fits, grows if needed, and the grid row stretches every slot
+       to the same height, so titles stay aligned. */
+    .project {
+      min-height: calc((100cqi - 1rem) / 2);
+    }
+  }
+
+  @container (min-width: 34rem) {
+    .content-wrapper .projects {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .project {
+      min-height: calc((100cqi - 2rem) / 3);
+    }
+  }
+
+  .project__state {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
+    margin: 0;
+    font-size: var(--fs-9);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--text-muted);
+  }
+
+  .project__lock {
+    width: 0.95em;
+    height: 0.95em;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Always exactly 2 lines (reserved + clamped): with the bottom alignment,
+     every title in a row sits at the same height */
+  .content-wrapper .project__desc {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    min-height: 2lh;
+    margin: 0;
+    font-size: var(--fs-8);
+    color: var(--text-muted);
+  }
+
+  .project__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin: 0.5rem 0 0;
+    font-size: var(--fs-8);
+  }
+
+  /* ---------- Locked state: dimmed title, veiled description ---------- */
+  .project[data-status="en-desarrollo"] {
+    h3 {
+      opacity: 0.72;
+    }
+    .project__lock {
+      opacity: 0.7;
+    }
+    .project__desc {
+      filter: blur(4px);
+      opacity: 0.55;
+      user-select: none;
+    }
+    .project__links {
+      display: none;
+    }
+    /* light reflection (animated below) */
+    &::after {
+      content: "";
+      position: absolute;
+      inset: -20%;
+      pointer-events: none;
+      background: linear-gradient(
+        115deg,
+        transparent 40%,
+        rgba(255, 255, 255, 0.07) 49%,
+        rgba(255, 255, 255, 0.02) 54%,
+        transparent 58%
+      );
+      translate: -120% 0;
+    }
+  }
+
+  /* Motion (subtle on purpose): a faint glass reflection slowly crosses each
+     slot about every 10s, staggered so the light travels across the
+     collection, plus a gentle pulse of the lock icon. */
+  @media (prefers-reduced-motion: no-preference) {
+    .project[data-status="en-desarrollo"] {
+      &::after {
+        animation: project-sweep 10s ease-in-out infinite;
+      }
+      .project__lock {
+        animation: project-lock-pulse 4s ease-in-out infinite;
+      }
+    }
+    .project:nth-child(2)::after { animation-delay: 0.8s; }
+    .project:nth-child(3)::after { animation-delay: 1.6s; }
+    .project:nth-child(4)::after { animation-delay: 2.4s; }
+    .project:nth-child(5)::after { animation-delay: 3.2s; }
+    .project:nth-child(6)::after { animation-delay: 4s; }
+  }
+
+  /* ---------- Published state (ready for later) ---------- */
+  .project[data-status="disponible"] {
+    background: rgba(255, 255, 255, 0.08);
+    border-style: solid;
+    border-color: rgba(255, 255, 255, 0.22);
+    .project__lock {
+      display: none;
+    }
+  }
+
+  /* ---------- Hover: subtle elevation (pointer devices only) ----------
+     Shadow + brighter border always; the 3px lift only when the visitor
+     doesn't ask for reduced motion. */
+  .project {
+    transition:
+      box-shadow 0.25s ease-out,
+      border-color 0.25s ease-out,
+      background-color 0.25s ease-out;
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        translate 0.25s ease-out,
+        box-shadow 0.25s ease-out,
+        border-color 0.25s ease-out,
+        background-color 0.25s ease-out;
+    }
+  }
+
+  @media (hover: hover) {
+    .project:hover {
+      background-color: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.22);
+      box-shadow:
+        0 14px 28px -14px rgba(0, 0, 0, 0.55),
+        0 2px 6px -2px rgba(0, 0, 0, 0.3);
+      @media (prefers-reduced-motion: no-preference) {
+        translate: 0 -3px;
+      }
+    }
+    .project[data-status="disponible"]:hover {
+      background-color: rgba(255, 255, 255, 0.11);
+    }
+  }
+
+  /* Locked slot: native "not allowed" cursor.
+     (Custom cursor set, opt-in via html.custom-cursors: styles/cursors.css) */
+  .project[data-status="en-desarrollo"] {
+    cursor: not-allowed;
+  }
+
+  /* ---------- Style reference (work-in-progress block) ----------
+     Showcase only: these helpers (labels, .example) never leak into
+     real sections. Its sub-sections are unnumbered and tighter. */
+  .style-reference {
+    padding-top: 2rem;
+    border-top: 1px dashed var(--line-color);
+    > h2,
+    section > h2 {
+      counter-increment: none;
+      &::before {
+        content: none;
+      }
+    }
+    > p {
+      color: var(--text-muted);
+    }
+    section {
+      margin-block: var(--section-gap-tight) 0;
+    }
+    /* element label: name + tag/class in code */
+    h4:not(.example) {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.4rem 0.6rem;
+      margin-block: 2rem 0.75rem;
+      font-size: var(--fs-6);
+      font-family: var(--font-body);
+      font-weight: 500;
+      color: var(--text-muted);
+      code {
+        font-size: var(--fs-9);
+        letter-spacing: 0;
+      }
+    }
+    h3 + h4:not(.example) {
+      margin-top: 0;
+    }
+    .example {
+      margin-bottom: 0.4em;
+    }
+  }
+}
+
+/* =========================
+   SKILL TOOLTIP (floating)
+   Single element appended to <body> by js/ui/skill-tooltips.js.
+   position: fixed → outside main's scroll area, never causes overflow.
+========================= */
+.skill-tip {
+  position: fixed;
+  z-index: 1000;
+  top: 0;
+  left: 0;
+  max-width: min(16rem, calc(100vw - 1rem));
+  padding: 0.4em 0.7em;
+  font-family: var(--font-body);
+  font-size: var(--fs-9);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--accent-color-contrast);
+  background: var(--accent-color);
+  border-radius: 0.6em 0.2em 0.6em 0.2em;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  @media (prefers-reduced-motion: no-preference) {
+    transition: opacity 0.15s ease, visibility 0.15s;
+  }
+  &.is-visible {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+@keyframes project-sweep {
+  0%,
+  65% {
+    translate: -120% 0;
+  }
+  100% {
+    translate: 120% 0;
+  }
+}
+
+@keyframes project-lock-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+/* Edge-fade lengths of main's scroll area (see .content-wrapper).
+   Registered so the fade can animate in/out when js/ui/edge-fade.js
+   toggles data-fade-top / data-fade-bottom. */
+@property --fade-top {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --fade-bottom {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+/* Registered so js/ui/edge-fade.js can read the resolved fade zone in px */
+@property --fade-size {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
 }

@@ -1,0 +1,213 @@
+/* =========================================================
+   ABOUT POPUP (.about-popup)
+   Full width / full height, no margins, two columns:
+   [ photo space | extended text ]
+   Glass look (same language as .glass in styles.css), but with
+   its own rules so neither the browser's <dialog> defaults nor
+   the global `dialog {}` rules in dialog.css leak in.
+========================================================= */
+
+/* Keep the page from scrolling behind any open dialog */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+.about-popup {
+  /* glow colors follow the theme, like .glass */
+  --popup-glow-a: rgba(0, 255, 255, 0.35);
+  --popup-glow-b: rgba(255, 0, 255, 0.28);
+
+  /* reset dialog defaults (UA + dialog.css) */
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  overflow: hidden;
+  z-index: 999999;
+
+  color: var(--accent-color);
+  font-family: var(--font-body);
+  line-height: var(--lh-base);
+
+  /* glass: translucent tint + blur of the page behind */
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(28px) saturate(140%);
+  -webkit-backdrop-filter: blur(28px) saturate(140%);
+  outline: 3px solid rgba(255, 255, 255, 0.033);
+  outline-offset: -1.5px;
+
+  &[open] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  &::backdrop {
+    background: transparent;
+  }
+
+  /* soft color glows, as in .glass (absolutely positioned → not grid items) */
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    width: 60vmax;
+    height: 60vmax;
+    filter: blur(80px);
+    opacity: 0.22;
+    pointer-events: none;
+  }
+  &::before {
+    top: -25vmax;
+    left: -20vmax;
+    background: radial-gradient(circle, var(--popup-glow-a), transparent 70%);
+  }
+  &::after {
+    right: -20vmax;
+    bottom: -25vmax;
+    background: radial-gradient(circle, var(--popup-glow-b), transparent 70%);
+  }
+}
+
+.dark .about-popup {
+  --popup-glow-a: rgba(0, 255, 119, 0.35);
+  --popup-glow-b: rgba(132, 0, 255, 0.28);
+  background: rgba(0, 0, 0, 0.32);
+  outline: 2.5px solid rgba(255, 255, 255, 0.02);
+}
+
+/* ---------- Column 1: reserved photo space (glass panel) ---------- */
+.about-popup__media {
+  position: relative;
+  z-index: 1;
+  background: var(--surface-light-color);
+  border-right: 1px solid var(--line-color);
+  overflow: hidden;
+
+  /* Ready for a photo: drop an <img> inside (and remove aria-hidden from
+     the container). Adjust object-position to keep the subject in frame,
+     both in the tall desktop column and the wide mobile strip. */
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+  }
+}
+
+/* ---------- Column 2: extended text ---------- */
+.about-popup__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: clamp(4.5rem, 10vh, 6rem) clamp(1.5rem, 5vw, 4.5rem);
+}
+
+/* auto margins center the text vertically without clipping it when it overflows */
+.about-popup__text {
+  margin-block: auto;
+  max-inline-size: 60ch;
+
+  h2 {
+    font-size: var(--fs-1);
+    margin-bottom: 0.6em;
+  }
+
+  p {
+    margin-bottom: 1em;
+    font-size: var(--fs-5);
+    color: color-mix(in srgb, var(--accent-color) 86%, transparent);
+    text-wrap: pretty;
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  /* opening paragraph: the summary already seen in the section */
+  .lead {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    font-size: var(--fs-4);
+    line-height: 1.5;
+    color: var(--accent-color);
+    border-bottom: 1px solid var(--line-color);
+  }
+}
+
+/* ---------- Close button: same look as the mobile menu button ---------- */
+.about-popup__close {
+  position: absolute;
+  z-index: 2;
+  top: clamp(1rem, 3vw, 2rem);
+  right: clamp(1rem, 3vw, 2rem);
+  display: grid;
+  place-items: center;
+  padding: 0.25rem;
+  color: var(--accent-color);
+  background: var(--surface-light-color);
+  backdrop-filter: blur(100px);
+  -webkit-backdrop-filter: blur(100px);
+  border: 0;
+  border-radius: 1rem 0.5rem 1rem 0.5rem;
+  cursor: pointer;
+
+  i {
+    display: block;
+    padding: 0.5rem;
+    font-size: 2rem;
+    line-height: 1;
+    opacity: 0.5;
+    border-radius: 1rem 0.5rem 1rem 0.5rem;
+    transition: all 0.25s ease-out;
+  }
+
+  &:hover i,
+  &:focus-visible i {
+    opacity: 1;
+    background: var(--surface-color);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--form-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* ---------- Narrow screens: photo space on top, text below ---------- */
+@media (max-width: 760px) {
+  .about-popup[open] {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 32dvh) minmax(0, 1fr);
+  }
+  .about-popup__media {
+    border-right: 0;
+    border-bottom: 1px solid var(--line-color);
+  }
+  .about-popup__content {
+    padding-top: 2rem;
+  }
+}
+
+/* ---------- Motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .about-popup[open] {
+    animation: about-popup-in 0.25s ease-out;
+  }
+}
+
+@keyframes about-popup-in {
+  from {
+    opacity: 0;
+  }
+}

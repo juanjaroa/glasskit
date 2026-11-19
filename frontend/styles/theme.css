@@ -10,6 +10,31 @@
   --form-success: rgb(53, 134, 99);
   --form-error: rgb(255, 91, 91);
   color-scheme: light dark;
+
+  /* Content tokens */
+  --text-muted: color-mix(in srgb, var(--accent-color) 68%, transparent);
+  --line-color: color-mix(in srgb, var(--accent-color) 14%, transparent);
+
+  /* Skill level badges: ordinal scale in a single hue (indigo), identical
+     in light and dark. Hierarchy = amount of fill:
+     solid → strong tint → soft tint → dashed outline.
+     Tints are translucent and text uses the theme color, so they adapt
+     to each theme without inverting the scale. */
+  --lvl-dominio-bg: #4f46e5;
+  --lvl-dominio-fg: #ffffff;
+  --lvl-dominio-border: #4f46e5;
+
+  --lvl-buen-manejo-bg: rgba(99, 102, 241, 0.6);
+  --lvl-buen-manejo-fg: var(--accent-color);
+  --lvl-buen-manejo-border: rgba(99, 102, 241, 0.6);
+
+  --lvl-funcional-bg: rgba(99, 102, 241, 0.12);
+  --lvl-funcional-fg: var(--accent-color);
+  --lvl-funcional-border: rgba(99, 102, 241, 0.6);
+
+  --lvl-exploracion-bg: transparent;
+  --lvl-exploracion-fg: var(--accent-color);
+  --lvl-exploracion-border: #6366f1;
 }
 
 .dark {
@@ -22,6 +47,10 @@
   --form-accent: rgb(30, 75, 55);
   --form-surface: rgba(255, 255, 255, 0.15);
   color-scheme: dark;
+
+  /* Content tokens */
+  --text-muted: color-mix(in srgb, var(--accent-color) 62%, transparent);
+  --line-color: color-mix(in srgb, var(--accent-color) 12%, transparent);
 }
 
 .dark body {

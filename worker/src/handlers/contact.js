@@ -70,7 +70,7 @@ export async function handleContactForm(request, env, ctx) {
 
 	// Main logic
 	try {
-		const { name, email, message, company } = body;
+		const { name, email, reason, message, company } = body;
 
 		if (company) {
 			return new Response(null, { status: 200 });
@@ -94,6 +94,14 @@ export async function handleContactForm(request, env, ctx) {
 
 		const BREVO_URL = 'https://api.brevo.com/v3/smtp/email';
 
+		// Closed list: keys sent by the form's <select name="reason">
+		const REASONS = {
+			job: 'Oportunidad laboral',
+			freelance: 'Proyecto freelance',
+			collaboration: 'Colaboración',
+			general: 'Consulta general',
+		};
+
 		const trimmedName = typeof name === 'string' ? name.trim() : '';
 		const trimmedEmail = typeof email === 'string' ? email.trim().toLowerCase() : '';
 		const trimmedMessage = typeof message === 'string' ? message.trim() : '';
@@ -111,6 +119,15 @@ export async function handleContactForm(request, env, ctx) {
 				headers: { 'Content-Type': 'application/json', ...getCorsHeaders(origin) },
 			});
 		}
+
+		if (typeof reason !== 'string' || !Object.hasOwn(REASONS, reason)) {
+			return new Response(JSON.stringify({ error: 'Invalid contact reason' }), {
+				status: 400,
+				headers: { 'Content-Type': 'application/json', ...getCorsHeaders(origin) },
+			});
+		}
+
+		const reasonLabel = REASONS[reason];
 
 		if (trimmedName.length > 100) {
 			return new Response(JSON.stringify({ error: 'Name is too long (max 100 characters)' }), {
@@ -148,7 +165,7 @@ export async function handleContactForm(request, env, ctx) {
 				sender: { name: 'Juan Roa', email: 'contact@jroa.win' },
 				to: [{ email: 'contact@jroa.win' }],
 				replyTo: { email: safeEmail, name: safeName },
-				subject: `Nuevo mensaje de ${safeName}`,
+				subject: `[${reasonLabel}] Nuevo mensaje de ${safeName}`,
 				htmlContent: `
 						<div style="
 							font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
@@ -166,6 +183,8 @@ export async function handleContactForm(request, env, ctx) {
 							<a href="mailto:${safeEmail}">${safeEmail}</a>
 							</p>
 							
+							<p><strong>Motivo:</strong><br>${reasonLabel}</p>
+
 							<p><strong>Mensaje:</strong><br>${safeMessage}</p>
 							
 							<hr style="margin: 24px 0;">

@@ -18,3 +18,6 @@ navLinks.forEach(link => {
 });
 
 themeToggle.addEventListener("change", closeMenu);
+
+// On mobile the avatar is only visible inside the open menu: close it before the drawer opens
+document.querySelector(".avatar-btn")?.addEventListener("click", closeMenu);

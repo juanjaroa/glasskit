@@ -2,6 +2,11 @@
   --font-body: "Saans", sans-serif;
   --font-display: "Haffer", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
+
+  /* Asymmetric corner shapes shared by content components */
+  --radius-card: 0.5rem 1.25rem 0.5rem 1.25rem;  /* surfaces: cards, code blocks, accordions */
+  --radius-chip: 1rem 0.5rem 1rem 0.5rem;        /* interactive chips and buttons */
+  --radius-tag: 0.7em 0.25em 0.7em 0.25em;       /* small inline badges, scales with text */
 }
 
 .glass {
@@ -134,6 +139,9 @@ header {
     background-color: var(--accent-color);
     transition: all 0.25s ease-out;
     aspect-ratio: 1 / 1;
+    /* breathing room between the avatar and the nav items, scales with the layout
+       (cqi = % of .layout's width, a size container) */
+    margin-inline-end: clamp(0.25rem, 3cqi, 2.5rem);
     img {
       min-width: 50px;
       object-fit: contain;
@@ -146,32 +154,39 @@ header {
       gap: 0.25rem;
       list-style: none;
       margin: 0;
+      padding: 0;
       max-width: 100%;
       li {
         font-size: var(--fs-8);
-        font-weight: 300;
+        font-weight: 400;
         min-width: fit-content;
         a {
-          color: var(--accent-color);
+          /* inactive links slightly muted, so hover/current stand out by contrast */
+          color: color-mix(in srgb, var(--accent-color) 75%, transparent);
           font-family: var(--font-mono);
           text-decoration: none;
-          padding: 0.75rem 0.875rem;
+          padding: 0.75rem clamp(0.625rem, 1.6cqi, 1rem);
           display: inline-block;
-          text-shadow: 0 .15em 1em color-mix(in srgb, var(--form-accent) 50%, transparent);
+          border-radius: 0.75rem 0.25rem 0.75rem 0.25rem;
+          transition: color 0.2s ease-out, background-color 0.2s ease-out, box-shadow 0.2s ease-out;
+          /* hover: a light tint, just a hint */
           &:hover {
-            border-radius: 0.75rem 0.25rem 0.75rem 0.25rem;
+            color: var(--accent-color);
+            background: color-mix(in srgb, var(--surface-color) 50%, transparent);
+          }
+          /* current section: full tint + hairline border, reads as "selected" */
+          /* monospace: same advance at any weight, so no layout shift */
+          &[aria-current="true"] {
+            color: var(--accent-color);
+            font-weight: 600;
             background: var(--surface-color);
+            box-shadow: inset 0 0 0 1px var(--line-color);
+          }
+          &:focus-visible {
+            outline: 2px solid var(--form-accent);
+            outline-offset: 2px;
           }
         }
-      }
-      > div {
-        display: flex;
-        gap: 0.25rem;
-        list-style: none;
-        margin: 0;
-        max-width: 100%;
-        overflow-x: scroll;
-        scroll-behavior: smooth;
       }
     }
   }
@@ -182,8 +197,9 @@ header {
   z-index: 1;
 }
 
-header {
-  @media (max-width: 600px) {
+/* Compact header + fullscreen menu: same breakpoint as the stacked layout (layout.css) */
+:where(.layout) > header {
+  @media (max-width: 900px) {
     background-color: var(--surface-light-color);
     backdrop-filter: blur(100px);
     &.border-radius-full {
@@ -228,29 +244,78 @@ header {
         ul {
           display: flex !important;
           flex-direction: column !important;
-          align-items: center;
+          align-items: stretch;
           justify-content: center;
           justify-self: unset;
-          gap: .5rem;
+          gap: 0;
           background: var(--surface-light-color);
-          padding: 3rem;
+          padding: 2rem 1.5rem;
           border-radius: 1.5rem 0.5rem 1.5rem 0.5rem;
           width: 100%;
           min-height: 40vh;
+          counter-reset: nav-item;
 
           li {
-            font-size: var(--fs-3);
-            font-weight: 600;
-            justify-content: center;
+            counter-increment: nav-item;
+            font-size: var(--fs-2);
+            justify-content: start;
             width: 100%;
+            padding-block: 0.25rem;
+
+            /* hairline between items; the padding keeps the active pill off the line */
+            & + li {
+              border-top: 1px solid var(--line-color);
+            }
+
+            /* index layout: number + label, left aligned, ≥44px touch target */
             a {
-              padding: .5rem;
+              align-items: baseline;
+              gap: 0.75rem;
               width: 100%;
+              padding: 0.6rem 1rem;
+
+              &::before {
+                content: counter(nav-item, decimal-leading-zero);
+                /* fixed width: the label doesn't move when the active number grows */
+                min-width: 1.1rem;
+                font-size: var(--fs-9);
+                font-weight: 400;
+                font-variant-numeric: tabular-nums;
+                color: var(--text-muted);
+                transition: color 0.2s ease-out, font-size 0.2s ease-out;
+              }
+
+              /* current section: desktop look (tint + hairline) + stronger, larger number */
+              &[aria-current="true"]::before {
+                font-size: 0.8125rem;
+                font-weight: 700;
+                color: var(--accent-color);
+              }
             }
           }
         }
       }
     }
+  }
+}
+
+/* Mobile menu: staggered entrance of the items (replays on every open,
+   since the items go from display: none to flex) */
+@media (max-width: 900px) and (prefers-reduced-motion: no-preference) {
+  header.menu-open nav li {
+    animation: nav-item-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    &:nth-child(2) { animation-delay: 55ms; }
+    &:nth-child(3) { animation-delay: 110ms; }
+    &:nth-child(4) { animation-delay: 165ms; }
+    &:nth-child(5) { animation-delay: 220ms; }
+    &:nth-child(6) { animation-delay: 275ms; }
+  }
+}
+
+@keyframes nav-item-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.9rem);
   }
 }
 
@@ -273,37 +338,114 @@ header {
     border-radius: 1rem 0.5rem 1rem 0.5rem;
     background: var(--surface-color);
   }
-  @media (max-width: 600px) {
+  @media (max-width: 900px) {
     display: block;
   }
 }
 
-.scroll-controls {
-  position: absolute;
-  right: 0.375em;
-  bottom: 0.375em;
-  display: flex;
-  flex-direction: column;
-  @media (max-width: 900px) {
-    display: none;
-  }
+/* receives focus from the back-to-top button: no ring around the whole intro */
+#intro:focus {
+  outline: none;
 }
 
-.scroll-button {
+/* Back to top (js/ui/to-top.js toggles .is-visible). Lives outside .layout
+   (see index.html), always position: fixed.
+   - Wide desktop (>= 1280px): floats in the viewport corner, outside the
+     card (there's room in the side gutter from here on).
+   - Narrow desktop (901-1279px): tucked into the card's bottom-right corner,
+     clear of the content scrollbar. Card edges derive from .layout
+     (max-width 1200px, padding 2rem, content aligned to the bottom).
+   - Mobile: viewport corner.
+   Hidden state uses visibility so it can't be focused or clicked, delayed
+   until the fade-out ends. */
+.to-top {
+  --to-top-size: 2.25rem;
+  --to-top-inset: 0.4rem;
+  position: fixed;
+  right: calc(max(0px, (100vw - 1200px) / 2) + 2rem + var(--scrollbar-w, 0px) + var(--to-top-inset));
+  bottom: calc(2rem + var(--to-top-inset));
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  width: var(--to-top-size);
+  aspect-ratio: 1;
+  /* asymmetric corners, echoing the card shapes */
+  border-radius: 0.95rem 0.4rem 0.95rem 0.4rem;
   color: var(--accent-color);
-  opacity: 0.33;
-  transition: all 0.2s ease-out;
-  padding: 0.25rem 0.5rem;
-  border-radius: 1em 0.3em 1em 0.3em;
-  font-size: 0.875rem;
-  &:hover {
-    background: var(--form-surface);
-    opacity: 0.5;
+  font-size: 0.8rem;
+  text-decoration: none;
+  background: var(--surface-light-color);
+  backdrop-filter: blur(12px) saturate(140%);
+  outline: 1px solid var(--line-color);
+  outline-offset: -1px;
+  box-shadow: 0 0.4rem 1.25rem -0.75rem rgba(0, 0, 0, 0.3);
+
+  @media (min-width: 1280px) {
+    --to-top-size: 2.5rem;
+    right: 1.25rem;
+    bottom: 1.25rem;
   }
-  &.scroll-next {
+  @media (max-width: 900px) {
+    --to-top-size: 2.5rem;
+    right: 1rem;
+    bottom: 1rem;
   }
-  &.scroll-prev {
-    /* border-radius: .3em 1em .3em 1em; */
+
+  /* hidden */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(0.75rem) scale(0.85);
+  transition:
+    opacity 0.3s ease,
+    transform 0.35s ease,
+    visibility 0s linear 0.35s,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+
+  i {
+    transition: transform 0.25s ease;
+  }
+
+  &.is-visible {
+    opacity: 0.55;
+    visibility: visible;
+    transform: none;
+    transition:
+      opacity 0.35s ease,
+      transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+      visibility 0s,
+      background-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  &.is-visible:hover,
+  &.is-visible:focus-visible {
+    opacity: 1;
+    background-color: var(--form-surface);
+    box-shadow: 0 0.75rem 1.75rem -0.75rem rgba(0, 0, 0, 0.45);
+    transform: translateY(-2px);
+    i {
+      transform: translateY(-2px);
+    }
+  }
+  &:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+  }
+  &.is-visible:active {
+    transform: scale(0.94);
+    transition-duration: 0.1s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    &.is-visible,
+    &.is-visible:hover,
+    &.is-visible:focus-visible,
+    &.is-visible:active,
+    i {
+      transform: none !important;
+    }
   }
 }
 
