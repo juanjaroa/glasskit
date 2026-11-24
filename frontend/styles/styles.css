@@ -460,8 +460,8 @@ header {
 
 /* Back to top (js/ui/to-top.js toggles .is-visible). Lives outside .layout
    (see index.html), always position: fixed.
-   - Wide desktop (>= 1280px): floats in the viewport corner, outside the
-     card (there's room in the side gutter from here on).
+   - Wide desktop (>= 1280px) or very tall (> 1200px high): floats in the
+     viewport corner, outside the card.
    - Narrow desktop (901-1279px): tucked into the card's bottom-right corner,
      clear of the content scrollbar. Card edges derive from .layout
      (max-width 1200px, padding 2rem, content aligned to the bottom).
@@ -490,7 +490,9 @@ header {
   outline-offset: -1px;
   box-shadow: 0 0.4rem 1.25rem -0.75rem rgba(0, 0, 0, 0.3);
 
-  @media (min-width: 1280px) {
+  /* also on very tall screens: the layout is centered there (layout.css),
+     so the card's bottom corner is no longer at a fixed offset */
+  @media (min-width: 1280px), (width > 900px) and (height > 1200px), (width > 900px) and (max-aspect-ratio: 5 / 4) {
     --to-top-size: 2.5rem;
     right: 1.25rem;
     bottom: 1.25rem;

@@ -15,15 +15,59 @@
   align-content: end;
   @media (min-width: 1600px) {
     max-width: 1500px;
-    align-content: center;
-    main {
-      /* aspect-ratio: 16 / 10; */
-    }
   }
-  @media (min-width: 1600px) and (max-aspect-ratio: 16/8.5) {
-    main {
-      aspect-ratio: 16 / 9;
-    }
+  @media (min-width: 2500px) {
+    max-width: 2000px;
+  }
+  /* Very tall (> 1200px high), near-square (≤ 5:4) or portrait screens:
+     center the block vertically instead of pushing it to the bottom, so
+     the space above the header isn't excessive.
+     aside and main stay top-aligned within their shared row. */
+  @media (width > 900px) and (height > 1200px), (width > 900px) and (max-aspect-ratio: 5 / 4) {
+    align-content: center;
+  }
+
+  /* Desktop sizing. main leads; the aside is capped per screen size
+     (--aside-max) and keeps its avatar at 3/4. The layout aligns to the
+     bottom; whatever is left stays as free space above the header.
+     --row-h (aside/main row height): aside and main read as one unit.
+     1. By default main = aside content (avatar + gap + social card) at
+        the aside's max width.
+     2. Only on excessively tall screens, where that would leave more than
+        --top-space-max free above the header, main grows just enough to
+        keep the free space at that limit (the aside keeps its size, with
+        free space below its content).
+     3. Never more than what fits in the viewport (--avail-h): the aside
+        then narrows, still at 3/4, so both heights keep matching.
+     --aside-w: the width at which the aside content exactly fills --row-h,
+     clamped between --aside-min (4 social icons in a row) and --aside-max. */
+  @media (width > 900px) {
+    --header-h: 5rem;
+    --social-h: 4.5rem;
+    --aside-min: 14rem;
+    --aside-max: 250px;
+    --avail-h: calc(100dvh - 4rem - var(--header-h) - 1rem);
+    --aside-ideal-h: calc(var(--aside-max) * 4 / 3 + 1rem + var(--social-h));
+    --top-space-max: 35dvh;
+    --tall-min-h: calc(100dvh - var(--top-space-max) - 2rem - var(--header-h) - 1rem);
+    --row-h: min(var(--avail-h), max(var(--aside-ideal-h), var(--tall-min-h)));
+    --aside-w: clamp(
+      var(--aside-min),
+      calc((var(--row-h) - var(--social-h) - 1rem) * 3 / 4),
+      var(--aside-max)
+    );
+    grid-template-rows: var(--header-h) var(--row-h);
+    grid-template-columns: var(--aside-w) minmax(0, 1fr);
+  }
+  @media (min-width: 1200px) {
+    --aside-min: 17rem;
+    --aside-max: 280px;
+  }
+  @media (min-width: 1440px) {
+    --aside-max: 300px;
+  }
+  @media (min-width: 1920px) {
+    --aside-max: 350px;
   }
   & > h1 {
     grid-area: heading;
@@ -104,6 +148,10 @@
     gap: clamp(0.5rem, calc(6.7cqi - 3rem), 2rem);
     z-index: 999;
     position: relative;
+    /* fixed height on desktop: --row-h depends on it */
+    @media (width > 900px) {
+      block-size: var(--header-h);
+    }
 
     /* Tight range above the mobile breakpoint: use the full row,
        avatar at the start and controls at the end */
@@ -194,6 +242,37 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+    }
+
+    /* Desktop: avatar card at 3/4, social card below, content at the top
+       (on tall screens the free space stays at the end of the aside).
+       The avatar card only shrinks below 3/4 when the aside is already at
+       its 17rem minimum; the photo is then cropped, never overflowing. */
+    @media (width > 900px) {
+      min-height: 0;
+      justify-content: start;
+      .glass.glass-intense {
+        aspect-ratio: 3 / 4;
+        flex: 0 1 auto;
+        min-height: 0;
+        overflow: clip;
+        .avatar {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+      }
+      section:last-child {
+        flex: none;
+        block-size: var(--social-h);
+      }
+    }
+    /* narrow desktop (aside ≤ 250px): tighter icon row so all 4 fit */
+    @media (900px < width < 1200px) {
+      .social-links ul {
+        gap: 0.5rem;
+        padding-inline: 0.75rem;
+      }
     }
   }
 
