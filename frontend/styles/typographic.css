@@ -97,6 +97,44 @@
 }
 
 /* =========================
+   METRIC-MATCHED FALLBACKS
+   Arial resized to Saans/Haffer proportions (width via size-adjust,
+   vertical metrics via the overrides), so text keeps its place while the
+   web fonts load and the swap doesn't move the layout.
+   Values measured from the real fonts (canvas measureText vs Arial).
+   Used in --font-body / --font-display (styles.css).
+========================= */
+
+@font-face {
+  font-family: "Saans Fallback";
+  src: local("Arial"), local("ArialMT");
+  size-adjust: 98%;
+  ascent-override: 98%;
+  descent-override: 20%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Haffer Fallback";
+  src: local("Arial"), local("ArialMT");
+  font-weight: 100 600;
+  size-adjust: 99.2%;
+  ascent-override: 95%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Haffer Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 700 900;
+  size-adjust: 100.7%;
+  ascent-override: 95%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+/* =========================
    BASE
 ========================= */
 

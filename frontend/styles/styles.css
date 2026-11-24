@@ -1,6 +1,6 @@
 :root {
-  --font-body: "Saans", sans-serif;
-  --font-display: "Haffer", sans-serif;
+  --font-body: "Saans", "Saans Fallback", sans-serif;
+  --font-display: "Haffer", "Haffer Fallback", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
 
   /* Asymmetric corner shapes shared by content components */
@@ -74,7 +74,7 @@
 
 body {
   background-color: rgb(34, 34, 34);
-  background-image: url("../img/bg.jpg");
+  background-image: url("../img/bg.webp");
   background-repeat: no-repeat;
   background-size: cover;
   background-attachment: fixed;
@@ -108,7 +108,7 @@ body {
     gap: 1rem;
     list-style: none;
     margin: 0;
-    padding: 1.25rem;
+    padding: .875rem 1.25rem;
     li {
       margin-bottom: 0;
       a {
@@ -128,24 +128,61 @@ body {
   }
 }
 
+/* Circular avatar crop, shared by the header button (.avatar-btn) and the
+   info drawer (.info-drawer__avatar). The element sets its own size.
+   The photo is larger than the circle and pushed down, so its bottom edge
+   (cut torso) falls outside the circle and the face sits near its center.
+   Tune here: zoom = photo width vs. the circle, y = offset from the circle's
+   top (% of its height; higher = lower), x = horizontal nudge (% of its
+   width; higher = to the right). Solid accent background; a hairline ring
+   keeps the edge visible over the glass (mostly in dark mode). */
+.avatar-crop {
+  --avatar-zoom: 115%;
+  --avatar-y: 8%;
+  --avatar-x: 4%;
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  overflow: hidden;
+  background-color: var(--accent-color);
+  box-shadow: 0 0 0 1px var(--line-color);
+  img {
+    position: absolute;
+    top: var(--avatar-y);
+    left: calc(50% + var(--avatar-x));
+    /* only the width is set: height follows the photo's ratio (never stretched) */
+    width: var(--avatar-zoom);
+    height: auto;
+    max-width: none;
+    translate: -50% 0;
+    /* hover zoom (.avatar-btn) grows around the face, not the image center */
+    transform-origin: 50% 30%;
+  }
+}
+
 header {
   .avatar-btn {
     display: flex;
     align-items: center;
     justify-content: center;
     width: 2.75rem;
-    border-radius: 50%;
-    overflow: hidden;
-    background-color: var(--accent-color);
-    transition: all 0.25s ease-out;
-    aspect-ratio: 1 / 1;
+    flex: none;
     /* breathing room between the avatar and the nav items, scales with the layout
        (cqi = % of .layout's width, a size container) */
-    margin-inline-end: clamp(0.25rem, 3cqi, 2.5rem);
-    img {
-      min-width: 50px;
-      object-fit: contain;
-      object-position: -0.25rem 1rem;
+    /* shrinks to ~0 near the 900px breakpoint, where the header is tightest */
+    margin-inline-end: clamp(0rem, calc(12cqi - 6.5rem), 2.5rem);
+    @media (prefers-reduced-motion: no-preference) {
+      img {
+        transition: scale 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+    }
+    /* it opens a drawer: a zoom on the photo (not the circle) invites the click */
+    &:hover img {
+      scale: 1.14;
+    }
+    &:focus-visible {
+      outline: 2px solid var(--form-accent);
+      outline-offset: 2px;
     }
   }
   nav {
@@ -165,7 +202,8 @@ header {
           color: color-mix(in srgb, var(--accent-color) 75%, transparent);
           font-family: var(--font-mono);
           text-decoration: none;
-          padding: 0.75rem clamp(0.625rem, 1.6cqi, 1rem);
+          /* inline padding tightens on narrow layouts (10px at the breakpoint, 1rem from ~1100px) */
+          padding: 0.75rem clamp(0.625rem, calc(4cqi - 1.75rem), 1rem);
           display: inline-block;
           border-radius: 0.75rem 0.25rem 0.75rem 0.25rem;
           transition: color 0.2s ease-out, background-color 0.2s ease-out, box-shadow 0.2s ease-out;
@@ -189,6 +227,66 @@ header {
         }
       }
     }
+  }
+
+  /* Controls group (language + theme): hairline divider from the main nav.
+     Both spacings stay tight near the breakpoint and open up on wide layouts:
+     - divider → language: 1rem at the breakpoint; matches the header gap on
+       the nav side (~28px at a 1136px layout, 2rem at max width)
+     - language → theme: 20px → 28px (gap set in layout.css, next to the
+       generic "header > *" gap it overrides)
+     The divider is the border: padding-block makes it a bit taller than the
+     controls (doesn't grow the header, which is sized by the nav links). */
+  .header__controls {
+    border-inline-start: 1px solid var(--line-color);
+    padding-inline-start: clamp(1rem, calc(6cqi - 2.5rem), 2rem);
+    padding-block: 0.25rem;
+  }
+
+  /* Language switch: one link, plain mono text "ES/EN", no pill. A click
+     anywhere switches to the other language. The current language stands out
+     by type (accent + weight + underline + size) and comes first via "order"
+     (DOM order stays fixed). js/ui/lang-switch.js animates the swap.
+     Label sizes are em-based on the link (--fs-8 here, larger in the mobile
+     menu): current 1em, other 0.75em. Labels and "/" share the baseline. */
+  .lang-switch {
+    display: inline-flex;
+    align-items: baseline;
+    /* ~24px target (WCAG 2.5.8) for the whole control */
+    padding-block: 0.25rem;
+    font-family: var(--font-mono);
+    font-size: var(--fs-8);
+    color: var(--text-muted);
+    text-decoration: none;
+    border-radius: 0.25rem;
+    &:focus-visible {
+      outline: 2px solid var(--form-accent);
+      outline-offset: 2px;
+    }
+    /* hovering any part lights up the language you'd switch to
+       (not right after a click, until the pointer leaves: js/ui/lang-switch.js) */
+    &:hover:not([data-just-switched]) .lang-switch__label:not([data-current]) {
+      color: var(--accent-color);
+    }
+  }
+  .lang-switch__label {
+    order: 2;
+    font-size: 0.75em;
+    /* the swap animation scales from the bottom-left, near the baseline */
+    transform-origin: left bottom;
+    transition: color 0.2s ease-out;
+    &[data-current] {
+      order: 0;
+      font-size: 1em;
+      color: var(--accent-color);
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.3em;
+    }
+  }
+  .lang-switch__sep {
+    order: 1;
   }
 }
 
@@ -234,6 +332,18 @@ header {
         .custom-switch {
           transform: scale(1.25);
         }
+      }
+      /* controls are pinned to the corners: the group itself has no box */
+      .header__controls {
+        border: 0;
+        padding: 0;
+      }
+      .lang-switch {
+        position: absolute;
+        bottom: 2rem;
+        left: 2rem;
+        /* base size for the em-based labels (current 1em, other 0.75em) */
+        font-size: var(--fs-5);
       }
       nav {
         width: 100%;

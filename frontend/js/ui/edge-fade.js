@@ -14,12 +14,20 @@
 // to it passes that zone without a fade. Keeping the block clean wins.
 //
 // Scroll + requestAnimationFrame: one measurement per frame (2 rects per
-// block), cheap and exact.
+// block), cheap and exact. No style reads or DOM queries while scrolling.
 
 const wrapper = document.querySelector("main > .content-wrapper");
 const desktop = window.matchMedia("(min-width: 901px)");
 
 let frame = 0;
+// Static markup: the flush blocks and the zone height are read once (zone again on resize)
+const blocks = wrapper ? [...wrapper.querySelectorAll("[data-edge-flush]")] : [];
+let zone = 0;
+
+function readZone() {
+  // Fade zone height, resolved in px (--fade-size is registered as <length>)
+  zone = parseFloat(getComputedStyle(wrapper).getPropertyValue("--fade-size")) || 0;
+}
 
 function setFade(edge, on) {
   const attr = `data-fade-${edge}`;
@@ -41,13 +49,11 @@ function measure() {
   }
 
   const area = wrapper.getBoundingClientRect();
-  // Fade zone height, resolved in px (--fade-size is registered as <length>)
-  const zone = parseFloat(getComputedStyle(wrapper).getPropertyValue("--fade-size")) || 0;
 
   let topTouched = false;
   let bottomTouched = false;
 
-  wrapper.querySelectorAll("[data-edge-flush]").forEach((block) => {
+  blocks.forEach((block) => {
     const rect = block.getBoundingClientRect();
     if (rect.top < area.top + zone && rect.bottom > area.top) topTouched = true;
     if (rect.bottom > area.bottom - zone && rect.top < area.bottom) bottomTouched = true;
@@ -69,11 +75,17 @@ function syncScrollbarWidth() {
   document.documentElement.style.setProperty("--scrollbar-w", `${wrapper.offsetWidth - wrapper.clientWidth}px`);
 }
 
+function onResize() {
+  syncScrollbarWidth();
+  readZone();
+  schedule();
+}
+
 if (wrapper) {
   syncScrollbarWidth();
-  window.addEventListener("resize", syncScrollbarWidth, { passive: true });
+  readZone();
+  window.addEventListener("resize", onResize, { passive: true });
   wrapper.addEventListener("scroll", schedule, { passive: true });
-  window.addEventListener("resize", schedule, { passive: true });
-  desktop.addEventListener("change", schedule);
+  desktop.addEventListener("change", onResize);
   measure();
 }

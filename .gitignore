@@ -61,3 +61,7 @@ frontend/img/iconos-raw/
 # TREE: Estructura del proyecto / bash: tree -a -I 'node_modules|.git' > structure.txt
 # =========================
 structure.txt
+# =========================
+# Notas de contenido locales (raíz)
+# =========================
+/*.txt

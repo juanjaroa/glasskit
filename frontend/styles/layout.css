@@ -11,7 +11,7 @@
   grid-template-areas:
     "header header"
     "aside main";
-  grid-template-columns: 300px 1fr;
+  grid-template-columns: 320px 1fr;
   align-content: end;
   @media (min-width: 1600px) {
     max-width: 1500px;
@@ -99,9 +99,20 @@
     max-width: 100%;
     justify-self: end;
     align-self: start;
-    gap: clamp(0.75rem, 2.5cqi, 2rem);
+    /* 0.5rem at the 900px breakpoint (where the header is tightest),
+       ~28px at a 1136px layout, 2rem at max width */
+    gap: clamp(0.5rem, calc(6.7cqi - 3rem), 2rem);
     z-index: 999;
     position: relative;
+
+    /* Tight range above the mobile breakpoint: use the full row,
+       avatar at the start and controls at the end */
+    /* range syntax: starts right where (max-width: 900px) ends, with no gap for
+       fractional viewport widths (zoom, DevTools), unlike min-width: 901px */
+    @media (900px < width <= 1024px) {
+      justify-self: stretch;
+      justify-content: space-between;
+    }
 
     @media (max-width: 900px) {
       position: fixed;
@@ -119,6 +130,10 @@
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
+    }
+    /* language → theme (see .header__controls in styles.css): 20px at the breakpoint, up to 28px */
+    & > .header__controls {
+      gap: clamp(1.25rem, calc(3cqi - 0.5rem), 1.75rem);
     }
   }
 
@@ -875,7 +890,7 @@
   }
 
   /* ---------- Tooltips ----------
-     A single floating tooltip (.skill-tip, created by js/ui/skill-tooltips.js
+     A single floating tooltip (.tip, created by js/ui/tooltips.js
      and styled at the end of this file) shows level info on hover, focus
      or tap. It lives outside main's scroll area, so it can't cause
      horizontal scroll. */
@@ -1346,33 +1361,85 @@
 }
 
 /* =========================
-   SKILL TOOLTIP (floating)
-   Single element appended to <body> by js/ui/skill-tooltips.js.
+   TOOLTIP (floating, site-wide)
+   Single element appended to <body> by js/ui/tooltips.js; every hint
+   on the site (data-tooltip, abbr[title], skill levels) uses it.
    position: fixed → outside main's scroll area, never causes overflow.
+   Subtle glass, same language as .glass: translucent tint + blur, faint
+   theme glows, hairline edge. The tint stays fairly opaque so the text
+   keeps its contrast over any background.
 ========================= */
-.skill-tip {
+.tip {
+  --tip-bg: rgba(255, 255, 255, 0.5);
+  --tip-edge: rgba(255, 255, 255, 0.6);
+  --tip-glow-a: rgba(0, 255, 255, 0.04);
+  --tip-glow-b: rgba(255, 0, 255, 0.03);
+
   position: fixed;
   z-index: 1000;
   top: 0;
   left: 0;
   max-width: min(16rem, calc(100vw - 1rem));
-  padding: 0.4em 0.7em;
+  padding: 0.33em 0.66em;
   font-family: var(--font-body);
   font-size: var(--fs-9);
   font-weight: 500;
   line-height: 1.4;
-  color: var(--accent-color-contrast);
-  background: var(--accent-color);
-  border-radius: 0.6em 0.2em 0.6em 0.2em;
+  color: var(--accent-color);
+  background:
+    radial-gradient(circle at 0 0, var(--tip-glow-a), transparent 70%),
+    radial-gradient(circle at 100% 100%, var(--tip-glow-b), transparent 70%),
+    var(--tip-bg);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid var(--tip-edge);
+  border-radius: var(--radius-tag);
+  /* no inset top shine: with the border it read as a misaligned top edge */
+  box-shadow: 0 0.5rem 1.25rem -0.6rem rgba(0, 0, 0, 0.35);
   pointer-events: none;
   opacity: 0;
   visibility: hidden;
+  translate: 0 2px;
   @media (prefers-reduced-motion: no-preference) {
-    transition: opacity 0.15s ease, visibility 0.15s;
+    transition: opacity 0.15s ease, translate 0.15s ease, visibility 0.15s;
   }
   &.is-visible {
     opacity: 1;
     visibility: visible;
+    translate: none;
+    /* hoverable, so the pointer can rest on it (WCAG 1.4.13) */
+    pointer-events: auto;
+  }
+}
+
+.dark .tip {
+  --tip-bg: rgba(24, 24, 28, 0.52);
+  --tip-edge: rgba(255, 255, 255, 0.1);
+  --tip-glow-a: rgba(0, 255, 119, 0.035);
+  --tip-glow-b: rgba(132, 0, 255, 0.04);
+}
+
+/* No translucency wanted: solid surface, same shape */
+@media (prefers-reduced-transparency: reduce) {
+  .tip {
+    --tip-bg: rgb(246, 246, 246);
+    --tip-glow-a: transparent;
+    --tip-glow-b: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .dark .tip {
+    --tip-bg: rgb(30, 30, 34);
+  }
+}
+
+/* High contrast modes: system colors, visible edge */
+@media (forced-colors: active) {
+  .tip {
+    color: CanvasText;
+    background: Canvas;
+    border-color: CanvasText;
+    box-shadow: none;
   }
 }
 

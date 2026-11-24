@@ -79,15 +79,10 @@
   }
 }
 
-/* same crop as the header .avatar-btn */
+/* crop, background and ring: .avatar-crop (styles.css), same as the header .avatar-btn */
 .info-drawer__avatar {
   flex: none;
   width: 3.25rem;
-  aspect-ratio: 1 / 1;
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: center 20%;
-  background-color: var(--accent-color);
 }
 
 .info-drawer__block {

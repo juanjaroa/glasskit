@@ -15,6 +15,9 @@
 		"nodejs_compat"
 	],
 	"assets": { "directory": "../frontend", "binding": "ASSETS" },
+	// Contact form test mode: validates but doesn't send emails (see src/handlers/contact.js).
+	// Not a secret. Remove it (or set "false") to send real emails.
+	"vars": { "CONTACT_DRY_RUN": "true" },
 	"routes": [
 		{ "pattern": "glass-layout.jroa.win", "custom_domain": true }
 	]

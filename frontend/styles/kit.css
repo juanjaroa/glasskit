@@ -383,7 +383,7 @@
 
 /* a photo behind, so glass surfaces have something to blur */
 .kit-stage--photo {
-  background: url("../img/bg.jpg") center / cover no-repeat;
+  background: url("../img/bg.webp") center / cover no-repeat;
   display: grid;
   gap: 1rem;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));

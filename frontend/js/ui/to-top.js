@@ -27,6 +27,11 @@ function goToTop(event) {
   const scroller = mobileQuery.matches ? window : wrapper;
   scroller.scrollTo({ top: 0, behavior: reducedMotion.matches ? "auto" : "smooth" });
 
+  // preventDefault() also cancels the hash update: drop the stale section
+  // anchor (e.g. #contacto) so the URL matches the top of the page.
+  // replaceState: no extra history entry, and no jump (unlike setting location.hash)
+  if (location.hash) history.replaceState(history.state, "", location.pathname + location.search);
+
   // Keyboard users: the button hides on arrival, so hand focus to the intro
   intro.setAttribute("tabindex", "-1");
   intro.focus({ preventScroll: true });

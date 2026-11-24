@@ -1,0 +1,19 @@
+# Cache rules for Cloudflare Workers static assets (this file is not served).
+# Without them every asset is served with max-age=0 and revalidated on each visit.
+# File names carry no content hash, so only assets that never change get
+# `immutable`: rename a font if it is ever replaced.
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/img/*
+  Cache-Control: public, max-age=2592000
+
+/styles/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/js/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/partials/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400

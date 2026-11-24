@@ -9,11 +9,11 @@
 // - Proxies: the theme and custom-cursor switches inside the kit drive the
 //   page's own controls (js/ui/theme-toggle.js, js/ui/cursor-toggle.js).
 //
-// Opening / closing the dialog is handled by modal.js.
+// Opening / closing the dialog is handled by modal.js; the markup is loaded on
+// demand by kit-loader.js, which then calls initKit(). Live values are only
+// computed while the dialog is open.
 
-const dialog = document.getElementById("kit-dialog");
-
-if (dialog) {
+export function initKit(dialog) {
   const root = document.documentElement;
   const scroller = dialog.querySelector(".kit-content");
   const inner = dialog.querySelector(".kit-popup__inner");
@@ -387,25 +387,27 @@ if (dialog) {
 
   /* ---------- Keep everything in sync ---------- */
 
+  // Live values are only needed while the kit is visible
+  const refreshIfOpen = () => dialog.open && refresh();
+
   let timer = 0;
   const later = () => {
     clearTimeout(timer);
-    timer = setTimeout(refresh, 120);
+    timer = setTimeout(refreshIfOpen, 120);
   };
 
   // theme / cursors change <html class>; the dialog's `open` attribute marks opening
   new MutationObserver(() => {
     syncTheme();
     syncCursors();
-    refresh();
+    refreshIfOpen();
   }).observe(root, { attributes: true, attributeFilter: ["class"] });
 
-  new MutationObserver(() => dialog.open && refresh()).observe(dialog, { attributes: true, attributeFilter: ["open"] });
+  new MutationObserver(refreshIfOpen).observe(dialog, { attributes: true, attributeFilter: ["open"] });
 
   window.addEventListener("resize", later, { passive: true });
-  reducedMotion.addEventListener("change", refresh);
+  reducedMotion.addEventListener("change", refreshIfOpen);
 
   syncTheme();
   syncCursors();
-  refresh();
 }

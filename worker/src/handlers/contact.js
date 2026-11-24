@@ -154,6 +154,15 @@ export async function handleContactForm(request, env, ctx) {
 		const safeEmail = escapeHTML(trimmedEmail);
 		const safeMessage = escapeHTML(trimmedMessage);
 
+		// Test mode (wrangler.jsonc → vars.CONTACT_DRY_RUN): everything above is
+		// validated as usual, but no email is sent through Brevo.
+		if (env.CONTACT_DRY_RUN === 'true') {
+			return new Response(JSON.stringify({ ok: true, dryRun: true, message: 'Validación correcta (modo prueba: no se envió el email)' }), {
+				status: 200,
+				headers: { 'Content-Type': 'application/json', ...getCorsHeaders(origin) },
+			});
+		}
+
 		// Email a Juan Roa
 		const contactEmailResponse = await fetch(BREVO_URL, {
 			method: 'POST',
