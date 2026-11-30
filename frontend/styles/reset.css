@@ -9,10 +9,6 @@ body, h1, h2, h3, h4, h5, h6, p, figure, blockquote {
     margin: 0;
 }
 
-p {
-    margin-bottom: 1rem;
-}
-
 p:last-child {
     margin-bottom: 0;
 }
@@ -22,12 +18,6 @@ html {
     -moz-text-size-adjust: none;
     -webkit-text-size-adjust: none;
     text-size-adjust: none;
-}
-
-body {
-    line-height: 1.5;
-    -webkit-font-smoothing: antialiased;
-    font-family: system-ui, sans-serif;
 }
 
 /* 4. Altura estable para layouts tipo app */
@@ -69,12 +59,4 @@ a {
 .no-transitions *::before,
 .no-transitions *::after {
     transition: none !important;
-}
-
-q::before {
-  content: '"';
-}
-
-q::after {
-  content: '"';
 }

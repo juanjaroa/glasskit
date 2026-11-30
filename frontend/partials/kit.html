@@ -71,7 +71,6 @@
                         <tr><th><code>styles.css</code></th><td>Familias (<code>--font-*</code>), formas (<code>--radius-*</code>), <code>.glass</code>, <code>.border-radius-*</code>, fondo y chrome del sitio (header, avatar, redes, volver arriba, scrollbars).</td></tr>
                         <tr><th><code>typographic.css</code></th><td>Tokens tipográficos, <code>@font-face</code>, encabezados, texto y decoración del contenido (<code>.content-wrapper</code>).</td></tr>
                         <tr><th><code>layout.css</code></th><td>Grid del sitio (<code>.layout</code>) y, en el scope compartido <code>:is(.layout, .kit-popup)</code>, la estructura y los componentes de contenido.</td></tr>
-                        <tr><th><code>buttons.css</code></th><td><code>a.regular-btn</code>.</td></tr>
                         <tr><th><code>dialog.css</code></th><td><code>.cv-popup</code>: modal del CV.</td></tr>
                         <tr><th><code>popup.css</code></th><td><code>.about-popup</code> (pantalla completa) y botón de cierre.</td></tr>
                         <tr><th><code>experience-drawer.css</code>, <code>info-drawer.css</code></th><td>Paneles laterales (hoja inferior en pantallas estrechas).</td></tr>
@@ -146,7 +145,6 @@
                 <h4 class="kit-sub">Base</h4>
                 <div class="kit-grid">
                     <div class="kit-swatch" data-token="--accent-color"><span class="kit-swatch__chip"></span><span class="kit-swatch__name">--accent-color</span><span class="kit-swatch__value"></span><span class="kit-swatch__note">Texto, iconos y bordes activos.</span></div>
-                    <div class="kit-swatch" data-token="--accent-color-contrast"><span class="kit-swatch__chip"></span><span class="kit-swatch__name">--accent-color-contrast</span><span class="kit-swatch__value"></span><span class="kit-swatch__note">Texto sobre fondos de acento.</span></div>
                     <div class="kit-swatch" data-token="--surface-color"><span class="kit-swatch__chip"></span><span class="kit-swatch__name">--surface-color</span><span class="kit-swatch__value"></span><span class="kit-swatch__note">Tarjetas, código y hover.</span></div>
                     <div class="kit-swatch" data-token="--surface-light-color"><span class="kit-swatch__chip"></span><span class="kit-swatch__name">--surface-light-color</span><span class="kit-swatch__value"></span><span class="kit-swatch__note">Botones, paneles, <code>.exp-more</code> y <code>.copy-btn</code>.</span></div>
                     <div class="kit-swatch" data-token="--overlay-color"><span class="kit-swatch__chip"></span><span class="kit-swatch__name">--overlay-color</span><span class="kit-swatch__value"></span><span class="kit-swatch__note">Velo del fondo y de los diálogos.</span></div>
@@ -202,8 +200,7 @@
                     <caption>Pares sólidos (WCAG 2.2) · calculados en vivo</caption>
                     <thead><tr><th>Par</th><th>Muestra</th><th>Ratio</th><th>Nivel</th></tr></thead>
                     <tbody>
-                        <tr data-fg="--accent-color-contrast" data-bg="--accent-color"><th>CTA primario</th><td><span class="badge" data-sample>Aa texto</span></td><td data-ratio></td><td data-level></td></tr>
-                        <tr data-fg="#ffffff" data-bg="--form-accent"><th>Botón de envío</th><td><span class="badge" data-sample>Aa texto</span></td><td data-ratio></td><td data-level></td></tr>
+                        <tr data-fg="#ffffff" data-bg="--form-accent"><th>CTA primario, envío y Descargar PDF</th><td><span class="badge" data-sample>Aa texto</span></td><td data-ratio></td><td data-level></td></tr>
                         <tr data-fg="--lvl-dominio-fg" data-bg="--lvl-dominio-bg"><th>Nivel «Dominio»</th><td><span class="badge" data-sample>Aa texto</span></td><td data-ratio></td><td data-level></td></tr>
                     </tbody>
                 </table>
@@ -772,11 +769,10 @@ toggle.addEventListener("change", () => {
                 <p class="form-note">Sin <code>href</code> el enlace no es enfocable ni clicable y se atenúa (opacidad .55). Mismo patrón en el interruptor de idioma del header mientras no haya versión en inglés.</p>
 
                 <figure class="kit-demo">
-                    <figcaption class="kit-caption">Formulario y descarga · <code>button[type="submit"]</code>, <code>a.regular-btn</code></figcaption>
+                    <figcaption class="kit-caption">Formulario · <code>button[type="submit"]</code></figcaption>
                     <div class="kit-stage kit-stage--bare" style="display: grid; gap: 0.75rem; max-inline-size: 22rem" data-kit-source>
                         <button type="submit">Enviar mensaje</button>
                         <button type="submit" disabled>Enviando…</button>
-                        <a href="#" class="regular-btn">Descargar PDF</a>
                     </div>
                 </figure>
 

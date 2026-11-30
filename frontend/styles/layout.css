@@ -28,12 +28,6 @@
     grid-template-rows: var(--header-h) var(--row-h);
     grid-template-columns: var(--aside-w) minmax(0, 1fr);
   }
-  & > h1 {
-    grid-area: heading;
-    display: none;
-    align-self: end;
-    width: max-content;
-  }
   @media (max-width: 900px) {
     height: initial;
     /* header is position: fixed here, no grid row for it */
@@ -41,9 +35,6 @@
       "aside aside"
       "main main";
     grid-template-columns: auto 1fr;
-    & > h1 {
-      display: block !important;
-    }
     aside {
       justify-content: start;
       width: 100% !important;
@@ -157,21 +148,8 @@
     flex-direction: column;
     gap: 1rem;
 
-    h1 {
-      display: none;
-    }
-
     @media (max-width: 900px) {
       flex-direction: row-reverse;
-      width: max-content;
-      h1 {
-        display: flex;
-        flex-direction: column;
-        align-self: end;
-        font-size: 3rem;
-        font-weight: 700;
-        margin-left: auto;
-      }
       img {
         max-width: 250px;
       }
@@ -1417,49 +1395,6 @@
      (Custom cursor set, opt-in via html.custom-cursors: styles/cursors.css) */
   .project[data-status="en-desarrollo"] {
     cursor: not-allowed;
-  }
-
-  /* ---------- Style reference (work-in-progress block) ----------
-     Showcase only: these helpers (labels, .example) never leak into
-     real sections. Its sub-sections are unnumbered and tighter. */
-  .style-reference {
-    padding-top: 2rem;
-    border-top: 1px dashed var(--line-color);
-    > h2,
-    section > h2 {
-      counter-increment: none;
-      &::before {
-        content: none;
-      }
-    }
-    > p {
-      color: var(--text-muted);
-    }
-    section {
-      margin-block: var(--section-gap-tight) 0;
-    }
-    /* element label: name + tag/class in code */
-    h4:not(.example) {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 0.4rem 0.6rem;
-      margin-block: 2rem 0.75rem;
-      font-size: var(--fs-6);
-      font-family: var(--font-body);
-      font-weight: 500;
-      color: var(--text-muted);
-      code {
-        font-size: var(--fs-9);
-        letter-spacing: 0;
-      }
-    }
-    h3 + h4:not(.example) {
-      margin-top: 0;
-    }
-    .example {
-      margin-bottom: 0.4em;
-    }
   }
 }
 

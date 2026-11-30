@@ -51,7 +51,7 @@ function setActive(id) {
 
 function handleIntersect(entries) {
   entries.forEach((entry) => {
-    // Sections without a nav link (intro, style reference) clear the highlight
+    // Sections without a nav link (intro) clear the highlight
     if (entry.isIntersecting) setActive(entry.target.id);
   });
 }

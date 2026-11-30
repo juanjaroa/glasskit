@@ -1,6 +1,5 @@
 :root {
   --accent-color: #222222;
-  --accent-color-contrast: rgb(220, 220, 220);
   --surface-color: rgba(0, 0, 0, 0.08);
   --surface-light-color:rgba(255, 255, 255, 0.2);
   --overlay-color: rgba(255, 255, 255, 0.5);
@@ -45,7 +44,6 @@
 
 .dark {
   --accent-color: rgb(220, 220, 220);
-  --accent-color-contrast: rgb(51, 51, 51);
   --surface-color: rgba(255, 255, 255, 0.08);
   --surface-light-color: var(--surface-color);
   --overlay-color: rgba(0, 0, 0, 0.2);

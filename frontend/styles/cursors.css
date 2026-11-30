@@ -25,7 +25,6 @@ html.custom-cursors :is(
   a[href],
   button:not(:disabled),
   summary,
-  select,
   [data-modal-open],
   [id="menu-toggle"], /* attribute, not #id: keeps this :is() list low-specificity so "help" below can win */
   .theme-toggle-label,

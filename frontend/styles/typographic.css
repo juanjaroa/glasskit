@@ -386,7 +386,6 @@ button,
 label,
 input,
 textarea,
-select,
 fieldset,
 legend {
   font-family: var(--font-body);

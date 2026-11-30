@@ -16,7 +16,6 @@
   src: url("https://dev.iconly.io/public/r9DjpOCUlamk/iconly.woff2?1778791053496") format("woff2");
 }
 
-[class="icon"],
 [class^="icon-"],
 [class*=" icon-"] {
   display: inline-block;
@@ -36,5 +35,4 @@
 .icon-file-word:before { content: "\e003"; }
 .icon-bars:before { content: "\e004"; }
 .icon-xmark:before { content: "\e005"; }
-.icon-chevron-down:before { content: "\e006"; }
 .icon-chevron-up:before { content: "\e007"; }
