@@ -1166,6 +1166,8 @@
     --text-muted: rgba(228, 228, 234, 0.62);
     --line-color: rgba(255, 255, 255, 0.12);
     --surface-color: rgba(255, 255, 255, 0.04);
+    /* links (p a): the band's light text, the theme blue is too dark here */
+    --link-color: var(--accent-color);
     /* glow colors follow the theme, like .glass */
     --band-glow-a: rgba(0, 255, 255, 0.35);
     --band-glow-b: rgba(255, 0, 255, 0.28);

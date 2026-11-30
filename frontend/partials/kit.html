@@ -67,6 +67,7 @@
                     <thead><tr><th>Archivo</th><th>Responsabilidad</th></tr></thead>
                     <tbody>
                         <tr><th><code>reset.css</code></th><td>Reset base.</td></tr>
+                        <tr><th><code>icons.css</code></th><td>Fuente de iconos Iconly (<code>@font-face</code>) y clases <code>.icon-*</code>.</td></tr>
                         <tr><th><code>styles.css</code></th><td>Familias (<code>--font-*</code>), formas (<code>--radius-*</code>), <code>.glass</code>, <code>.border-radius-*</code>, fondo y chrome del sitio (header, avatar, redes, volver arriba, scrollbars).</td></tr>
                         <tr><th><code>typographic.css</code></th><td>Tokens tipográficos, <code>@font-face</code>, encabezados, texto y decoración del contenido (<code>.content-wrapper</code>).</td></tr>
                         <tr><th><code>layout.css</code></th><td>Grid del sitio (<code>.layout</code>) y, en el scope compartido <code>:is(.layout, .kit-popup)</code>, la estructura y los componentes de contenido.</td></tr>
@@ -74,12 +75,13 @@
                         <tr><th><code>dialog.css</code></th><td><code>.cv-popup</code>: modal del CV.</td></tr>
                         <tr><th><code>popup.css</code></th><td><code>.about-popup</code> (pantalla completa) y botón de cierre.</td></tr>
                         <tr><th><code>experience-drawer.css</code>, <code>info-drawer.css</code></th><td>Paneles laterales (hoja inferior en pantallas estrechas).</td></tr>
+                        <tr><th><code>kit.css</code></th><td>Presentación de este kit (prefijo <code>.kit-*</code>). No va en el HTML: <code>kit-loader.js</code> la inyecta tras <code>info-drawer.css</code> al abrir el kit.</td></tr>
                         <tr><th><code>toggle.css</code></th><td>Interruptor de tema.</td></tr>
                         <tr><th><code>form.css</code></th><td>Formulario, campos y validación.</td></tr>
-                        <tr><th><code>theme.css</code></th><td>Tokens de color, tema oscuro y escala de niveles.</td></tr>
+                        <tr><th><code>theme.css</code></th><td>Tokens de color, tema oscuro, escala de niveles y pausa de animaciones fuera de pantalla (<code>.is-offscreen</code>).</td></tr>
                         <tr><th><code>theme-transition.css</code></th><td>Transición circular al cambiar de tema.</td></tr>
                         <tr><th><code>cursors.css</code></th><td>Set de cursores personalizados (opt-in, <code>html.custom-cursors</code>).</td></tr>
-                        <tr><th><code>kit.css</code></th><td>Presentación de este kit (prefijo <code>.kit-*</code>).</td></tr>
+                        <tr><th><code>print.css</code></th><td>Versión impresa (<code>media="print"</code>): oculta la interfaz y deja el contenido.</td></tr>
                     </tbody>
                 </table>
 
@@ -87,6 +89,7 @@
                     <caption>Scripts (js/ui)</caption>
                     <thead><tr><th>Archivo</th><th>Función</th></tr></thead>
                     <tbody>
+                        <tr><th><code>../main.js</code></th><td>Punto de entrada único: importa los módulos de la interfaz y carga bajo demanda el formulario y el easter egg.</td></tr>
                         <tr><th><code>modal.js</code></th><td>Abre y cierra los <code>&lt;dialog&gt;</code> (<code>data-modal-open="id"</code>), clic fuera y <code>.close-btn</code>.</td></tr>
                         <tr><th><code>experience-drawer.js</code></th><td>Copia el contenido de <code>.timeline__more</code> al drawer de experiencia.</td></tr>
                         <tr><th><code>hero-typer.js</code></th><td>Rota las frases del hero (<code>data-phrases</code>).</td></tr>
@@ -99,7 +102,12 @@
                         <tr><th><code>tooltips.js</code></th><td>Tooltip flotante único (<code>.tip</code>) para todo el sitio.</td></tr>
                         <tr><th><code>edge-fade.js</code></th><td>Desvanecido de bordes del scroll y ancho de scrollbar (<code>--scrollbar-w</code>).</td></tr>
                         <tr><th><code>cursor-toggle.js</code></th><td>Activa el set de cursores y recuerda la preferencia.</td></tr>
-                        <tr><th><code>kit.js</code></th><td>Este kit: índice, valores en vivo y bloques copiables.</td></tr>
+                        <tr><th><code>lang-switch.js</code></th><td>Interruptor ES/EN con animación FLIP. Inactivo mientras el enlace no tenga <code>href</code> (sin versión en inglés todavía).</td></tr>
+                        <tr><th><code>sheet-drag.js</code></th><td>Arrastrar hacia abajo el asa (<code>.sheet-handle</code>) cierra las hojas inferiores.</td></tr>
+                        <tr><th><code>offscreen-pause.js</code></th><td>Pausa las animaciones infinitas fuera de pantalla (<code>.is-offscreen</code>).</td></tr>
+                        <tr><th><code>easter-egg.js</code></th><td>Saludo en la consola (cargado bajo demanda).</td></tr>
+                        <tr><th><code>kit-loader.js</code></th><td>Carga este kit (<code>kit.html</code>, <code>kit.css</code> y <code>kit.js</code>) la primera vez que se abre o al anticiparlo (hover / foco en su botón).</td></tr>
+                        <tr><th><code>kit.js</code></th><td>Este kit: índice, valores en vivo y bloques copiables. Cargado bajo demanda por <code>kit-loader.js</code>; <code>/#kit</code> lo abre.</td></tr>
                         <tr><th><code>contact-form/</code></th><td>Validación, envío y mensajes del formulario de contacto; <code>turnstile.js</code> carga Cloudflare Turnstile (anti-bot) bajo demanda.</td></tr>
                     </tbody>
                 </table>
@@ -140,15 +148,18 @@
                     <div class="kit-swatch" data-token="--accent-color"><span class="kit-swatch__chip"></span><span class="kit-swatch__name">--accent-color</span><span class="kit-swatch__value"></span><span class="kit-swatch__note">Texto, iconos y bordes activos.</span></div>
                     <div class="kit-swatch" data-token="--accent-color-contrast"><span class="kit-swatch__chip"></span><span class="kit-swatch__name">--accent-color-contrast</span><span class="kit-swatch__value"></span><span class="kit-swatch__note">Texto sobre fondos de acento.</span></div>
                     <div class="kit-swatch" data-token="--surface-color"><span class="kit-swatch__chip"></span><span class="kit-swatch__name">--surface-color</span><span class="kit-swatch__value"></span><span class="kit-swatch__note">Tarjetas, código y hover.</span></div>
-                    <div class="kit-swatch" data-token="--surface-light-color"><span class="kit-swatch__chip"></span><span class="kit-swatch__name">--surface-light-color</span><span class="kit-swatch__value"></span><span class="kit-swatch__note">Chips, botones y paneles.</span></div>
+                    <div class="kit-swatch" data-token="--surface-light-color"><span class="kit-swatch__chip"></span><span class="kit-swatch__name">--surface-light-color</span><span class="kit-swatch__value"></span><span class="kit-swatch__note">Botones, paneles, <code>.exp-more</code> y <code>.copy-btn</code>.</span></div>
                     <div class="kit-swatch" data-token="--overlay-color"><span class="kit-swatch__chip"></span><span class="kit-swatch__name">--overlay-color</span><span class="kit-swatch__value"></span><span class="kit-swatch__note">Velo del fondo y de los diálogos.</span></div>
                     <div class="kit-swatch" data-token="--text-muted"><span class="kit-swatch__chip"></span><span class="kit-swatch__name">--text-muted</span><span class="kit-swatch__value"></span><span class="kit-swatch__note">Texto secundario y metadatos.</span></div>
                     <div class="kit-swatch" data-token="--line-color"><span class="kit-swatch__chip"></span><span class="kit-swatch__name">--line-color</span><span class="kit-swatch__value"></span><span class="kit-swatch__note">Líneas finas y bordes.</span></div>
+                    <div class="kit-swatch" data-token="--link-color"><span class="kit-swatch__chip"></span><span class="kit-swatch__name">--link-color</span><span class="kit-swatch__value"></span><span class="kit-swatch__note">Enlaces en párrafos (azul en claro, verde claro en oscuro).</span></div>
+                    <div class="kit-swatch" data-token="--focus-ring"><span class="kit-swatch__chip"></span><span class="kit-swatch__name">--focus-ring</span><span class="kit-swatch__value"></span><span class="kit-swatch__note">Anillo de foco (≥3:1 sobre el fondo).</span></div>
+                    <div class="kit-swatch" data-token="--timeline-accent"><span class="kit-swatch__chip"></span><span class="kit-swatch__name">--timeline-accent</span><span class="kit-swatch__value"></span><span class="kit-swatch__note">Línea y puntos de la experiencia.</span></div>
                 </div>
 
                 <h4 class="kit-sub">Formularios y estado</h4>
                 <div class="kit-grid">
-                    <div class="kit-swatch" data-token="--form-accent"><span class="kit-swatch__chip"></span><span class="kit-swatch__name">--form-accent</span><span class="kit-swatch__value"></span><span class="kit-swatch__note">Foco, envío y acentos.</span></div>
+                    <div class="kit-swatch" data-token="--form-accent"><span class="kit-swatch__chip"></span><span class="kit-swatch__name">--form-accent</span><span class="kit-swatch__value"></span><span class="kit-swatch__note">Acción principal (CTA, envío, Descargar PDF) y chip marcado; base de <code>--link-color</code> y <code>--focus-ring</code> en claro.</span></div>
                     <div class="kit-swatch" data-token="--form-surface"><span class="kit-swatch__chip"></span><span class="kit-swatch__name">--form-surface</span><span class="kit-swatch__value"></span><span class="kit-swatch__note">Fondo de campos.</span></div>
                     <div class="kit-swatch" data-token="--form-success"><span class="kit-swatch__chip"></span><span class="kit-swatch__name">--form-success</span><span class="kit-swatch__value"></span><span class="kit-swatch__note">Validación correcta.</span></div>
                     <div class="kit-swatch" data-token="--form-error"><span class="kit-swatch__chip"></span><span class="kit-swatch__name">--form-error</span><span class="kit-swatch__value"></span><span class="kit-swatch__note">Error de validación.</span></div>
@@ -174,6 +185,7 @@
                     <div class="kit-swatch" data-token="--surface-color" data-scope="#kit-band-probe"><span class="kit-swatch__chip"></span><span class="kit-swatch__name">--surface-color</span><span class="kit-swatch__value"></span><span class="kit-swatch__note">Superficies.</span></div>
                     <div class="kit-swatch" data-token="--band-glow-a" data-scope="#kit-band-probe"><span class="kit-swatch__chip"></span><span class="kit-swatch__name">--band-glow-a</span><span class="kit-swatch__value"></span><span class="kit-swatch__note">Brillo A (cambia con el tema).</span></div>
                     <div class="kit-swatch" data-token="--band-glow-b" data-scope="#kit-band-probe"><span class="kit-swatch__chip"></span><span class="kit-swatch__name">--band-glow-b</span><span class="kit-swatch__value"></span><span class="kit-swatch__note">Brillo B (cambia con el tema).</span></div>
+                    <div class="kit-swatch" data-token="--link-color" data-scope="#kit-band-probe"><span class="kit-swatch__chip"></span><span class="kit-swatch__name">--link-color</span><span class="kit-swatch__value"></span><span class="kit-swatch__note">Enlaces de los proyectos.</span></div>
                 </div>
 
                 <h4 class="kit-sub">Brillos del vidrio</h4>
@@ -282,9 +294,8 @@
 
                 <h4 class="kit-sub">Pasos usados</h4>
                 <ul class="kit-rows">
-                    <li class="kit-row"><div class="kit-row__meta"><span class="kit-token">0.25rem</span><span class="kit-live">4px</span></div><div><span class="kit-bar" style="--v: 0.25rem"></span><span class="kit-live">gap del nav</span></div></li>
-                    <li class="kit-row"><div class="kit-row__meta"><span class="kit-token">0.4rem</span><span class="kit-live">6.4px</span></div><div><span class="kit-bar" style="--v: 0.4rem"></span><span class="kit-live">gap de <code>.tags</code></span></div></li>
-                    <li class="kit-row"><div class="kit-row__meta"><span class="kit-token">0.5rem</span><span class="kit-live">8px</span></div><div><span class="kit-bar" style="--v: 0.5rem"></span><span class="kit-live">leyenda de niveles</span></div></li>
+                    <li class="kit-row"><div class="kit-row__meta"><span class="kit-token">0.25rem</span><span class="kit-live">4px</span></div><div><span class="kit-bar" style="--v: 0.25rem"></span><span class="kit-live">gap del nav, <code>.tags</code> y <code>.skill-legend</code></span></div></li>
+                    <li class="kit-row"><div class="kit-row__meta"><span class="kit-token">0.5rem</span><span class="kit-live">8px</span></div><div><span class="kit-bar" style="--v: 0.5rem"></span><span class="kit-live">filas de <code>.skill-scale</code>, <code>.form-chips</code></span></div></li>
                     <li class="kit-row"><div class="kit-row__meta"><span class="kit-token">0.75rem</span><span class="kit-live">12px</span></div><div><span class="kit-bar" style="--v: 0.75rem"></span><span class="kit-live">acciones del hero, filas de formulario</span></div></li>
                     <li class="kit-row"><div class="kit-row__meta"><span class="kit-token">1rem</span><span class="kit-live">16px</span></div><div><span class="kit-bar" style="--v: 1rem"></span><span class="kit-live">rejillas de tarjetas y proyectos</span></div></li>
                     <li class="kit-row"><div class="kit-row__meta"><span class="kit-token">1.25rem</span><span class="kit-live">20px</span></div><div><span class="kit-bar" style="--v: 1.25rem"></span><span class="kit-live">padding de tarjetas</span></div></li>
@@ -302,7 +313,7 @@
                 <ul class="kit-rows">
                     <li class="kit-row"><div class="kit-row__meta"><span class="kit-token">--radius-card</span><span class="kit-live" data-live="border-radius"></span></div><div class="kit-shape kit-sample" style="border-radius: var(--radius-card)">Tarjetas, código, acordeón</div></li>
                     <li class="kit-row"><div class="kit-row__meta"><span class="kit-token">--radius-chip</span><span class="kit-live" data-live="border-radius"></span></div><div class="kit-shape kit-sample" style="border-radius: var(--radius-chip)">Botones y chips interactivos</div></li>
-                    <li class="kit-row"><div class="kit-row__meta"><span class="kit-token">--radius-tag</span><span class="kit-live" data-live="border-radius"></span></div><div class="kit-shape kit-sample" style="border-radius: var(--radius-tag)">Etiquetas y niveles (escala con el texto)</div></li>
+                    <li class="kit-row"><div class="kit-row__meta"><span class="kit-token">--radius-tag</span><span class="kit-live" data-live="border-radius"></span></div><div class="kit-shape kit-sample" style="border-radius: var(--radius-tag)">Tooltip (<code>.tip</code>) y botón Copiar del kit (escala con el texto)</div></li>
                     <li class="kit-row"><div class="kit-row__meta"><span class="kit-token">.border-radius-a</span><span class="kit-live" data-live="border-radius"></span></div><div class="kit-shape kit-sample border-radius-a">Tarjeta principal (<code>main</code>)</div></li>
                     <li class="kit-row"><div class="kit-row__meta"><span class="kit-token">.border-radius-b</span><span class="kit-live" data-live="border-radius"></span></div><div class="kit-shape kit-sample border-radius-b">Tarjetas del lateral (<code>aside</code>)</div></li>
                     <li class="kit-row"><div class="kit-row__meta"><span class="kit-token">.border-radius-full</span><span class="kit-live" data-live="border-radius"></span></div><div class="kit-shape kit-sample border-radius-full">Píldora del header</div></li>
@@ -312,9 +323,10 @@
                     <caption>Otros radios en uso</caption>
                     <thead><tr><th>Elemento</th><th>Radio</th></tr></thead>
                     <tbody>
-                        <tr><th>Campos <code>input</code>, <code>select</code> y botón de envío</th><td><code>0.75rem 0.25rem 0.75rem 0.25rem</code></td></tr>
+                        <tr><th>Campos <code>input</code> y botón de envío</th><td><code>0.75rem 0.25rem 0.75rem 0.25rem</code></td></tr>
                         <tr><th><code>textarea</code></th><td><code>0.25rem 0.75rem 0.25rem 0.75rem</code></td></tr>
                         <tr><th>Badges (<code>.badge</code>), tags del drawer</th><td><code>1em</code> (píldora)</td></tr>
+                        <tr><th>Tags de habilidad, leyenda (<code>.level-badge</code>), chips del formulario (<code>.chip</code>)</th><td><code>999px</code> (píldora simétrica)</td></tr>
                         <tr><th>Interruptores</th><td><code>100vw</code></td></tr>
                         <tr><th>Hoja inferior de drawers (≤ 600px)</th><td><code>1.25rem 1.25rem 0 0</code></td></tr>
                     </tbody>
@@ -347,7 +359,7 @@
                     <caption>Superficies de vidrio (valores literales del CSS)</caption>
                     <thead><tr><th>Superficie</th><th>Fondo (claro / oscuro)</th><th>Desenfoque</th></tr></thead>
                     <tbody>
-                        <tr><th><code>.glass</code></th><td>rgba(255,255,255,.10) / rgba(0,0,0,.20)</td><td>18px, saturate 140%</td></tr>
+                        <tr><th><code>.glass</code></th><td>rgba(255,255,255,.10) / rgba(0,0,0,.33)</td><td>10px, saturate 140%</td></tr>
                         <tr><th><code>.about-popup</code></th><td>rgba(255,255,255,.16) / rgba(0,0,0,.32)</td><td>28px, saturate 140%</td></tr>
                         <tr><th><code>.about-popup--dense</code></th><td>rgba(255,255,255,.55) / rgba(0,0,0,.66)</td><td>48px, saturate 140%</td></tr>
                         <tr><th>Drawers</th><td>rgba(255,255,255,.22) / rgba(0,0,0,.40)</td><td>28px, saturate 140%</td></tr>
@@ -363,6 +375,7 @@
                     <tbody>
                         <tr><th>Contorno</th><td><code>outline: 3px solid rgba(255,255,255,.033)</code> con <code>outline-offset: -1.5px</code> (2.5px / .02 en oscuro)</td></tr>
                         <tr><th>Sombra</th><td><code>box-shadow: 0 0 1rem var(--surface-color)</code></td></tr>
+                        <tr><th>Fondo de página</th><td><code>bg.webp</code> sobre <code>rgb(34,34,34)</code> con <code>background-blend-mode: screen</code> en ambos temas; el velo <code>--overlay-color</code> lo aclara (claro) u oscurece (oscuro)</td></tr>
                         <tr><th>Brillos</th><td>Dos radiales de 300px con <code>blur(40px)</code> y <code>opacity .2</code> (.5 en <code>.glass-intense</code>)</td></tr>
                     </tbody>
                 </table>
@@ -387,16 +400,16 @@
                     <caption>Animaciones con nombre</caption>
                     <thead><tr><th>Keyframes</th><th>Duración</th><th>Dónde</th></tr></thead>
                     <tbody>
-                        <tr><th><code>hueShift</code>, <code>hueShiftDark</code></th><td>10s ease-in-out, infinita</td><td><code>.glass-intense</code> (tarjeta del avatar). No depende de movimiento reducido.</td></tr>
-                        <tr><th><code>project-sweep</code></th><td>10s ease-in-out, infinita, escalonada</td><td>Reflejo sobre los slots bloqueados.</td></tr>
-                        <tr><th><code>project-lock-pulse</code></th><td>4s ease-in-out, infinita</td><td>Candado de los slots bloqueados.</td></tr>
+                        <tr><th><code>hueShift</code>, <code>hueShiftDark</code></th><td>10s ease-in-out, infinita</td><td><code>.glass-intense</code> (tarjeta del avatar). Solo sin movimiento reducido; se pausa fuera de pantalla.</td></tr>
+                        <tr><th><code>project-sweep</code></th><td>10s ease-in-out, infinita, escalonada</td><td>Reflejo sobre los slots bloqueados. Se pausa fuera de pantalla.</td></tr>
+                        <tr><th><code>project-lock-pulse</code></th><td>4s ease-in-out, infinita</td><td>Candado de los slots bloqueados. Se pausa fuera de pantalla.</td></tr>
                         <tr><th><code>nav-item-in</code></th><td>0.45s, escalonada 55ms</td><td>Items del menú móvil al abrirse.</td></tr>
                         <tr><th><code>about-popup-in</code></th><td>0.25s ease-out</td><td>Entrada del popup.</td></tr>
                         <tr><th><code>exp-drawer-in</code>, <code>info-drawer-in</code> (+ <code>-up</code>)</th><td>0.3s (0.2, 0.8, 0.2, 1)</td><td>Entrada de los drawers (desde abajo en ≤ 600px).</td></tr>
-                        <tr><th><code>scale</code></th><td>1s</td><td>Transición circular al cambiar de tema. No depende de movimiento reducido.</td></tr>
+                        <tr><th><code>scale</code></th><td>1s</td><td>Transición circular al cambiar de tema. Con movimiento reducido el tema cambia sin animación.</td></tr>
                     </tbody>
                 </table>
-                <p class="form-note">Regla: toda animación decorativa va dentro de <code>@media (prefers-reduced-motion: no-preference)</code>. Las dos excepciones de la tabla están anotadas.</p>
+                <p class="form-note">Regla: toda animación decorativa va dentro de <code>@media (prefers-reduced-motion: no-preference)</code>. Sin excepciones; las animaciones infinitas además se pausan fuera de pantalla (<code>offscreen-pause.js</code>).</p>
             </section>
 
             <!-- ---------- Iconografía ---------- -->
@@ -448,14 +461,15 @@
                     <thead><tr><th>Media query</th><th>Qué cambia</th></tr></thead>
                     <tbody>
                         <tr data-media="(max-width: 400px)"><th><code>max-width: 400px</code></th><td>El lateral apila el avatar y las redes; las redes pasan a fila.</td></tr>
-                        <tr data-media="(max-width: 600px)"><th><code>max-width: 600px</code></th><td>Los drawers pasan a hoja inferior.</td></tr>
+                        <tr data-media="(max-width: 600px)"><th><code>max-width: 600px</code></th><td>Los drawers y el modal del CV pasan a hoja inferior, con asa arrastrable (<code>.sheet-handle</code>, <code>sheet-drag.js</code>).</td></tr>
                         <tr data-media="(max-width: 650px)"><th><code>max-width: 650px</code></th><td>Padding y gap del layout a 1rem; el avatar del lateral se amplía.</td></tr>
                         <tr data-media="(max-width: 760px)"><th><code>max-width: 760px</code></th><td>El índice del kit se vuelve barra.</td></tr>
                         <tr data-media="(max-aspect-ratio: 1/1)"><th><code>max-aspect-ratio: 1/1</code></th><td>Pantalla vertical: el popup «Sobre mí» pasa a una columna (foto arriba).</td></tr>
                         <tr data-media="(max-width: 900px)"><th><code>max-width: 900px</code></th><td>Layout apilado, header fijo con menú a pantalla completa, scroll de página en lugar de scroll interno.</td></tr>
-                        <tr data-media="(min-width: 901px)"><th><code>min-width: 901px</code></th><td>El hero ocupa todo el alto de la tarjeta; el contenido se desvanece en los bordes.</td></tr>
+                        <tr data-media="(min-width: 901px)"><th><code>min-width: 901px</code></th><td>El hero ocupa todo el alto de la tarjeta; el contenido se desvanece en los bordes. Header de alto fijo, <code>main</code> tan alto como el lateral (<code>--row-h</code>) y centrado en vertical cuando el lateral no llega al 70&nbsp;% del alto. El lateral mide <code>--aside-w</code>: tope de 250px, 280px desde 1200px, 300px desde 1440px y 350px desde 1920px.</td></tr>
                         <tr data-media="(min-width: 1280px)"><th><code>min-width: 1280px</code></th><td>«Volver arriba» flota en la esquina del viewport.</td></tr>
-                        <tr data-media="(min-width: 1600px)"><th><code>min-width: 1600px</code></th><td>El layout crece hasta 1500px y se centra en vertical.</td></tr>
+                        <tr data-media="(min-width: 1600px)"><th><code>min-width: 1600px</code></th><td>El layout crece hasta 1500px.</td></tr>
+                        <tr data-media="(min-width: 2500px)"><th><code>min-width: 2500px</code></th><td>El layout crece hasta 2000px.</td></tr>
                         <tr data-media="(hover: none)"><th><code>hover: none</code></th><td>Sin cursor: los tags con nivel responden al toque.</td></tr>
                     </tbody>
                 </table>
@@ -467,6 +481,7 @@
                         <tr><th><code>.projects-wrap</code></th><td>18rem · 34rem</td><td>1 → 2 → 3 columnas; los slots son cuadrados.</td></tr>
                         <tr><th><code>.principles-wrap</code></th><td>36rem</td><td>Título encima → título | explicación.</td></tr>
                         <tr><th><code>.timeline</code></th><td>42rem</td><td>Fecha encima → columna lateral de fechas.</td></tr>
+                        <tr><th><code>.skills-grid</code></th><td>17rem por columna</td><td>No es container query: masonry con <code>columns: 17rem 3</code> (1 → 2 → 3 columnas según el ancho disponible).</td></tr>
                         <tr><th><code>.hero</code>, <code>.layout</code></th><td>unidades <code>cqi</code></td><td>Nombre del hero, paddings y holguras del header escalan con su ancho.</td></tr>
                     </tbody>
                 </table>
@@ -487,7 +502,7 @@
                     <caption>Medidas máximas</caption>
                     <thead><tr><th>Elemento</th><th>Valor</th></tr></thead>
                     <tbody>
-                        <tr><th><code>.layout</code></th><td>1200px (1500px desde 1600px); lateral de 300px</td></tr>
+                        <tr><th><code>.layout</code></th><td>1200px (1500px desde 1600px, 2000px desde 2500px); lateral <code>--aside-w</code> de 250 a 350px según el ancho</td></tr>
                         <tr><th>Texto (<code>--measure</code>)</th><td>68ch</td></tr>
                         <tr><th><code>form</code></th><td>42rem</td></tr>
                         <tr><th>Texto del popup</th><td>60ch</td></tr>
@@ -598,7 +613,7 @@
             <!-- ---------- Enlaces ---------- -->
             <section class="kit-section" id="kit-sec-links">
                 <h3>Enlaces</h3>
-                <p class="kit-desc">En el contenido heredan el color y se subrayan con una línea suave que se intensifica al pasar el cursor. Fuera del contenido, los enlaces base usan la fuente mono (nav, redes).</p>
+                <p class="kit-desc">En el contenido se subrayan con una línea suave que se intensifica al pasar el cursor. Dentro de párrafos (<code>.content-wrapper p a</code>) usan <code>--link-color</code>: azul en claro, verde claro en oscuro (en la banda de proyectos, su texto claro). En otros contextos del contenido (listas…) heredan el color. En el drawer de información, los enlaces de párrafo y de créditos también usan <code>--link-color</code>. Fuera del contenido, los enlaces base usan la fuente mono (nav, redes).</p>
 
                 <figure class="kit-demo">
                     <figcaption class="kit-caption"><code>a</code> en contenido</figcaption>
@@ -749,6 +764,14 @@ toggle.addEventListener("change", () => {
                 </figure>
 
                 <figure class="kit-demo">
+                    <figcaption class="kit-caption">No disponible todavía · <code>a.link-btn</code> sin <code>href</code></figcaption>
+                    <div class="kit-stage kit-stage--row kit-stage--bare" data-kit-source>
+                        <a class="link-btn"><i class="icon-github" aria-hidden="true"></i> Repo del kit <span class="visually-hidden">(próximamente)</span></a>
+                    </div>
+                </figure>
+                <p class="form-note">Sin <code>href</code> el enlace no es enfocable ni clicable y se atenúa (opacidad .55). Mismo patrón en el interruptor de idioma del header mientras no haya versión en inglés.</p>
+
+                <figure class="kit-demo">
                     <figcaption class="kit-caption">Formulario y descarga · <code>button[type="submit"]</code>, <code>a.regular-btn</code></figcaption>
                     <div class="kit-stage kit-stage--bare" style="display: grid; gap: 0.75rem; max-inline-size: 22rem" data-kit-source>
                         <button type="submit">Enviar mensaje</button>
@@ -766,16 +789,16 @@ toggle.addEventListener("change", () => {
                         <a href="#" class="to-top is-visible" aria-label="Volver al inicio" data-tooltip>
                             <i class="icon-chevron-up" aria-hidden="true"></i>
                         </a>
-                        <div class="glass border-radius-b">
-                            <nav class="social-links" aria-label="Redes sociales de ejemplo">
-                                <ul>
-                                    <li><a href="#" aria-label="LinkedIn" data-tooltip><i class="icon-linkedin" aria-hidden="true"></i></a></li>
-                                    <li><a href="#" aria-label="GitHub" data-tooltip><i class="icon-github" aria-hidden="true"></i></a></li>
-                                    <li><a href="#" aria-label="Correo electrónico" data-tooltip><i class="icon-envelop" aria-hidden="true"></i></a></li>
-                                    <li><a href="#" aria-label="Curriculum Vitae" data-tooltip><i class="icon-file-word" aria-hidden="true"></i></a></li>
-                                </ul>
-                            </nav>
-                        </div>
+                        <!-- the nav itself is the card; the CV opens a dialog, so it's a button
+                             (on the site: data-modal-open="modal" aria-haspopup="dialog") -->
+                        <nav class="glass border-radius-b social-links" aria-label="Redes sociales de ejemplo">
+                            <ul>
+                                <li><a href="#" aria-label="LinkedIn (se abre en una pestaña nueva)" data-tooltip="LinkedIn"><i class="icon-linkedin" aria-hidden="true"></i></a></li>
+                                <li><a href="#" aria-label="GitHub (se abre en una pestaña nueva)" data-tooltip="GitHub"><i class="icon-github" aria-hidden="true"></i></a></li>
+                                <li><a href="#" aria-label="Enviar correo (se abre en una pestaña nueva)" data-tooltip="Correo"><i class="icon-envelop" aria-hidden="true"></i></a></li>
+                                <li><button type="button" class="see-resume" aria-label="Ver currículum" data-tooltip><i class="icon-file-word" aria-hidden="true"></i></button></li>
+                            </ul>
+                        </nav>
                     </div>
                 </figure>
 
@@ -794,7 +817,7 @@ toggle.addEventListener("change", () => {
             <!-- ---------- Badges ---------- -->
             <section class="kit-section" id="kit-sec-badges">
                 <h3>Badges, tags y niveles</h3>
-                <p class="kit-desc">Un <code>.badge</code> etiqueta; un <code>&lt;li data-level&gt;</code> dentro de <code>.tags</code> indica tecnología y nivel. El nivel se codifica con la cantidad de relleno, no solo con color.</p>
+                <p class="kit-desc">Un <code>.badge</code> etiqueta; un <code>&lt;li data-level&gt;</code> dentro de <code>.tags</code> indica tecnología y nivel. El nivel se codifica con la cantidad de relleno, no solo con color. En cada tarjeta, los tags van de mayor a menor dominio.</p>
 
                 <figure class="kit-demo">
                     <figcaption class="kit-caption"><code>.badge</code></figcaption>
@@ -832,6 +855,7 @@ toggle.addEventListener("change", () => {
                         <tr><th>(sin nivel)</th><td>Concepto, no tecnología: <code>.tags--concepts</code>.</td><td>Neutro</td></tr>
                     </tbody>
                 </table>
+                <p class="form-note">Forma compartida por los tags y las insignias de la leyenda (<code>.level-badge</code>): píldora simétrica (<code>999px</code>), <code>padding: 0.2rem 0.7rem</code>, <code>font-size: var(--fs-9)</code>, <code>min-height: 1.75rem</code>, peso 400 y <code>gap: 0.25rem</code>; las mismas medidas que los chips del formulario (<code>.chip</code>).</p>
                 <p class="form-note">Cada tag con nivel expone su nivel a lectores de pantalla con texto alternativo CSS (<code>content: "" / ", nivel: dominio"</code>).</p>
             </section>
 
@@ -841,9 +865,11 @@ toggle.addEventListener("change", () => {
                 <p class="kit-desc">Un único tooltip flotante de cristal (<code>.tip</code>) para todo el sitio, gestionado por <code>tooltips.js</code>. Se activa con <code>data-tooltip</code> (vacío = repite el <code>aria-label</code>; con texto = ese texto), en <code>abbr[title]</code> y en los niveles de habilidades. Es <code>aria-hidden</code>: el significado siempre vive en el DOM (<code>aria-label</code>, <code>aria-describedby</code> o el <code>title</code> de la abreviatura). No uses <code>title</code> en enlaces ni botones.</p>
 
                 <figure class="kit-demo">
-                    <figcaption class="kit-caption">Leyenda · <code>.skill-legend</code> + <code>.level-badge</code></figcaption>
+                    <figcaption class="kit-caption">Escala de dominio · <code>.skill-scale</code> › <code>.skill-scale__label</code> + <code>.skill-legend</code> › <code>.level-badge</code></figcaption>
                     <div class="kit-stage content-wrapper" data-kit-source>
-                        <ul class="skill-legend" aria-label="Niveles de experiencia">
+                        <div class="skill-scale">
+                        <p class="skill-scale__label" id="kit-skill-scale-label">Escala de dominio:</p>
+                        <ul class="skill-legend" aria-labelledby="kit-skill-scale-label">
                             <li data-level="dominio">
                                 <button type="button" class="level-badge" aria-describedby="kit-tip-dominio">Dominio</button>
                                 <span class="tooltip" role="tooltip" id="kit-tip-dominio">Experiencia sólida y uso autónomo en proyectos.</span>
@@ -861,6 +887,7 @@ toggle.addEventListener("change", () => {
                                 <span class="tooltip" role="tooltip" id="kit-tip-exploracion">Tecnología que estoy explorando y aplicando en proyectos propios.</span>
                             </li>
                         </ul>
+                        </div>
                     </div>
                 </figure>
 
@@ -869,7 +896,7 @@ toggle.addEventListener("change", () => {
                     <thead><tr><th>Entrada</th><th>Resultado</th></tr></thead>
                     <tbody>
                         <tr><th>Ratón</th><td>Aparece al pasar el cursor y se oculta al salir.</td></tr>
-                        <tr><th>Teclado</th><td>Aparece mientras una insignia de la leyenda tiene foco visible.</td></tr>
+                        <tr><th>Teclado</th><td>Aparece mientras el elemento tiene foco visible (insignias de la leyenda, redes, volver arriba, interruptor de tema…).</td></tr>
                         <tr><th>Toque / clic</th><td>Alterna y se queda fijo; tocar fuera lo cierra.</td></tr>
                         <tr><th><kbd>Esc</kbd>, scroll, resize</th><td>Lo cierran (WCAG 1.4.13).</td></tr>
                         <tr><th>Posición</th><td>Encima del elemento (debajo si no cabe) y siempre dentro del viewport.</td></tr>
@@ -912,7 +939,7 @@ toggle.addEventListener("change", () => {
                                 <label>
                                     <span class="field-head">
                                         <span>Mensaje</span>
-                                        <small class="field-hint" id="kit-message-hint" aria-hidden="true">Mín. 10 · <span>0</span>/1000</small>
+                                        <small class="field-hint" id="kit-message-hint" aria-hidden="true">Mín. 10 · <span data-char-count>0</span>/1000</small>
                                     </span>
                                     <textarea name="message" rows="3" minlength="10" maxlength="1000" required
                                         aria-describedby="kit-message-hint"
@@ -939,10 +966,23 @@ toggle.addEventListener("change", () => {
                     <thead><tr><th>Estado</th><th>Cómo se ve</th></tr></thead>
                     <tbody>
                         <tr><th>Reposo / hover</th><td>Borde neutro; al hover, borde al 60% de <code>--form-accent</code>.</td></tr>
-                        <tr><th>Foco vacío</th><td>Contorno de 3px en <code>--form-accent</code>.</td></tr>
+                        <tr><th>Foco vacío</th><td>Contorno de 3px en <code>--focus-ring</code>.</td></tr>
                         <tr><th>Foco válido</th><td>Contorno de 3px en <code>--form-success</code>.</td></tr>
                         <tr><th>Inválido con texto</th><td>Contorno de 3px en <code>--form-error</code> e icono de error dentro del campo (el texto no se mueve: el espacio está reservado). En el mensaje, la ayuda pasa a rojo.</td></tr>
                         <tr><th>Obligatorio</th><td>Asterisco en la etiqueta (<code>label:has(:required)</code>), oculto a lectores de pantalla porque <code>required</code> ya se anuncia.</td></tr>
+                    </tbody>
+                </table>
+
+                <table class="kit-spec">
+                    <caption>Chips de motivo (<code>.chip</code>)</caption>
+                    <thead><tr><th>Estado</th><th>Cómo se ve</th></tr></thead>
+                    <tbody>
+                        <tr><th>Reposo</th><td>Píldora simétrica (<code>999px</code>), fondo <code>--form-surface</code>.</td></tr>
+                        <tr><th>Hover</th><td>Borde al 60% de <code>--form-accent</code>, solo con ratón (<code>@media (hover: hover)</code>): en táctil no se queda pegado.</td></tr>
+                        <tr><th>Pulsación</th><td><code>:active</code> escala a 0.96 (0.1s), solo con movimiento permitido.</td></tr>
+                        <tr><th>Marcado</th><td>Relleno <code>--form-accent</code> con texto blanco, instantáneo. Un segundo toque o <kbd>Espacio</kbd> lo desmarca.</td></tr>
+                        <tr><th>Foco</th><td><code>:has(:focus-visible)</code>: contorno de 2px en <code>--focus-ring</code>.</td></tr>
+                        <tr><th>Táctil</th><td><code>touch-action: manipulation</code> (sin espera de doble toque), sin resaltado gris y área táctil ampliada con <code>::after</code> (<code>inset: -0.25rem</code>).</td></tr>
                     </tbody>
                 </table>
             </section>
@@ -950,15 +990,14 @@ toggle.addEventListener("change", () => {
             <!-- ---------- Interruptores ---------- -->
             <section class="kit-section" id="kit-sec-switches">
                 <h3>Interruptores</h3>
-                <p class="kit-desc">Dos formatos: el del tema (sol y luna, en el header) y el de funciones experimentales (en el panel «Sobre este portafolio»).</p>
+                <p class="kit-desc">Dos formatos: el del tema (sol y luna, en el header) y el de funciones experimentales (en el panel «Sobre este portafolio»; ese bloque está oculto por ahora y el set de cursores se prueba desde el índice de este kit).</p>
 
                 <figure class="kit-demo">
                     <figcaption class="kit-caption"><code>.custom-switch</code>, <code>.info-drawer__switch</code></figcaption>
                     <div class="kit-stage kit-stage--row kit-stage--bare" data-kit-source>
                         <label class="theme-toggle-label">
-                            <span class="visually-hidden">Interruptor de ejemplo</span>
                             <span class="custom-switch">
-                                <input type="checkbox">
+                                <input type="checkbox" role="switch" aria-label="Interruptor de ejemplo">
                                 <span class="toggle-switch"></span>
                             </span>
                         </label>
@@ -974,10 +1013,10 @@ toggle.addEventListener("change", () => {
             <!-- ---------- Tarjetas ---------- -->
             <section class="kit-section" id="kit-sec-cards">
                 <h3>Tarjetas y bloques</h3>
-                <p class="kit-desc">Los bloques de contenido del portafolio. Cada uno se adapta a su propio ancho (container queries).</p>
+                <p class="kit-desc">Los bloques de contenido del portafolio. Cada uno se adapta a su propio ancho (container queries o, en las habilidades, columnas CSS).</p>
 
                 <figure class="kit-demo">
-                    <figcaption class="kit-caption">Área de habilidades · <code>.skills-grid</code> &gt; <code>.skill-area</code></figcaption>
+                    <figcaption class="kit-caption">Área de habilidades · <code>.skills-grid</code> (masonry con <code>columns: 17rem 3</code>: hasta 3 columnas, cada tarjeta con su altura) &gt; <code>.skill-area</code></figcaption>
                     <div class="kit-stage content-wrapper" data-kit-source>
                         <div class="skills-grid">
                             <article class="skill-area">
@@ -1049,7 +1088,7 @@ toggle.addEventListener("change", () => {
                                     </p>
                                 </div>
                                 <p class="timeline__summary">Desarrollo, mantenimiento y soporte de sitios WordPress para clientes de Estados Unidos.</p>
-                                <button type="button" class="exp-more">Ver detalles</button>
+                                <button type="button" class="exp-more" aria-haspopup="dialog">Ver detalles</button>
                             </li>
                         </ol>
                     </div>
@@ -1090,6 +1129,7 @@ toggle.addEventListener("change", () => {
                     <figcaption class="kit-caption">Header · reposo, hover y sección actual (<code>aria-current="location"</code>)</figcaption>
                     <div class="kit-stage kit-stage--bare" data-kit-source>
                         <header class="glass border-radius-full kit-header-demo">
+                            <!-- on the site the avatar opens the info drawer (data-modal-open="info-drawer" aria-haspopup="dialog") -->
                             <button type="button" class="avatar-btn" aria-label="Sobre este portafolio">
                                 <span class="avatar-btn__photo avatar-crop">
                                     <img src="./img/jjr-avatar-button.webp" alt="">
@@ -1100,9 +1140,26 @@ toggle.addEventListener("change", () => {
                                     <li><a href="#">Sobre mí</a></li>
                                     <li><a href="#" aria-current="location">Experiencia</a></li>
                                     <li><a href="#">Habilidades</a></li>
+                                    <li><a href="#">Enfoque</a></li>
+                                    <li><a href="#">Proyectos</a></li>
                                     <li><a href="#">Contacto</a></li>
                                 </ul>
                             </nav>
+                            <!-- language switch disabled (no href) until the English version exists -->
+                            <div class="header__controls">
+                                <a class="lang-switch" data-tooltip="English version coming soon">
+                                    <span class="lang-switch__label" data-lang="es" data-current aria-hidden="true">ES</span>
+                                    <span class="lang-switch__sep" aria-hidden="true">/</span>
+                                    <span class="lang-switch__label" data-lang="en" aria-hidden="true">EN</span>
+                                    <span class="visually-hidden">Español (actual). English version coming soon</span>
+                                </a>
+                                <label class="theme-toggle-label">
+                                    <span class="custom-switch">
+                                        <input type="checkbox" role="switch" aria-label="Tema oscuro (ejemplo)">
+                                        <span class="toggle-switch"></span>
+                                    </span>
+                                </label>
+                            </div>
                         </header>
                     </div>
                 </figure>
@@ -1140,7 +1197,7 @@ toggle.addEventListener("change", () => {
                         <section class="hero">
                             <h1 class="hero__name">
                                 Juan Roa
-                                <span class="hero__role">Web Developer</span>
+                                <span class="hero__role" lang="en">Web Developer</span>
                             </h1>
                             <p class="hero__typed">
                                 <span class="visually-hidden">Con atención al detalle.</span>
@@ -1246,8 +1303,8 @@ toggle.addEventListener("change", () => {
 1. theme.css, en :root: define --lvl-NOMBRE-bg, --lvl-NOMBRE-fg y --lvl-NOMBRE-border.
 2. layout.css: añade [data-level="NOMBRE"] con --badge-bg, --badge-fg y --badge-border.
 3. layout.css: añade .tags [data-level="NOMBRE"]::after { content: "" / ", nivel: …"; } (texto para lectores de pantalla).
-4. index.html: añade un li con su .level-badge y .tooltip en la leyenda (#habilidades).
-5. layout.css: añade el nivel a la lista de :not(:has(…)) que oculta niveles sin uso.
+4. index.html: añade un li con su .level-badge y .tooltip en .skill-scale > .skill-legend (#habilidades).
+5. layout.css: añade el nivel a la lista de :not(:has(…)) que oculta niveles sin uso (si ningún tag tiene nivel, se oculta toda la .skill-scale).
                 </template>
 
                 <h4 class="kit-sub">Campo de formulario</h4>
@@ -1342,9 +1399,9 @@ toggle.addEventListener("change", () => {
                                 <p>También me encargaba de corregir problemas visuales y funcionales.</p>
                             </div>
                             <nav class="exp-drawer__nav" aria-label="Ejemplo de navegación entre experiencias">
-                                <button type="button" class="exp-drawer__step" disabled><span aria-hidden="true">‹</span> Anterior</button>
-                                <span class="exp-drawer__count">1 / 6</span>
-                                <button type="button" class="exp-drawer__step">Siguiente <span aria-hidden="true">›</span></button>
+                                <button type="button" class="exp-drawer__step" data-step="-1" disabled><span aria-hidden="true">‹</span> Anterior</button>
+                                <span class="exp-drawer__count" aria-live="polite">1 / 6</span>
+                                <button type="button" class="exp-drawer__step" data-step="1">Siguiente <span aria-hidden="true">›</span></button>
                             </nav>
                         </div>
                     </div>
@@ -1361,9 +1418,13 @@ toggle.addEventListener("change", () => {
                             <section class="info-drawer__block">
                                 <h3>Propósito</h3>
                                 <p>Bloque con título en mono y texto atenuado.</p>
+                            </section>
+                            <section class="info-drawer__block">
+                                <h3>Kit visual</h3>
+                                <p>Bloque con acciones; el repo aún no tiene URL (enlace sin <code>href</code>, atenuado).</p>
                                 <div class="info-drawer__actions">
                                     <button type="button" class="link-btn">Ver kit visual</button>
-                                    <a href="#" class="link-btn"><i class="icon-github" aria-hidden="true"></i> Repo</a>
+                                    <a class="link-btn"><i class="icon-github" aria-hidden="true"></i> Repo del kit</a>
                                 </div>
                             </section>
                             <section class="info-drawer__block">
@@ -1381,7 +1442,11 @@ toggle.addEventListener("change", () => {
                                     <li><span>Tipografía</span> <a href="#">JetBrains Mono</a></li>
                                 </ul>
                             </section>
-                            <footer class="info-drawer__footer"><p>© 2026 Juan Roa · Hecho a mano</p></footer>
+                            <section class="info-drawer__block">
+                                <h3>Gracias</h3>
+                                <p>Agradecimientos a <a href="#">@alguien</a>: los enlaces de párrafo y de créditos usan <code>--link-color</code>.</p>
+                            </section>
+                            <footer class="info-drawer__footer"><p>© 2026 Juan Roa</p></footer>
                         </div>
                     </div>
                 </figure>
@@ -1392,8 +1457,8 @@ toggle.addEventListener("change", () => {
                     <tbody>
                         <tr><th>Ancho</th><td>34rem (experiencia) y 30rem (portafolio), nunca más que el viewport.</td></tr>
                         <tr><th>Velo</th><td><code>::backdrop</code> con <code>--overlay-color</code> y <code>blur(6px)</code>: la página sigue reconociéndose detrás.</td></tr>
-                        <tr><th>Cierre</th><td>Botón <code>.dialog-close</code> más pequeño, <kbd>Esc</kbd> o clic en el velo.</td></tr>
-                        <tr><th>Contenido</th><td>Experiencia: lo rellena <code>experience-drawer.js</code> desde cada item. Portafolio: bloques <code>.info-drawer__block</code> con pie <code>.info-drawer__footer</code>.</td></tr>
+                        <tr><th>Cierre</th><td>Botón <code>.dialog-close</code> más pequeño, <kbd>Esc</kbd>, clic en el velo o, en ≤ 600px, arrastrar hacia abajo el asa (<code>.sheet-handle</code>).</td></tr>
+                        <tr><th>Contenido</th><td>Experiencia: lo rellena <code>experience-drawer.js</code> desde cada item. Portafolio: bloques <code>.info-drawer__block</code> con pie <code>.info-drawer__footer</code>; los bloques «Código» y «Laboratorio» están ocultos (<code>hidden</code>) por ahora.</td></tr>
                     </tbody>
                 </table>
             </section>
@@ -1406,7 +1471,7 @@ toggle.addEventListener("change", () => {
                 <figure class="kit-demo">
                     <figcaption class="kit-caption">Ejemplo real</figcaption>
                     <div class="kit-stage kit-stage--row kit-stage--bare" data-kit-source="HTML · disparador">
-                        <a href="#" class="link-btn" data-modal-open="modal" aria-haspopup="dialog"><i class="icon-file-word" aria-hidden="true"></i> Abrir el currículum</a>
+                        <button type="button" class="link-btn" data-modal-open="modal" aria-haspopup="dialog"><i class="icon-file-word" aria-hidden="true"></i> Abrir el currículum</button>
                     </div>
                 </figure>
                 <p class="form-note">El CV se carga la primera vez que se abre (<code>iframe[data-src]</code>) y depende del Worker (<code>/api/cv</code>): sin él, el marco aparece vacío.</p>
@@ -1441,7 +1506,7 @@ toggle.addEventListener("change", () => {
                     <caption>Piezas</caption>
                     <thead><tr><th>Pieza</th><th>Qué hace</th></tr></thead>
                     <tbody>
-                        <tr><th><code>.layout</code></th><td>Grid de 300px + 1fr, hasta 1200px de ancho (1500px desde 1600px), alineado abajo. Es un contenedor de tamaño (<code>cqi</code>).</td></tr>
+                        <tr><th><code>.layout</code></th><td>Grid de lateral + tarjeta: en escritorio <code>var(--aside-w)</code> (tope de 250 a 350px según el ancho) + <code>minmax(0, 1fr)</code>, con filas <code>--header-h</code> / <code>--row-h</code> (la tarjeta, tan alta como el lateral). Hasta 1200px de ancho (1500px desde 1600px, 2000px desde 2500px). Es un contenedor de tamaño (<code>cqi</code>).</td></tr>
                         <tr><th><code>main &gt; .content-wrapper</code></th><td>Área con scroll que llena la tarjeta (<code>inset: 0</code>); el espacio alrededor es padding (<code>--content-inline</code>, <code>--content-block</code>), así los bloques a sangre llegan al borde.</td></tr>
                         <tr><th>Desvanecido de bordes</th><td>Máscara en arriba y abajo mientras se hace scroll. <code>edge-fade.js</code> la apaga en un borde cuando un bloque <code>[data-edge-flush]</code> lo toca.</td></tr>
                         <tr><th>Scrollbar</th><td>Fina (4px; 6px en la tarjeta, visible al pasar el cursor). Ancho medido hoy: <code class="kit-live" data-raw="--scrollbar-w"></code>.</td></tr>
@@ -1460,7 +1525,7 @@ toggle.addEventListener("change", () => {
                     <thead><tr><th>Tema</th><th>Convención</th></tr></thead>
                     <tbody>
                         <tr><th>Foco</th><td>Anillo de 2px en <code>--focus-ring</code> con 2px de separación, solo con <code>:focus-visible</code>.</td></tr>
-                        <tr><th>Hover</th><td>Un tinte (<code>--surface-color</code>), nunca un cambio de tamaño. La elevación de los slots y el avance de las flechas respetan movimiento reducido.</td></tr>
+                        <tr><th>Hover</th><td>Un tinte (<code>--surface-color</code>). Las únicas escalas son de pulsación (<code>:active</code> en chips y «volver arriba») y el zoom de la foto del avatar. La elevación de los slots, el avance de las flechas y la pulsación de los chips respetan movimiento reducido.</td></tr>
                         <tr><th>Cursores</th><td>Nativos por defecto; <code>cursor: help</code> en tags con nivel y abreviaturas, <code>not-allowed</code> en slots bloqueados.</td></tr>
                         <tr><th>Scroll</th><td>Suave (<code>scroll-behavior: smooth</code>) salvo movimiento reducido.</td></tr>
                         <tr><th>Tema</th><td>Se recuerda en <code>localStorage</code> y cambia con una transición circular (View Transitions, si el navegador la soporta).</td></tr>
