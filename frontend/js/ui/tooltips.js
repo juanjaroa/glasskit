@@ -27,7 +27,6 @@
 const PINNABLE = ".tags li[data-level], .skill-legend > li, abbr[title]";
 const TARGETS = `${PINNABLE}, [data-tooltip]`;
 const GAP = 8; // px between target and tooltip, and min distance to viewport edges
-const SOCIAL_GAP = 14; // px between .social-links icons and their tooltip
 const HIDE_DELAY = 120; // ms grace to move the pointer from the target onto the tooltip
 
 const tip = document.createElement("div");
@@ -65,11 +64,9 @@ function position(target) {
   const box = target.getBoundingClientRect();
   const { width, height } = tip.getBoundingClientRect();
 
-  const offset = target.closest(".social-links") ? SOCIAL_GAP : GAP;
-
   // Prefer above the target; go below if there is no room
-  let top = box.top - height - offset;
-  if (top < GAP) top = box.bottom + offset;
+  let top = box.top - height - GAP;
+  if (top < GAP) top = box.bottom + GAP;
 
   // Centered on the target, clamped inside the viewport
   const maxLeft = window.innerWidth - width - GAP;
@@ -175,9 +172,19 @@ document.addEventListener("click", (event) => {
 });
 
 // ---------- Esc, scroll, resize close it ----------
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") hide();
-});
+// Esc with a tooltip open only dismisses the tooltip (WCAG 1.4.13): capture
+// phase + preventDefault, so an open dialog (or the mobile menu) stays open.
+// A second Esc then closes the dialog as usual.
+document.addEventListener(
+  "keydown",
+  (event) => {
+    if (event.key !== "Escape" || !current) return;
+    event.preventDefault();
+    event.stopPropagation();
+    hide();
+  },
+  true,
+);
 
 // capture: also catches scrolling inside main's content wrapper
 window.addEventListener("scroll", hide, { capture: true, passive: true });

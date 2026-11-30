@@ -1,3 +1,8 @@
+// Google Doc exported as PDF. The doc ID lives in the CV_DOC_ID secret (not in the
+// public repo: with it anyone can open the whole doc). The doc must be shared as
+// "anyone with the link: viewer".
+export const docUrl = (id) => `https://docs.google.com/document/d/${id}/export?format=pdf`;
+
 export function getCacheKey(request) {
 	const url = new URL(request.url);
 	url.search = '';
@@ -26,14 +31,20 @@ export async function handleCV(request, env, ctx) {
 		return response;
 	}
 
-	const DOC_ID = '1pXrtiqP6OwaJbhNbreHqkex7SJHENCwAfmELpnifsvM';
-	const DOC_URL = `https://docs.google.com/document/d/${DOC_ID}/export?format=pdf`;
+	if (!env.CV_DOC_ID) {
+		console.error('[CV] CV_DOC_ID is not configured');
+		return new Response('CV not available', { status: 502 });
+	}
 
 	try {
-		const response = await fetch(DOC_URL);
+		const response = await fetch(docUrl(env.CV_DOC_ID));
 
-		if (!response.ok) {
-			throw new Error(`Failed to fetch CV: ${response.statusText}`);
+		// A doc that isn't shared as "anyone with the link" redirects to Google's
+		// login page: 200 with HTML. Never cache that as the CV.
+		const type = response.headers.get('content-type') || '';
+		if (!response.ok || !type.includes('application/pdf')) {
+			console.error(`[CV] unexpected response from Google Docs: ${response.status} ${type}`);
+			return new Response('CV not available', { status: 502 });
 		}
 
 		const buffer = await response.arrayBuffer();
@@ -42,7 +53,7 @@ export async function handleCV(request, env, ctx) {
 			status: 200,
 			headers: {
 				'Content-Type': 'application/pdf',
-				'Content-Disposition': 'inline',
+				'Content-Disposition': 'inline; filename="CV-Juan-Roa.pdf"',
 				'Cache-Control': 'public, max-age=3600, s-maxage=3600',
 				'X-Cache': 'MISS',
 				'X-Source': 'google-docs',
@@ -54,6 +65,7 @@ export async function handleCV(request, env, ctx) {
 		console.log('[CV] cache MISS - fetched from Google Docs');
 		return newResponse;
 	} catch (error) {
-		return new Response(`Internal Error: ${error.message}`, { status: 500 });
+		console.error('[CV] fetch failed:', error);
+		return new Response('CV not available', { status: 502 });
 	}
 }

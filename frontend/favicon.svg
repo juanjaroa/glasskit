@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Favicon: the site's asymmetric corners (border-radius 1rem 0.5rem 1rem 0.5rem →
+       18/9/18/9 here) and "JR" hand-drawn as strokes in a JetBrains Mono spirit
+       (a favicon SVG can't load web fonts). Colors follow the browser/OS theme:
+       light = white + #222 (the site's light accent), dark = #222 + #dcdcdc. -->
+  <style>
+    .bg { fill: #ffffff; stroke: #222222; stroke-opacity: 0.12; stroke-width: 2; }
+    .jr { fill: none; stroke: #222222; stroke-width: 6; stroke-linecap: butt; stroke-linejoin: miter; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #222222; stroke: #dcdcdc; stroke-opacity: 0.12; }
+      .jr { stroke: #dcdcdc; }
+    }
+  </style>
+  <path class="bg" d="M18 0H55A9 9 0 0 1 64 9V46A18 18 0 0 1 46 64H9A9 9 0 0 1 0 55V18A18 18 0 0 1 18 0Z"/>
+  <!-- J: top bar, stem, bottom hook -->
+  <path class="jr" d="M13 22H30M26 19V35Q26 42 20 42Q14 42 14 36"/>
+  <!-- R: stem, bowl, leg -->
+  <path class="jr" d="M37 19V45M37 22H43A6.5 6.5 0 0 1 43 35H37M42 35L51 45"/>
+</svg>

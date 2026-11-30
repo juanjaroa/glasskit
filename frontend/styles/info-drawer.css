@@ -4,11 +4,11 @@
    thanks. Left edge on wide screens (next to the avatar that
    opens it), bottom sheet on narrow ones.
    Same visual language as .exp-drawer (experience-drawer.css).
-   The close button reuses .about-popup__close (popup.css).
+   The close button reuses .dialog-close (popup.css).
 ========================================================= */
 
 .info-drawer {
-  /* reset dialog defaults (UA + dialog.css) */
+  /* reset dialog defaults (UA) */
   position: fixed;
   inset: 0 auto 0 0;
   width: min(30rem, 100vw);
@@ -22,7 +22,6 @@
   border-right: 1px solid var(--line-color);
   border-radius: 0;
   overflow: hidden;
-  z-index: 999999;
 
   color: var(--accent-color);
   font-family: var(--font-body);
@@ -103,6 +102,11 @@
     font-size: var(--fs-7);
     color: color-mix(in srgb, var(--accent-color) 86%, transparent);
     text-wrap: pretty;
+    /* links in running text (e.g. "Gracias"): same look as the credits' links */
+    a {
+      color: var(--link-color);
+      text-underline-offset: 0.2em;
+    }
   }
 }
 
@@ -119,7 +123,8 @@
   margin-top: 0.75rem;
 }
 
-.info-drawer__link {
+/* Small secondary action inside panels (.link-btn): shared by the drawers, the CV footer and the kit */
+.link-btn {
   display: inline-flex;
   align-items: center;
   gap: 0.4em;
@@ -131,7 +136,7 @@
   text-decoration: none;
   background: var(--surface-light-color);
   border: 1px solid var(--line-color);
-  border-radius: 1rem 0.5rem 1rem 0.5rem;
+  border-radius: var(--radius-chip);
   cursor: pointer;
   transition: background 0.2s ease-out;
 
@@ -139,8 +144,29 @@
     background: var(--surface-color);
   }
   &:focus-visible {
-    outline: 2px solid var(--form-accent);
+    outline: 2px solid var(--focus-ring);
     outline-offset: 2px;
+  }
+  /* link without a URL yet (placeholder, "próximamente"): not interactive */
+  &:is(a):not([href]) {
+    opacity: 0.55;
+    cursor: default;
+    &:hover {
+      background: var(--surface-light-color);
+    }
+  }
+}
+
+/* main action of a panel (e.g. the CV's download): accent fill, one per context,
+   same treatment as .hero__cta--primary and the form's submit */
+.link-btn--primary {
+  color: #fff;
+  background: var(--form-accent);
+  border-color: var(--form-accent);
+  transition: opacity 0.2s ease-out;
+  &:hover {
+    background: var(--form-accent);
+    opacity: 0.85;
   }
 }
 
@@ -218,7 +244,7 @@
 }
 
 .info-drawer__switch input:focus-visible + .info-drawer__switch-track {
-  outline: 2px solid var(--form-accent);
+  outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
 
@@ -241,7 +267,7 @@
   }
 
   a {
-    color: var(--accent-color);
+    color: var(--link-color);
     text-underline-offset: 0.2em;
   }
 }
@@ -254,6 +280,13 @@
     margin: 0;
     font-size: var(--fs-9);
     color: var(--text-muted);
+  }
+}
+
+/* Lab (custom cursors): only useful with a mouse, so never on mobile or touch */
+@media (max-width: 600px), (pointer: coarse) {
+  .info-drawer__lab {
+    display: none;
   }
 }
 

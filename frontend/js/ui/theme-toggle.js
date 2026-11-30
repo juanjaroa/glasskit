@@ -15,13 +15,8 @@ function applyTheme() {
   document.documentElement.classList.toggle("dark", toggle.checked);
 }
 
-function animateGlass() {
-  document.querySelectorAll(".glass").forEach((el) => {
-    el.classList.remove("jump");
-    void el.offsetWidth;
-    el.classList.add("jump");
-  });
-}
+// The circular reveal (styles/theme-transition.css) is skipped with reduced motion
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 toggle.checked = document.documentElement.classList.contains("dark");
 updateTip();
@@ -33,13 +28,9 @@ toggle.addEventListener("change", () => {
   } catch {
     /* storage unavailable: the choice lasts for this visit only */
   }
-  const run = () => {
+  if (!document.startViewTransition || reduceMotion.matches) {
     applyTheme();
-    animateGlass();
-  };
-  if (!document.startViewTransition) {
-    run();
   } else {
-    document.startViewTransition(run);
+    document.startViewTransition(applyTheme);
   }
 });

@@ -3,8 +3,7 @@
    Full width / full height, no margins, two columns:
    [ photo space | extended text ]
    Glass look (same language as .glass in styles.css), but with
-   its own rules so neither the browser's <dialog> defaults nor
-   the global `dialog {}` rules in dialog.css leak in.
+   its own rules so the browser's <dialog> defaults don't leak in.
 ========================================================= */
 
 /* Keep the page from scrolling behind any open dialog */
@@ -17,7 +16,7 @@ html:has(dialog[open]) {
   --popup-glow-a: rgba(0, 255, 255, 0.35);
   --popup-glow-b: rgba(255, 0, 255, 0.28);
 
-  /* reset dialog defaults (UA + dialog.css) */
+  /* reset dialog defaults (UA) */
   position: fixed;
   inset: 0;
   width: 100vw;
@@ -30,22 +29,28 @@ html:has(dialog[open]) {
   border: 0;
   border-radius: 0;
   overflow: hidden;
-  z-index: 999999;
 
   color: var(--accent-color);
   font-family: var(--font-body);
   line-height: var(--lh-base);
 
-  /* glass: translucent tint + blur of the page behind */
-  background: rgba(255, 255, 255, 0.16);
-  backdrop-filter: blur(28px) saturate(140%);
-  -webkit-backdrop-filter: blur(28px) saturate(140%);
+  /* glass: translucent tint + blur of the page behind
+     (tunable per popup: see .about-popup--dense) */
+  --popup-tint: rgba(255, 255, 255, 0.16);
+  --popup-blur: 28px;
+  background: var(--popup-tint);
+  backdrop-filter: blur(var(--popup-blur)) saturate(140%);
+  -webkit-backdrop-filter: blur(var(--popup-blur)) saturate(140%);
   outline: 3px solid rgba(255, 255, 255, 0.033);
   outline-offset: -1.5px;
 
   &[open] {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* photo column never wider than 4:5 of the height (the photo's ratio):
+       on wide screens the photo shows whole, the text takes the rest */
+    grid-template-columns: minmax(0, min(50vw, 80dvh)) minmax(0, 1fr);
+    /* explicit row: the photo's intrinsic height never stretches the dialog */
+    grid-template-rows: minmax(0, 1fr);
   }
 
   &::backdrop {
@@ -79,27 +84,40 @@ html:has(dialog[open]) {
 .dark .about-popup {
   --popup-glow-a: rgba(0, 255, 119, 0.35);
   --popup-glow-b: rgba(132, 0, 255, 0.28);
-  background: rgba(0, 0, 0, 0.32);
+  --popup-tint: rgba(0, 0, 0, 0.32);
   outline: 2.5px solid rgba(255, 255, 255, 0.02);
 }
 
-/* ---------- Column 1: reserved photo space (glass panel) ---------- */
+/* Reading popup ("Sobre mí"): denser glass so the page behind (the
+   avatar) doesn't compete with the text */
+.about-popup--dense {
+  --popup-tint: rgba(255, 255, 255, 0.55);
+  --popup-blur: 48px;
+}
+.dark .about-popup--dense {
+  --popup-tint: rgba(0, 0, 0, 0.66);
+}
+
+/* ---------- Column 1: photo (4:5 portrait) ---------- */
 .about-popup__media {
+  /* framing when the box crops the photo (narrow desktop columns, the
+     strip on portrait screens). Tune here: x/y as in object-position;
+     y 25% keeps the whole head in the landscape strip. */
+  --photo-x: 55%;
+  --photo-y: 25%;
+
   position: relative;
   z-index: 1;
   background: var(--surface-light-color);
   border-right: 1px solid var(--line-color);
   overflow: hidden;
 
-  /* Ready for a photo: drop an <img> inside (and remove aria-hidden from
-     the container). Adjust object-position to keep the subject in frame,
-     both in the tall desktop column and the wide mobile strip. */
   img {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center 30%;
+    object-position: var(--photo-x) var(--photo-y);
   }
 }
 
@@ -145,21 +163,22 @@ html:has(dialog[open]) {
   }
 }
 
-/* ---------- Close button: same look as the mobile menu button ---------- */
-.about-popup__close {
+/* ---------- Close button (.dialog-close), shared by every dialog: same look as the mobile menu button ---------- */
+.dialog-close {
   position: absolute;
   z-index: 2;
   top: clamp(1rem, 3vw, 2rem);
   right: clamp(1rem, 3vw, 2rem);
   display: grid;
   place-items: center;
-  padding: 0.25rem;
+  /* no padding: the icon's hover background fills the whole button (no ring) */
+  padding: 0;
   color: var(--accent-color);
   background: var(--surface-light-color);
   backdrop-filter: blur(100px);
   -webkit-backdrop-filter: blur(100px);
   border: 0;
-  border-radius: 1rem 0.5rem 1rem 0.5rem;
+  border-radius: var(--radius-chip);
   cursor: pointer;
 
   i {
@@ -167,9 +186,9 @@ html:has(dialog[open]) {
     padding: 0.5rem;
     font-size: 2rem;
     line-height: 1;
-    opacity: 0.5;
-    border-radius: 1rem 0.5rem 1rem 0.5rem;
-    transition: all 0.25s ease-out;
+    opacity: 0.6;
+    border-radius: var(--radius-chip);
+    transition: opacity 0.25s ease-out, background-color 0.25s ease-out;
   }
 
   &:hover i,
@@ -179,16 +198,54 @@ html:has(dialog[open]) {
   }
 
   &:focus-visible {
-    outline: 2px solid var(--form-accent);
+    outline: 2px solid var(--focus-ring);
     outline-offset: 2px;
   }
 }
 
-/* ---------- Narrow screens: photo space on top, text below ---------- */
-@media (max-width: 760px) {
+/* ---------- Sheet handle (.sheet-handle), shared by the bottom sheets ----------
+   Drag it down to close the sheet (js/ui/sheet-drag.js). Only on narrow
+   screens, where the CV popup and the drawers become bottom sheets.
+   Decorative for assistive tech: Esc and the close button do the same. */
+.sheet-handle {
+  display: none;
+}
+@media (max-width: 600px) {
+  .sheet-handle {
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    left: 50%;
+    translate: -50% 0;
+    display: grid;
+    place-items: center;
+    /* generous touch area around a small bar */
+    width: 7rem;
+    height: 1.75rem;
+    touch-action: none;
+    cursor: grab;
+    &::before {
+      content: "";
+      width: 2.25rem;
+      height: 0.25rem;
+      border-radius: 1rem;
+      background: currentColor;
+      opacity: 0.25;
+    }
+    &:active {
+      cursor: grabbing;
+    }
+  }
+}
+
+/* ---------- Portrait screens (phones, tablets): photo on top, text below ----------
+   By shape, not width: a portrait tablet would otherwise get a very thin
+   column, and a landscape phone a ~6:1 strip (it keeps two columns instead).
+   The strip grows with the width: between 4:3 (phone) and ~5:3 (tablet). */
+@media (max-aspect-ratio: 1/1) {
   .about-popup[open] {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(0, 32dvh) minmax(0, 1fr);
+    grid-template-rows: minmax(0, min(75vw, 42dvh)) minmax(0, 1fr);
   }
   .about-popup__media {
     border-right: 0;

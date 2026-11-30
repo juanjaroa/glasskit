@@ -12,3 +12,11 @@ img/iconos-raw/
 # Secrets / local env / tooling config, just in case one ever lands here
 .env*
 .dev.vars*
+
+# Image files not referenced by the site (kept in the repo as sources/alternatives).
+# Remove a line if the file starts being used.
+img/jjr-avatar-square.png
+img/jjr-pic.webp
+img/bg-cyan-magenta.jpg
+img/bg.jpg
+img/avatar-bg-a.webp

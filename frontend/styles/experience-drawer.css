@@ -3,12 +3,12 @@
    Side panel with the extended content of a timeline item.
    Right edge on wide screens, bottom sheet on narrow ones.
    Filled by js/ui/experience-drawer.js from the item's markup.
-   Own rules so the global `dialog {}` (dialog.css) doesn't leak in.
-   The close button reuses .about-popup__close (popup.css).
+   Own rules so the browser's <dialog> defaults don't leak in.
+   The close button reuses .dialog-close (popup.css).
 ========================================================= */
 
 .exp-drawer {
-  /* reset dialog defaults (UA + dialog.css) */
+  /* reset dialog defaults (UA) */
   position: fixed;
   inset: 0 0 0 auto;
   width: min(34rem, 100vw);
@@ -22,7 +22,6 @@
   border-left: 1px solid var(--line-color);
   border-radius: 0;
   overflow: hidden;
-  z-index: 999999;
 
   color: var(--accent-color);
   font-family: var(--font-body);
@@ -67,6 +66,8 @@
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
+  /* horizontal swipes go to js/ui/experience-drawer.js (prev/next), not the browser */
+  touch-action: pan-y pinch-zoom;
   padding: 4.5rem clamp(1.5rem, 4vw, 2.5rem) 2rem;
 }
 
@@ -175,7 +176,7 @@
   color: var(--accent-color);
   background: none;
   border: 0;
-  border-radius: 1rem 0.5rem 1rem 0.5rem;
+  border-radius: var(--radius-chip);
   cursor: pointer;
 
   span {
@@ -191,7 +192,7 @@
     cursor: default;
   }
   &:focus-visible {
-    outline: 2px solid var(--form-accent);
+    outline: 2px solid var(--focus-ring);
     outline-offset: 2px;
   }
 }

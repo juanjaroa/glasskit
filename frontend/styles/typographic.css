@@ -97,6 +97,30 @@
 }
 
 /* =========================
+   JETBRAINS MONO (self-hosted, OFL)
+   Variable weight 100-800, Latin subset from Google Fonts (v24).
+   The italic is only downloaded if some text actually uses it.
+========================= */
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../fonts/JetBrainsMono-Latin.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../fonts/JetBrainsMono-Italic-Latin.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* =========================
    METRIC-MATCHED FALLBACKS
    Arial resized to Saans/Haffer proportions (width via size-adjust,
    vertical metrics via the overrides), so text keeps its place while the
@@ -131,6 +155,17 @@
   size-adjust: 100.7%;
   ascent-override: 95%;
   descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+/* Courier New has the same 0.6em advance as JetBrains Mono: only the
+   vertical metrics are matched (JetBrains: ascent 1020, descent 300 /1000).
+   Values from the font tables, not measured in the browser. */
+@font-face {
+  font-family: "JetBrains Mono Fallback";
+  src: local("Courier New"), local("CourierNewPSMT");
+  ascent-override: 102%;
+  descent-override: 30%;
   line-gap-override: 0%;
 }
 
@@ -324,8 +359,10 @@ a {
   font-size: 0.95em;
 }
 
-a:focus-visible {
-  outline: 2px solid var(--form-accent);
+/* zero specificity (:where): a link that sets its own border-radius keeps
+   it on focus, so the ring follows the same shape as its hover */
+:where(a:focus-visible) {
+  outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
   border-radius: 0.25em;
 }
@@ -376,6 +413,15 @@ legend {
     transition: text-decoration-color 0.2s ease;
     &:hover {
       text-decoration-color: var(--accent-color);
+    }
+  }
+
+  /* inline links in running text: theme color (blue light / green dark) */
+  p a {
+    color: var(--link-color);
+    text-decoration-color: color-mix(in srgb, var(--link-color) 45%, transparent);
+    &:hover {
+      text-decoration-color: var(--link-color);
     }
   }
 
@@ -595,7 +641,7 @@ legend {
       background: var(--accent-color);
     }
     &:focus-visible {
-      outline: 2px solid var(--form-accent);
+      outline: 2px solid var(--focus-ring);
       outline-offset: 2px;
       border-radius: 0.25em;
     }

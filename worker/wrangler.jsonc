@@ -15,9 +15,19 @@
 		"nodejs_compat"
 	],
 	"assets": { "directory": "../frontend", "binding": "ASSETS" },
-	// Contact form test mode: validates but doesn't send emails (see src/handlers/contact.js).
-	// Not a secret. Remove it (or set "false") to send real emails.
-	"vars": { "CONTACT_DRY_RUN": "true" },
+	// Contact form sends real emails (local and production). Optional test mode:
+	// CONTACT_DRY_RUN=true (in .dev.vars or here in vars) validates without sending
+	// (see src/handlers/contact.js).
+	// TURNSTILE_HOSTNAMES: hostnames accepted in the Turnstile verification (comma-separated,
+	// no localhost in production). Local dev overrides it in .dev.vars.
+	// Secrets (not here): BREVO_API_KEY, TURNSTILE_SECRET, CV_REFRESH_SECRET, CV_DOC_ID (Google Doc ID of the CV) → `wrangler secret put <NAME>`.
+	"vars": {
+		"TURNSTILE_HOSTNAMES": "glass-layout.jroa.win,jroa.win,www.jroa.win"
+	},
+	// Contact form: max 3 submissions per IP per minute (period can only be 10 or 60 s)
+	"ratelimits": [
+		{ "name": "CONTACT_RATE_LIMITER", "namespace_id": "1001", "simple": { "limit": 3, "period": 60 } }
+	],
 	"routes": [
 		{ "pattern": "glass-layout.jroa.win", "custom_domain": true }
 	]

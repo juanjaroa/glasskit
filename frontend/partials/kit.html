@@ -19,10 +19,10 @@
             <p class="kit-index__title">Kit visual</p>
             <label class="theme-toggle-label" data-tooltip="Cambiar tema claro / oscuro">
                 <span class="visually-hidden">Tema oscuro</span>
-                <div class="custom-switch">
-                    <input type="checkbox" data-kit-theme>
+                <span class="custom-switch">
+                    <input type="checkbox" role="switch" data-kit-theme>
                     <span class="toggle-switch"></span>
-                </div>
+                </span>
             </label>
         </div>
         <div class="kit-index__list" data-kit-index></div>
@@ -71,7 +71,7 @@
                         <tr><th><code>typographic.css</code></th><td>Tokens tipográficos, <code>@font-face</code>, encabezados, texto y decoración del contenido (<code>.content-wrapper</code>).</td></tr>
                         <tr><th><code>layout.css</code></th><td>Grid del sitio (<code>.layout</code>) y, en el scope compartido <code>:is(.layout, .kit-popup)</code>, la estructura y los componentes de contenido.</td></tr>
                         <tr><th><code>buttons.css</code></th><td><code>a.regular-btn</code>.</td></tr>
-                        <tr><th><code>dialog.css</code></th><td><code>dialog</code> base y modal del CV.</td></tr>
+                        <tr><th><code>dialog.css</code></th><td><code>.cv-popup</code>: modal del CV.</td></tr>
                         <tr><th><code>popup.css</code></th><td><code>.about-popup</code> (pantalla completa) y botón de cierre.</td></tr>
                         <tr><th><code>experience-drawer.css</code>, <code>info-drawer.css</code></th><td>Paneles laterales (hoja inferior en pantallas estrechas).</td></tr>
                         <tr><th><code>toggle.css</code></th><td>Interruptor de tema.</td></tr>
@@ -91,14 +91,16 @@
                         <tr><th><code>experience-drawer.js</code></th><td>Copia el contenido de <code>.timeline__more</code> al drawer de experiencia.</td></tr>
                         <tr><th><code>hero-typer.js</code></th><td>Rota las frases del hero (<code>data-phrases</code>).</td></tr>
                         <tr><th><code>theme-toggle.js</code></th><td>Tema claro / oscuro: clase <code>.dark</code> en <code>&lt;html&gt;</code> y <code>localStorage</code>.</td></tr>
-                        <tr><th><code>menu-toggle.js</code></th><td>Menú a pantalla completa en móvil.</td></tr>
+                        <tr><th><code>menu-toggle.js</code></th><td>Menú a pantalla completa en móvil (<code>&lt;button aria-expanded&gt;</code>, <kbd>Esc</kbd> cierra).</td></tr>
                         <tr><th><code>to-top.js</code></th><td>Botón «volver arriba».</td></tr>
+                        <tr><th><code>mailto-new-tab.js</code></th><td>Abre los enlaces <code>mailto:</code> en una pestaña nueva (Firefox ignora <code>target="_blank"</code> con webmail).</td></tr>
+                        <tr><th><code>copy-text.js</code></th><td>Botones <code>[data-copy]</code>: copian el texto al portapapeles (solo visibles si hay Clipboard API).</td></tr>
                         <tr><th><code>nav-highlight.js</code></th><td>Resalta en el nav la sección que se está leyendo.</td></tr>
                         <tr><th><code>tooltips.js</code></th><td>Tooltip flotante único (<code>.tip</code>) para todo el sitio.</td></tr>
                         <tr><th><code>edge-fade.js</code></th><td>Desvanecido de bordes del scroll y ancho de scrollbar (<code>--scrollbar-w</code>).</td></tr>
                         <tr><th><code>cursor-toggle.js</code></th><td>Activa el set de cursores y recuerda la preferencia.</td></tr>
                         <tr><th><code>kit.js</code></th><td>Este kit: índice, valores en vivo y bloques copiables.</td></tr>
-                        <tr><th><code>contact-form/</code></th><td>Validación y envío del formulario de contacto.</td></tr>
+                        <tr><th><code>contact-form/</code></th><td>Validación, envío y mensajes del formulario de contacto; <code>turnstile.js</code> carga Cloudflare Turnstile (anti-bot) bajo demanda.</td></tr>
                     </tbody>
                 </table>
 
@@ -110,8 +112,8 @@
                         <tr><th>Tokens</th><td>Nada de colores ni radios literales en componentes nuevos: usa <code>--accent-color</code>, <code>--surface-color</code>, <code>--line-color</code>, <code>--text-muted</code> y <code>--radius-*</code>. Excepciones documentadas: la banda de proyectos y los niveles de habilidad.</td></tr>
                         <tr><th>Nomenclatura</th><td>BEM: <code>bloque__elemento--modificador</code>. Variantes y estados semánticos en atributos: <code>data-level</code>, <code>data-status</code>, <code>data-type</code>, <code>aria-current</code>.</td></tr>
                         <tr><th>Movimiento</th><td>Toda animación decorativa va dentro de <code>@media (prefers-reduced-motion: no-preference)</code>.</td></tr>
-                        <tr><th>Foco</th><td><code>:focus-visible</code> con <code>outline: 2px solid var(--form-accent)</code> y <code>outline-offset: 2px</code>.</td></tr>
-                        <tr><th>Diálogos</th><td><code>&lt;dialog&gt;</code> + <code>data-modal-open</code>. Reglas propias (<code>.about-popup</code>, drawers) para no heredar <code>dialog {}</code> de <code>dialog.css</code>.</td></tr>
+                        <tr><th>Foco</th><td><code>:focus-visible</code> con <code>outline: 2px solid var(--focus-ring)</code> y <code>outline-offset: 2px</code>.</td></tr>
+                        <tr><th>Diálogos</th><td><code>&lt;dialog&gt;</code> + <code>data-modal-open</code>. Cada uno con reglas propias (<code>.about-popup</code>, drawers, <code>.cv-popup</code>) que anulan los estilos del navegador.</td></tr>
                         <tr><th>Dependencias</th><td>HTML, CSS y JS sin frameworks. Iconos Iconly; tipografías propias y JetBrains Mono.</td></tr>
                     </tbody>
                 </table>
@@ -347,6 +349,7 @@
                     <tbody>
                         <tr><th><code>.glass</code></th><td>rgba(255,255,255,.10) / rgba(0,0,0,.20)</td><td>18px, saturate 140%</td></tr>
                         <tr><th><code>.about-popup</code></th><td>rgba(255,255,255,.16) / rgba(0,0,0,.32)</td><td>28px, saturate 140%</td></tr>
+                        <tr><th><code>.about-popup--dense</code></th><td>rgba(255,255,255,.55) / rgba(0,0,0,.66)</td><td>48px, saturate 140%</td></tr>
                         <tr><th>Drawers</th><td>rgba(255,255,255,.22) / rgba(0,0,0,.40)</td><td>28px, saturate 140%</td></tr>
                         <tr><th>Velo (<code>::backdrop</code>) de drawers</th><td><code>--overlay-color</code></td><td>6px</td></tr>
                         <tr><th>Header móvil, botón de cierre</th><td><code>--surface-light-color</code></td><td>100px</td></tr>
@@ -447,7 +450,8 @@
                         <tr data-media="(max-width: 400px)"><th><code>max-width: 400px</code></th><td>El lateral apila el avatar y las redes; las redes pasan a fila.</td></tr>
                         <tr data-media="(max-width: 600px)"><th><code>max-width: 600px</code></th><td>Los drawers pasan a hoja inferior.</td></tr>
                         <tr data-media="(max-width: 650px)"><th><code>max-width: 650px</code></th><td>Padding y gap del layout a 1rem; el avatar del lateral se amplía.</td></tr>
-                        <tr data-media="(max-width: 760px)"><th><code>max-width: 760px</code></th><td>El popup pasa a una columna (foto arriba); el índice del kit se vuelve barra.</td></tr>
+                        <tr data-media="(max-width: 760px)"><th><code>max-width: 760px</code></th><td>El índice del kit se vuelve barra.</td></tr>
+                        <tr data-media="(max-aspect-ratio: 1/1)"><th><code>max-aspect-ratio: 1/1</code></th><td>Pantalla vertical: el popup «Sobre mí» pasa a una columna (foto arriba).</td></tr>
                         <tr data-media="(max-width: 900px)"><th><code>max-width: 900px</code></th><td>Layout apilado, header fijo con menú a pantalla completa, scroll de página en lugar de scroll interno.</td></tr>
                         <tr data-media="(min-width: 901px)"><th><code>min-width: 901px</code></th><td>El hero ocupa todo el alto de la tarjeta; el contenido se desvanece en los bordes.</td></tr>
                         <tr data-media="(min-width: 1280px)"><th><code>min-width: 1280px</code></th><td>«Volver arriba» flota en la esquina del viewport.</td></tr>
@@ -471,7 +475,7 @@
                     <caption>Capas (z-index)</caption>
                     <thead><tr><th>Valor</th><th>Elemento</th></tr></thead>
                     <tbody>
-                        <tr><th><code>999999</code></th><td>Diálogos: popups, drawers y modal (capa superior nativa).</td></tr>
+                        <tr><th>—</th><td>Diálogos: popups, drawers y modal. Sin z-index: <code>showModal()</code> los pone en la capa superior nativa, por encima de todo.</td></tr>
                         <tr><th><code>1000</code></th><td><code>.tip</code>. Dentro de un diálogo se ancla al propio <code>&lt;dialog&gt;</code>, porque la capa superior ignora el z-index.</td></tr>
                         <tr><th><code>999</code></th><td>Header.</td></tr>
                         <tr><th><code>100</code></th><td><code>.to-top</code>.</td></tr>
@@ -716,7 +720,8 @@ toggle.addEventListener("change", () => {
             <!-- ---------- Botones ---------- -->
             <section class="kit-section" id="kit-sec-buttons">
                 <h3>Botones y acciones</h3>
-                <p class="kit-desc">Hay una acción para cada peso: llamada principal (<code>.hero__cta</code>), chip que abre un panel (<code>.exp-more</code>), enlace de texto (<code>.read-more-btn</code>), enlace en panel (<code>.info-drawer__link</code>) y envío de formulario.</p>
+                <p class="kit-desc">Hay una acción para cada peso: llamada principal (<code>.hero__cta</code>), chip que abre un panel (<code>.exp-more</code>), enlace de texto (<code>.read-more-btn</code>), enlace en panel (<code>.link-btn</code>) y envío de formulario.</p>
+                <p class="kit-desc">Color de acento (<code>--form-accent</code>: azul en claro, verde en oscuro) solo para la acción principal de cada contexto, una por contexto: <em>Ver proyectos</em> en el hero, <em>Enviar mensaje</em> en el formulario y <em>Descargar PDF</em> en el CV (<code>.link-btn--primary</code>). El resto de botones se queda neutro.</p>
 
                 <figure class="kit-demo">
                     <figcaption class="kit-caption">Llamadas a la acción · <code>.hero__cta</code></figcaption>
@@ -735,10 +740,11 @@ toggle.addEventListener("change", () => {
                 </figure>
 
                 <figure class="kit-demo">
-                    <figcaption class="kit-caption">Dentro de paneles · <code>.info-drawer__link</code></figcaption>
+                    <figcaption class="kit-caption">Dentro de paneles · <code>.link-btn</code>, <code>.link-btn--primary</code></figcaption>
                     <div class="kit-stage kit-stage--row kit-stage--bare" data-kit-source>
-                        <button type="button" class="info-drawer__link">Ver kit visual</button>
-                        <a href="#" class="info-drawer__link"><i class="icon-github" aria-hidden="true"></i> Repo del portafolio</a>
+                        <button type="button" class="link-btn">Ver kit visual</button>
+                        <a href="#" class="link-btn"><i class="icon-github" aria-hidden="true"></i> Repo del portafolio</a>
+                        <a href="#" class="link-btn link-btn--primary">Descargar PDF</a>
                     </div>
                 </figure>
 
@@ -754,7 +760,7 @@ toggle.addEventListener("change", () => {
                 <figure class="kit-demo">
                     <figcaption class="kit-caption">Solo icono · <code>.close-btn</code>, <code>.to-top</code>, redes</figcaption>
                     <div class="kit-stage kit-stage--row kit-stage--bare" data-kit-source>
-                        <button type="button" class="close-btn about-popup__close" aria-label="Cerrar">
+                        <button type="button" class="close-btn dialog-close" aria-label="Cerrar">
                             <i class="icon-xmark" aria-hidden="true"></i>
                         </button>
                         <a href="#" class="to-top is-visible" aria-label="Volver al inicio" data-tooltip>
@@ -779,7 +785,7 @@ toggle.addEventListener("change", () => {
                     <tbody>
                         <tr><th>Reposo</th><td>Borde <code>--line-color</code>; relleno <code>--surface-light-color</code> (chips) o <code>--accent-color</code> (primario).</td></tr>
                         <tr><th>Hover</th><td>Fondo <code>--surface-color</code> y borde al 35% de acento; la flecha avanza 0.2em (solo con movimiento permitido).</td></tr>
-                        <tr><th>Foco</th><td><code>outline: 2px solid var(--form-accent)</code>, <code>offset 2px</code>.</td></tr>
+                        <tr><th>Foco</th><td><code>outline: 2px solid var(--focus-ring)</code>, <code>offset 2px</code>.</td></tr>
                         <tr><th>Deshabilitado</th><td>Opacidad .7 y cursor <code>progress</code> (envío en curso).</td></tr>
                     </tbody>
                 </table>
@@ -880,9 +886,8 @@ toggle.addEventListener("change", () => {
                     <figcaption class="kit-caption">Formulario completo · el correo se muestra con un valor inválido</figcaption>
                     <div class="kit-stage content-wrapper" data-kit-source>
                         <form novalidate data-kit-demo>
-                            <fieldset aria-describedby="kit-form-note">
+                            <fieldset>
                                 <legend class="visually-hidden">Formulario de ejemplo</legend>
-                                <p class="form-note" id="kit-form-note">Todos los campos son obligatorios.</p>
 
                                 <div class="form-row">
                                     <label>
@@ -896,23 +901,22 @@ toggle.addEventListener("change", () => {
                                     </label>
                                 </div>
 
-                                <label>
-                                    <span>Motivo de contacto</span>
-                                    <select name="reason" required>
-                                        <option value="" selected disabled>Selecciona un motivo</option>
-                                        <option value="job">Oportunidad laboral</option>
-                                        <option value="freelance">Proyecto freelance</option>
-                                        <option value="collaboration">Colaboración</option>
-                                        <option value="general">Consulta general</option>
-                                    </select>
-                                </label>
+                                <!-- demo: one chip pre-checked to show the selected state -->
+                                <fieldset class="form-chips">
+                                    <legend>¿De qué se trata? <span>(opcional)</span></legend>
+                                    <label class="chip"><input type="radio" name="reason" value="job" class="visually-hidden">Oportunidad laboral</label>
+                                    <label class="chip"><input type="radio" name="reason" value="freelance" class="visually-hidden" checked>Freelance</label>
+                                    <label class="chip"><input type="radio" name="reason" value="collaboration" class="visually-hidden">Colaboración</label>
+                                </fieldset>
 
                                 <label>
-                                    <span>Mensaje</span>
-                                    <textarea name="message" rows="4" minlength="10" maxlength="1000" required
+                                    <span class="field-head">
+                                        <span>Mensaje</span>
+                                        <small class="field-hint" id="kit-message-hint" aria-hidden="true">Mín. 10 · <span>0</span>/1000</small>
+                                    </span>
+                                    <textarea name="message" rows="3" minlength="10" maxlength="1000" required
                                         aria-describedby="kit-message-hint"
                                         placeholder="Cuéntame un poco sobre lo que tienes en mente"></textarea>
-                                    <small class="field-hint" id="kit-message-hint">Mínimo 10 caracteres, máximo 1000.</small>
                                 </label>
 
                                 <button type="submit">Enviar mensaje</button>
@@ -953,10 +957,10 @@ toggle.addEventListener("change", () => {
                     <div class="kit-stage kit-stage--row kit-stage--bare" data-kit-source>
                         <label class="theme-toggle-label">
                             <span class="visually-hidden">Interruptor de ejemplo</span>
-                            <div class="custom-switch">
+                            <span class="custom-switch">
                                 <input type="checkbox">
                                 <span class="toggle-switch"></span>
-                            </div>
+                            </span>
                         </label>
                         <label class="info-drawer__switch">
                             <input type="checkbox" role="switch">
@@ -1083,16 +1087,18 @@ toggle.addEventListener("change", () => {
                 <p class="kit-desc">Píldora del header con tres estados, y títulos de sección con numeración automática.</p>
 
                 <figure class="kit-demo">
-                    <figcaption class="kit-caption">Header · reposo, hover y sección actual (<code>aria-current="true"</code>)</figcaption>
+                    <figcaption class="kit-caption">Header · reposo, hover y sección actual (<code>aria-current="location"</code>)</figcaption>
                     <div class="kit-stage kit-stage--bare" data-kit-source>
                         <header class="glass border-radius-full kit-header-demo">
-                            <button type="button" class="avatar-btn avatar-crop" aria-label="Sobre este portafolio">
-                                <img src="./img/jjr-avatar-button.webp" alt="Juan Roa - avatar">
+                            <button type="button" class="avatar-btn" aria-label="Sobre este portafolio">
+                                <span class="avatar-btn__photo avatar-crop">
+                                    <img src="./img/jjr-avatar-button.webp" alt="">
+                                </span>
                             </button>
                             <nav aria-label="Navegación de ejemplo">
                                 <ul>
                                     <li><a href="#">Sobre mí</a></li>
-                                    <li><a href="#" aria-current="true">Experiencia</a></li>
+                                    <li><a href="#" aria-current="location">Experiencia</a></li>
                                     <li><a href="#">Habilidades</a></li>
                                     <li><a href="#">Contacto</a></li>
                                 </ul>
@@ -1271,7 +1277,7 @@ toggle.addEventListener("change", () => {
                 <figure class="kit-demo">
                     <figcaption class="kit-caption">Ejemplo real · se abre encima del kit</figcaption>
                     <div class="kit-stage kit-stage--row kit-stage--bare" data-kit-source="HTML · disparador">
-                        <button type="button" class="info-drawer__link" data-modal-open="about-dialog" aria-haspopup="dialog">Abrir «Sobre mí»</button>
+                        <button type="button" class="link-btn" data-modal-open="about-dialog" aria-haspopup="dialog">Abrir «Sobre mí»</button>
                     </div>
                 </figure>
 
@@ -1279,10 +1285,10 @@ toggle.addEventListener("change", () => {
                     <caption>Anatomía de <code>.about-popup</code></caption>
                     <thead><tr><th>Parte</th><th>Función</th></tr></thead>
                     <tbody>
-                        <tr><th><code>.about-popup</code></th><td>El <code>&lt;dialog&gt;</code>: pantalla completa, vidrio, brillos <code>--popup-glow-a/b</code> que siguen el tema.</td></tr>
-                        <tr><th><code>__media</code></th><td>Columna reservada para una foto (<code>object-position: center 30%</code>). En ≤ 760px pasa arriba (32dvh).</td></tr>
+                        <tr><th><code>.about-popup</code></th><td>El <code>&lt;dialog&gt;</code>: pantalla completa, vidrio, brillos <code>--popup-glow-a/b</code> que siguen el tema. Tinte y desenfoque en <code>--popup-tint</code> / <code>--popup-blur</code>; <code>.about-popup--dense</code> (popup «Sobre mí») los sube para que la página de detrás no compita con el texto.</td></tr>
+                        <tr><th><code>__media</code></th><td>Columna de la foto (4:5), de ancho <code>min(50vw, 80dvh)</code>: en pantallas anchas se ve entera. Encuadre al recortar con <code>--photo-x</code> / <code>--photo-y</code>. En pantallas verticales pasa arriba, con alto <code>min(75vw, 42dvh)</code>.</td></tr>
                         <tr><th><code>__content</code> / <code>__text</code></th><td>Columna con scroll; el texto se centra en vertical y se limita a 60ch. El primer <code>.lead</code> lleva una línea inferior.</td></tr>
-                        <tr><th><code>__close</code></th><td>Botón de cierre (<code>.close-btn.about-popup__close</code>). <code>modal.js</code> lo engancha si es hijo directo del diálogo.</td></tr>
+                        <tr><th><code>.dialog-close</code></th><td>Botón de cierre (<code>.close-btn.dialog-close</code>, compartido por todos los diálogos). <code>modal.js</code> lo engancha si es hijo directo del diálogo.</td></tr>
                     </tbody>
                 </table>
                 <figure class="kit-demo">
@@ -1299,7 +1305,7 @@ toggle.addEventListener("change", () => {
                                     <p>Texto…</p>
                                 </div>
                             </div>
-                            <button type="button" class="close-btn about-popup__close" aria-label="Cerrar">
+                            <button type="button" class="close-btn dialog-close" aria-label="Cerrar">
                                 <i class="icon-xmark" aria-hidden="true"></i>
                             </button>
                         </dialog>
@@ -1315,7 +1321,7 @@ toggle.addEventListener("change", () => {
                 <figure class="kit-demo">
                     <figcaption class="kit-caption">Ejemplo real</figcaption>
                     <div class="kit-stage kit-stage--row kit-stage--bare" data-kit-source="HTML · disparador">
-                        <button type="button" class="info-drawer__link" data-modal-open="info-drawer" aria-haspopup="dialog">Abrir «Sobre este portafolio»</button>
+                        <button type="button" class="link-btn" data-modal-open="info-drawer" aria-haspopup="dialog">Abrir «Sobre este portafolio»</button>
                     </div>
                 </figure>
 
@@ -1356,8 +1362,8 @@ toggle.addEventListener("change", () => {
                                 <h3>Propósito</h3>
                                 <p>Bloque con título en mono y texto atenuado.</p>
                                 <div class="info-drawer__actions">
-                                    <button type="button" class="info-drawer__link">Ver kit visual</button>
-                                    <a href="#" class="info-drawer__link"><i class="icon-github" aria-hidden="true"></i> Repo</a>
+                                    <button type="button" class="link-btn">Ver kit visual</button>
+                                    <a href="#" class="link-btn"><i class="icon-github" aria-hidden="true"></i> Repo</a>
                                 </div>
                             </section>
                             <section class="info-drawer__block">
@@ -1386,7 +1392,7 @@ toggle.addEventListener("change", () => {
                     <tbody>
                         <tr><th>Ancho</th><td>34rem (experiencia) y 30rem (portafolio), nunca más que el viewport.</td></tr>
                         <tr><th>Velo</th><td><code>::backdrop</code> con <code>--overlay-color</code> y <code>blur(6px)</code>: la página sigue reconociéndose detrás.</td></tr>
-                        <tr><th>Cierre</th><td>Botón <code>.about-popup__close</code> más pequeño, <kbd>Esc</kbd> o clic en el velo.</td></tr>
+                        <tr><th>Cierre</th><td>Botón <code>.dialog-close</code> más pequeño, <kbd>Esc</kbd> o clic en el velo.</td></tr>
                         <tr><th>Contenido</th><td>Experiencia: lo rellena <code>experience-drawer.js</code> desde cada item. Portafolio: bloques <code>.info-drawer__block</code> con pie <code>.info-drawer__footer</code>.</td></tr>
                     </tbody>
                 </table>
@@ -1395,12 +1401,12 @@ toggle.addEventListener("change", () => {
             <!-- ---------- Modal ---------- -->
             <section class="kit-section" id="kit-sec-modal">
                 <h3>Modal del CV</h3>
-                <p class="kit-desc">El único diálogo centrado y de ancho contenido (<code>dialog.css</code>, máx. 700px): cabecera, cuerpo con el CV en un <code>iframe</code> y pie con la descarga.</p>
+                <p class="kit-desc">Panel centrado (<code>.cv-popup</code>, <code>dialog.css</code>) con el mismo vidrio que los drawers: cabecera, el CV en un <code>iframe</code> y un pie con «Descargar PDF» y, solo en pantallas táctiles (donde el PDF no se muestra en el iframe), «Abrir». En pantallas estrechas pasa a bottom sheet. El PDF se precarga al pasar el ratón o el foco por el botón que lo abre.</p>
 
                 <figure class="kit-demo">
                     <figcaption class="kit-caption">Ejemplo real</figcaption>
                     <div class="kit-stage kit-stage--row kit-stage--bare" data-kit-source="HTML · disparador">
-                        <a href="#" class="info-drawer__link" data-modal-open="modal" aria-haspopup="dialog"><i class="icon-file-word" aria-hidden="true"></i> Abrir el currículum</a>
+                        <a href="#" class="link-btn" data-modal-open="modal" aria-haspopup="dialog"><i class="icon-file-word" aria-hidden="true"></i> Abrir el currículum</a>
                     </div>
                 </figure>
                 <p class="form-note">El CV se carga la primera vez que se abre (<code>iframe[data-src]</code>) y depende del Worker (<code>/api/cv</code>): sin él, el marco aparece vacío.</p>
@@ -1453,7 +1459,7 @@ toggle.addEventListener("change", () => {
                     <caption>Convenciones</caption>
                     <thead><tr><th>Tema</th><th>Convención</th></tr></thead>
                     <tbody>
-                        <tr><th>Foco</th><td>Anillo de 2px en <code>--form-accent</code> con 2px de separación, solo con <code>:focus-visible</code>.</td></tr>
+                        <tr><th>Foco</th><td>Anillo de 2px en <code>--focus-ring</code> con 2px de separación, solo con <code>:focus-visible</code>.</td></tr>
                         <tr><th>Hover</th><td>Un tinte (<code>--surface-color</code>), nunca un cambio de tamaño. La elevación de los slots y el avance de las flechas respetan movimiento reducido.</td></tr>
                         <tr><th>Cursores</th><td>Nativos por defecto; <code>cursor: help</code> en tags con nivel y abreviaturas, <code>not-allowed</code> en slots bloqueados.</td></tr>
                         <tr><th>Scroll</th><td>Suave (<code>scroll-behavior: smooth</code>) salvo movimiento reducido.</td></tr>
@@ -1503,7 +1509,7 @@ toggle.addEventListener("change", () => {
         </div>
     </div>
 
-    <button type="button" class="close-btn about-popup__close" aria-label="Cerrar" autofocus>
+    <button type="button" class="close-btn dialog-close" aria-label="Cerrar" autofocus>
         <i class="icon-xmark" aria-hidden="true"></i>
     </button>
 </dialog>

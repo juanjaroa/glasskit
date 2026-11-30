@@ -1,8 +1,8 @@
 // Opens and closes every <dialog> through event delegation, so openers added
 // later (e.g. inside the visual kit, loaded on demand) work too.
 // - [data-modal-open="id"] opens a dialog (several openers per dialog are fine)
-// - a direct .close-btn child (or the CV modal header's) closes it; demo close
-//   buttons nested deeper inside the visual kit don't count
+// - a direct .close-btn child closes it; demo close buttons nested deeper
+//   inside the visual kit don't count
 // - clicking the backdrop closes it
 // The visual kit (#kit-dialog) is not in the page: it is fetched on first use.
 // It is mirrored in the URL as "#kit": the link /#kit opens it (shareable) and
@@ -47,17 +47,35 @@ document.addEventListener("click", (event) => {
   }
 
   const closeBtn = event.target.closest(".close-btn");
-  if (closeBtn && closeBtn.matches("dialog > .close-btn, dialog .modal-header > .close-btn")) {
+  if (closeBtn && closeBtn.matches("dialog > .close-btn")) {
     closeBtn.closest("dialog").close();
     return;
   }
 
-  if (event.target instanceof HTMLDialogElement) event.target.close();
+  // Backdrop: a click whose target is the dialog itself can also land on its
+  // own padding, so only close when it falls outside the dialog's box.
+  // (Keyboard "clicks" have no coordinates: 0,0 is ignored.)
+  if (event.target instanceof HTMLDialogElement && (event.clientX || event.clientY)) {
+    const box = event.target.getBoundingClientRect();
+    const outside =
+      event.clientX < box.left || event.clientX > box.right ||
+      event.clientY < box.top || event.clientY > box.bottom;
+    if (outside) event.target.close();
+  }
 });
 
-// Start fetching the kit as soon as the visitor shows intent
+// Start fetching the kit / the CV as soon as the visitor shows intent.
+// The CV is prefetched into the HTTP cache, which the iframe then reuses.
+let cvPrefetched = false;
 const prefetch = (event) => {
   if (event.target.closest?.(`[data-modal-open="${KIT_ID}"]`)) loadKit().catch(() => {});
+  if (!cvPrefetched && event.target.closest?.('[data-modal-open="modal"]')) {
+    cvPrefetched = true;
+    const link = document.createElement("link");
+    link.rel = "prefetch";
+    link.href = "/api/cv";
+    document.head.append(link);
+  }
 };
 document.addEventListener("pointerover", prefetch, { passive: true });
 document.addEventListener("focusin", prefetch);

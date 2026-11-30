@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página no encontrada · Juan Roa</title>
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f2f2">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#222222">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+    <!-- Served by the Worker for any unknown path (worker/src/index.js), so every
+         URL here is absolute: the page can show up at /a/b/c. Same theme rule as
+         index.html (saved choice, else the system preference). -->
+    <script>
+        (function () {
+            var t = null;
+            try { t = localStorage.getItem("theme"); } catch (e) {}
+            if (t === "dark" || (t !== "light" && matchMedia("(prefers-color-scheme: dark)").matches)) document.documentElement.classList.add("dark");
+        })();
+    </script>
+
+    <link rel="stylesheet" href="/styles/reset.css">
+    <link rel="stylesheet" href="/styles/styles.css">
+    <link rel="stylesheet" href="/styles/typographic.css">
+    <link rel="stylesheet" href="/styles/theme.css">
+
+    <!-- Page-only rules: a single centered glass card -->
+    <style>
+        body {
+            align-items: center;
+            min-height: 100dvh;
+            padding: 1rem;
+        }
+        .not-found {
+            z-index: 1;
+            width: min(32rem, 100%);
+            padding: clamp(2rem, 6vw, 3.5rem);
+            color: var(--accent-color);
+        }
+        .not-found__code {
+            margin-bottom: 0.75rem;
+            font-family: var(--font-mono);
+            font-size: var(--fs-8);
+            color: var(--text-muted);
+        }
+        .not-found h1 {
+            margin-bottom: 1rem;
+            font-size: clamp(2rem, 8vw, 3rem);
+            line-height: 1;
+            letter-spacing: -0.03em;
+        }
+        .not-found p {
+            margin-bottom: 1.75rem;
+            color: var(--text-muted);
+        }
+        /* same shape as the home page's primary CTA */
+        .not-found a {
+            display: inline-flex;
+            padding: 0.65em 1.2em;
+            font-size: var(--fs-8);
+            font-weight: 500;
+            line-height: 1.4;
+            color: #fff;
+            text-decoration: none;
+            background: var(--form-accent);
+            border-radius: var(--radius-chip);
+            &:hover {
+                opacity: 0.85;
+            }
+            &:focus-visible {
+                outline: 2px solid var(--focus-ring);
+                outline-offset: 2px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="not-found glass glass-intense border-radius-a">
+        <p class="not-found__code">Error 404</p>
+        <h1>Página no encontrada</h1>
+        <p>La dirección que buscas no existe o ha cambiado de lugar.</p>
+        <a href="/">Volver al inicio</a>
+    </main>
+</body>
+
+</html>

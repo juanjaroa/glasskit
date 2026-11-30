@@ -1,0 +1,12 @@
+{
+    "name": "Juan Roa · Web Developer",
+    "short_name": "Juan Roa",
+    "lang": "es",
+    "start_url": "/",
+    "display": "browser",
+    "background_color": "#f2f2f2",
+    "theme_color": "#f2f2f2",
+    "icons": [
+        { "src": "/favicon.svg", "type": "image/svg+xml", "sizes": "any" }
+    ]
+}

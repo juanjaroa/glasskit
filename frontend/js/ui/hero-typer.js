@@ -1,6 +1,8 @@
 // Hero typed line: types and deletes phrases after a fixed prefix ("Con …").
 // The line is aria-hidden; screen readers read a static sentence instead.
-// Pauses when the intro is off screen or the tab is hidden.
+// Pauses when the intro is off screen, the tab is hidden, or the visitor
+// hovers the line or focuses something in the intro (WCAG 2.2.2: moving
+// content can be paused).
 // With prefers-reduced-motion it does nothing (first phrase stays).
 
 const line = document.querySelector(".hero__typed-line");
@@ -26,6 +28,7 @@ if (line && text && phrases.length > 1 && !reduceMotion) {
   let deleting = true;    // the first phrase is already typed
   let timer = null;
   let inView = true;
+  let held = false;       // hover / focus pause
 
   const schedule = (fn, ms) => {
     timer = setTimeout(fn, ms);
@@ -33,7 +36,7 @@ if (line && text && phrases.length > 1 && !reduceMotion) {
 
   const step = () => {
     timer = null;
-    if (!inView || document.hidden) return; // resumed by resume()
+    if (!inView || held || document.hidden) return; // resumed by resume()
 
     const target = phrases[index];
 
@@ -60,7 +63,7 @@ if (line && text && phrases.length > 1 && !reduceMotion) {
   };
 
   const resume = () => {
-    if (!timer && inView && !document.hidden) schedule(step, GAP_MS);
+    if (!timer && inView && !held && !document.hidden) schedule(step, GAP_MS);
   };
 
   new IntersectionObserver(([entry]) => {
@@ -69,6 +72,26 @@ if (line && text && phrases.length > 1 && !reduceMotion) {
   }).observe(line);
 
   document.addEventListener("visibilitychange", resume);
+
+  // Hover on the typed line or focus inside the intro holds the current text
+  const hoverZone = line.closest(".hero__typed") ?? line;
+  const focusZone = line.closest(".hero") ?? hoverZone;
+  // (the intro itself gets focus from the back-to-top button: that doesn't count)
+  const focusInside = () => {
+    const active = document.activeElement;
+    return active !== focusZone && focusZone.contains(active);
+  };
+  const hold = () => (held = true);
+  const release = () => {
+    held = hoverZone.matches(":hover") || focusInside();
+    resume();
+  };
+  hoverZone.addEventListener("pointerenter", hold);
+  hoverZone.addEventListener("pointerleave", release);
+  focusZone.addEventListener("focusin", (event) => {
+    if (event.target !== focusZone) hold();
+  });
+  focusZone.addEventListener("focusout", () => requestAnimationFrame(release));
 
   schedule(step, START_MS);
 }

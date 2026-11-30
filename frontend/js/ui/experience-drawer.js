@@ -37,7 +37,14 @@ if (drawer && items.length) {
     const paragraphs = [...item.querySelector(".timeline__more").children];
     body.replaceChildren(...paragraphs.map((n) => n.cloneNode(true)));
 
-    count.textContent = `${index + 1} / ${items.length}`;
+    // visual "1 / 6"; screen readers (aria-live) hear "1 de 6", not "1 slash 6"
+    const visual = document.createElement("span");
+    visual.setAttribute("aria-hidden", "true");
+    visual.textContent = `${index + 1} / ${items.length}`;
+    const spoken = document.createElement("span");
+    spoken.className = "visually-hidden";
+    spoken.textContent = `${index + 1} de ${items.length}`;
+    count.replaceChildren(visual, spoken);
     prevBtn.disabled = index === 0;
     nextBtn.disabled = index === items.length - 1;
     inner.scrollTop = 0;
@@ -56,14 +63,41 @@ if (drawer && items.length) {
     });
   });
 
+  // Moves to the previous (-1) / next (1) item; false at either end
+  const step = (delta) => {
+    const next = current + delta;
+    if (next < 0 || next >= items.length) return false;
+    render(next);
+    // keep focus inside the drawer when the focused button becomes disabled
+    if (document.activeElement?.disabled) (prevBtn.disabled ? nextBtn : prevBtn).focus();
+    return true;
+  };
+
   [prevBtn, nextBtn].forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const next = current + Number(btn.dataset.step);
-      if (next >= 0 && next < items.length) render(next);
-      // keep focus inside the drawer when a button becomes disabled
-      if (btn.disabled) (btn === prevBtn ? nextBtn : prevBtn).focus();
-    });
+    btn.addEventListener("click", () => step(Number(btn.dataset.step)));
   });
+
+  // Keyboard: ← / → browse, like the buttons
+  drawer.addEventListener("keydown", (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const delta = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+    if (delta && step(delta)) event.preventDefault();
+  });
+
+  // Touch: a clearly horizontal swipe browses (vertical scroll stays native)
+  let swipe = null;
+  inner.addEventListener("pointerdown", (event) => {
+    swipe = event.pointerType === "touch" ? { x: event.clientX, y: event.clientY } : null;
+  }, { passive: true });
+  inner.addEventListener("pointerup", (event) => {
+    if (!swipe) return;
+    const dx = event.clientX - swipe.x;
+    const dy = event.clientY - swipe.y;
+    swipe = null;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
+  });
+  // the browser took over the gesture (vertical scroll): not a swipe
+  inner.addEventListener("pointercancel", () => (swipe = null));
 
   // After browsing with prev/next, return focus to the item last shown
   // (the browser would otherwise go back to the button that opened it)

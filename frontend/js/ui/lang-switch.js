@@ -12,10 +12,13 @@
 // along a small arc (one over, one under), and the size change between
 // current and other is part of the same motion.
 
-const link = document.querySelector("a.lang-switch");
+// [href]: a link without href is the disabled switch (no English version yet,
+// index.html): nothing is attached and every listener below is a no-op
+const link = document.querySelector("a.lang-switch[href]");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-// current: hidden text for screen readers (the visible labels are aria-hidden)
+// current: hidden text for screen readers (the visible labels are aria-hidden),
+// in .lang-switch__current / .lang-switch__invite, each with its own lang
 // invite: tooltip + hidden text for switching to it, in its own language
 const TEXTS = {
   es: { current: "Español (actual)", invite: "Ver en español" },
@@ -44,8 +47,17 @@ function toggleLanguage() {
   link.href = `?lang=${other}`;
   link.hreflang = other;
   link.dataset.tooltip = TEXTS[other].invite;
-  const hidden = link.querySelector(".visually-hidden");
-  if (hidden) hidden.textContent = `${TEXTS[current].current}. ${TEXTS[other].invite}`;
+  // hidden text: each part tagged with its own language (screen reader voice)
+  const currentText = link.querySelector(".lang-switch__current");
+  const inviteText = link.querySelector(".lang-switch__invite");
+  if (currentText) {
+    currentText.lang = current;
+    currentText.textContent = `${TEXTS[current].current}.`;
+  }
+  if (inviteText) {
+    inviteText.lang = other;
+    inviteText.textContent = TEXTS[other].invite;
+  }
 
   if (reduceMotion.matches) return;
 
