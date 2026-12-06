@@ -184,5 +184,10 @@
 			"title": "Frictionless experiences",
 			"text": "I like building experiences that feel natural, where people can understand how an interface works and get their tasks done without unnecessary obstacles."
 		}
+	},
+	"projects": {
+		"title": "Projects",
+		"inProgress": "In progress",
+		"comingSoon": "Details about this project will be shared once it's ready."
 	}
 }

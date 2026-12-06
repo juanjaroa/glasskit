@@ -728,6 +728,9 @@
                      Para publicar un proyecto: cambia data-status a "disponible",
                      cambia el texto de .project__state y añade sus enlaces:
                      <p class="project__links"><a href="…">Ver demo</a> <a href="…">Código</a></p>
+                     English (/en/): give the new texts their own data-i18n keys (description,
+                     state, links) and add them to i18n/en.json; the shared projects.* keys
+                     only cover the "in progress" placeholder.
                      Descripciones reales (usar al publicar cada proyecto):
                      - Personal To-do: Gestión personal de tareas.
                      - Inventory Manager: Gestión y seguimiento de inventario.
@@ -737,39 +740,39 @@
                      - Zero-Friction Publishing Platform: Servicio de publicación web de baja fricción, con herramientas para gestionar proyectos y simplificar su puesta en línea.
                 ========================== -->
                 <section id="proyectos" class="projects-band" data-edge-flush>
-                    <h2>Proyectos</h2>
+                    <h2 data-i18n="projects.title">Proyectos</h2>
 
                     <div class="projects-wrap">
                         <ul class="projects">
                             <li class="project" data-status="en-desarrollo">
-                                <p class="project__state"><svg class="project__lock" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>En desarrollo</span></p>
+                                <p class="project__state"><svg class="project__lock" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-i18n="projects.inProgress">En desarrollo</span></p>
                                 <h3>Personal To-do</h3>
-                                <p class="project__desc">Los detalles de este proyecto se publicarán cuando esté disponible.</p>
+                                <p class="project__desc" data-i18n="projects.comingSoon">Los detalles de este proyecto se publicarán cuando esté disponible.</p>
                             </li>
                             <li class="project" data-status="en-desarrollo">
-                                <p class="project__state"><svg class="project__lock" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>En desarrollo</span></p>
+                                <p class="project__state"><svg class="project__lock" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-i18n="projects.inProgress">En desarrollo</span></p>
                                 <h3>Inventory Manager</h3>
-                                <p class="project__desc">Los detalles de este proyecto se publicarán cuando esté disponible.</p>
+                                <p class="project__desc" data-i18n="projects.comingSoon">Los detalles de este proyecto se publicarán cuando esté disponible.</p>
                             </li>
                             <li class="project" data-status="en-desarrollo">
-                                <p class="project__state"><svg class="project__lock" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>En desarrollo</span></p>
+                                <p class="project__state"><svg class="project__lock" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-i18n="projects.inProgress">En desarrollo</span></p>
                                 <h3>Appointment Scheduler</h3>
-                                <p class="project__desc">Los detalles de este proyecto se publicarán cuando esté disponible.</p>
+                                <p class="project__desc" data-i18n="projects.comingSoon">Los detalles de este proyecto se publicarán cuando esté disponible.</p>
                             </li>
                             <li class="project" data-status="en-desarrollo">
-                                <p class="project__state"><svg class="project__lock" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>En desarrollo</span></p>
+                                <p class="project__state"><svg class="project__lock" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-i18n="projects.inProgress">En desarrollo</span></p>
                                 <h3>Store</h3>
-                                <p class="project__desc">Los detalles de este proyecto se publicarán cuando esté disponible.</p>
+                                <p class="project__desc" data-i18n="projects.comingSoon">Los detalles de este proyecto se publicarán cuando esté disponible.</p>
                             </li>
                             <li class="project" data-status="en-desarrollo">
-                                <p class="project__state"><svg class="project__lock" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>En desarrollo</span></p>
+                                <p class="project__state"><svg class="project__lock" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-i18n="projects.inProgress">En desarrollo</span></p>
                                 <h3>Deployment Engine</h3>
-                                <p class="project__desc">Los detalles de este proyecto se publicarán cuando esté disponible.</p>
+                                <p class="project__desc" data-i18n="projects.comingSoon">Los detalles de este proyecto se publicarán cuando esté disponible.</p>
                             </li>
                             <li class="project" data-status="en-desarrollo">
-                                <p class="project__state"><svg class="project__lock" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>En desarrollo</span></p>
+                                <p class="project__state"><svg class="project__lock" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-i18n="projects.inProgress">En desarrollo</span></p>
                                 <h3>Zero-Friction Publishing Platform</h3>
-                                <p class="project__desc">Los detalles de este proyecto se publicarán cuando esté disponible.</p>
+                                <p class="project__desc" data-i18n="projects.comingSoon">Los detalles de este proyecto se publicarán cuando esté disponible.</p>
                             </li>
                         </ul>
                     </div>
