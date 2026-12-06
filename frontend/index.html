@@ -973,48 +973,48 @@
                 <span class="info-drawer__avatar avatar-crop">
                     <img src="/img/jjr-avatar-button.webp" alt="" width="694" height="896" loading="lazy" decoding="async">
                 </span>
-                <h2 id="info-drawer-title">Sobre este portafolio</h2>
+                <h2 id="info-drawer-title" data-i18n="info.title">Sobre este portafolio</h2>
             </div>
 
             <section class="info-drawer__block" aria-labelledby="info-purpose-title">
-                <h3 id="info-purpose-title">Propósito</h3>
-                <p>Este portafolio presenta un diseño que combina el minimalismo y la estética glassmorphism,
+                <h3 id="info-purpose-title" data-i18n="info.purpose">Propósito</h3>
+                <p data-i18n="info.purposeText">Este portafolio presenta un diseño que combina el minimalismo y la estética glassmorphism,
                     adaptando la semántica y las estructuras clásicas de navegación a una vista simplificada y moderna.</p>
             </section>
 
             <section class="info-drawer__block" aria-labelledby="info-kit-title">
-                <h3 id="info-kit-title">Kit visual</h3>
-                <p>Una mirada opinionada y exhaustiva sobre las interfaces con estética glassmorphism: reutilizable
+                <h3 id="info-kit-title" data-i18n="info.kit">Kit visual</h3>
+                <p data-i18n="info.kitText">Una mirada opinionada y exhaustiva sobre las interfaces con estética glassmorphism: reutilizable
                     y adaptable, con una amplia gama de componentes y ejemplos para facilitar su uso y replicación.</p>
                 <div class="info-drawer__actions">
                     <button type="button" class="link-btn" data-modal-open="kit-dialog"
-                        aria-haspopup="dialog">Ver kit visual</button>
+                        aria-haspopup="dialog" data-i18n="info.seeKit">Ver kit visual</button>
                     <!-- TODO: URL del repo del kit visual. Sin href = enlace no disponible (no enfocable,
                          atenuado en info-drawer.css). Al tenerla: href + target="_blank" rel="noopener noreferrer"
                          + <span class="visually-hidden">(se abre en una pestaña nueva)</span> -->
                     <a class="link-btn">
-                        <i class="icon-github" aria-hidden="true"></i> Repo del kit
-                        <span class="visually-hidden">(próximamente)</span>
+                        <i class="icon-github" aria-hidden="true"></i> <span data-i18n="info.kitRepo">Repo del kit</span>
+                        <span class="visually-hidden" data-i18n="info.comingSoon">(próximamente)</span>
                     </a>
                 </div>
             </section>
 
             <!-- hidden for now: shown again when the portfolio repo URL is ready (remove [hidden]) -->
             <section class="info-drawer__block" aria-labelledby="info-code-title" hidden>
-                <h3 id="info-code-title">Código</h3>
+                <h3 id="info-code-title" data-i18n="info.code">Código</h3>
                 <!-- TODO contenido -->
-                <p class="info-drawer__placeholder">El código de este portafolio es abierto.</p>
+                <p class="info-drawer__placeholder" data-i18n="info.codeText">El código de este portafolio es abierto.</p>
                 <div class="info-drawer__actions">
                     <!-- TODO: URL del repo del portafolio (mismo patrón que el repo del kit) -->
                     <a class="link-btn">
-                        <i class="icon-github" aria-hidden="true"></i> Repo del portafolio
-                        <span class="visually-hidden">(próximamente)</span>
+                        <i class="icon-github" aria-hidden="true"></i> <span data-i18n="info.portfolioRepo">Repo del portafolio</span>
+                        <span class="visually-hidden" data-i18n="info.comingSoon">(próximamente)</span>
                     </a>
                 </div>
             </section>
 
             <section class="info-drawer__block" aria-labelledby="info-stack-title">
-                <h3 id="info-stack-title">Construido con</h3>
+                <h3 id="info-stack-title" data-i18n="info.builtWith">Construido con</h3>
                 <!-- TODO: confirmar lista final de tecnologías y servicios -->
                 <ul class="info-drawer__tags">
                     <li>HTML</li>
@@ -1029,29 +1029,29 @@
             <!-- Lab: never on mobile/touch (info-drawer.css). TEMPORARY: hidden everywhere
                  while the cursors are redesigned; remove "hidden" to bring it back on desktop. -->
             <section class="info-drawer__block info-drawer__lab" aria-labelledby="info-lab-title" hidden>
-                <h3 id="info-lab-title">Laboratorio</h3>
-                <p>Funciones experimentales en las que sigo trabajando.</p>
+                <h3 id="info-lab-title" data-i18n="info.lab">Laboratorio</h3>
+                <p data-i18n="info.labText">Funciones experimentales en las que sigo trabajando.</p>
                 <label class="info-drawer__switch">
                     <input type="checkbox" role="switch" id="cursor-toggle">
                     <span class="info-drawer__switch-track" aria-hidden="true"></span>
-                    Cursores personalizados
+                    <span data-i18n="info.customCursors">Cursores personalizados</span>
                 </label>
             </section>
 
             <section class="info-drawer__block" aria-labelledby="info-credits-title">
-                <h3 id="info-credits-title">Créditos</h3>
+                <h3 id="info-credits-title" data-i18n="info.credits">Créditos</h3>
                 <!-- TODO: confirmar recursos, autores y enlaces -->
                 <ul class="info-drawer__credits">
-                    <li><span>Iconos</span> <a href="https://iconly.io" target="_blank" rel="noopener noreferrer">Iconly<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a></li>
-                    <li><span>Tipografía</span> <a href="https://fonts.google.com/specimen/JetBrains+Mono" target="_blank" rel="noopener noreferrer">JetBrains Mono<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a></li>
-                    <li><span>Cursores</span> <span class="info-drawer__placeholder">Autor / fuente</span></li>
-                    <li><span>Inspiración</span> <span class="info-drawer__placeholder">Referencias</span></li>
+                    <li><span data-i18n="info.icons">Iconos</span> <a href="https://iconly.io" target="_blank" rel="noopener noreferrer">Iconly<span class="visually-hidden" data-i18n="common.newTab"> (se abre en una pestaña nueva)</span></a></li>
+                    <li><span data-i18n="info.font">Tipografía</span> <a href="https://fonts.google.com/specimen/JetBrains+Mono" target="_blank" rel="noopener noreferrer">JetBrains Mono<span class="visually-hidden" data-i18n="common.newTab"> (se abre en una pestaña nueva)</span></a></li>
+                    <li><span data-i18n="info.cursors">Cursores</span> <span class="info-drawer__placeholder" data-i18n="info.authorSource">Autor / fuente</span></li>
+                    <li><span data-i18n="info.inspiration">Inspiración</span> <span class="info-drawer__placeholder" data-i18n="info.references">Referencias</span></li>
                 </ul>
             </section>
 
             <section class="info-drawer__block" aria-labelledby="info-thanks-title">
-                <h3 id="info-thanks-title">Gracias</h3>
-                <p>Agradecimientos a
+                <h3 id="info-thanks-title" data-i18n="info.thanks">Gracias</h3>
+                <p data-i18n="info.thanksText">Agradecimientos a
                     <a href="https://www.instagram.com/mardeflorez/" target="_blank" rel="noopener noreferrer">@mardeflorez<span class="visually-hidden"> en Instagram (se abre en una pestaña nueva)</span></a>
                     y
                     <a href="https://www.instagram.com/jsuarcar/" target="_blank" rel="noopener noreferrer">@jsuarcar<span class="visually-hidden"> en Instagram (se abre en una pestaña nueva)</span></a>
@@ -1086,19 +1086,19 @@
         </button>
 
         <header class="cv-popup__header">
-            <h2 id="modal-title">Currículum</h2>
-            <p>Consulta mi experiencia aquí o descarga el PDF para verlo después.</p>
+            <h2 id="modal-title" data-i18n="cv.title">Currículum</h2>
+            <p data-i18n="cv.text">Consulta mi experiencia aquí o descarga el PDF para verlo después.</p>
         </header>
 
         <div class="cv-popup__body">
-            <iframe data-src="/api/cv" title="Currículum de Juan Roa" loading="lazy"></iframe>
+            <iframe data-src="/api/cv" title="Currículum de Juan Roa" data-i18n-attr="title:cv.iframeTitle" loading="lazy"></iframe>
         </div>
 
         <footer class="cv-popup__footer">
             <a href="/api/cv" class="link-btn cv-popup__open" target="_blank" rel="noopener noreferrer">
-                Abrir<span class="visually-hidden"> el currículum (se abre en una pestaña nueva)</span>
+                <span data-i18n="cv.open">Abrir</span><span class="visually-hidden" data-i18n="cv.openHidden"> el currículum (se abre en una pestaña nueva)</span>
             </a>
-            <a href="/api/cv" class="link-btn link-btn--primary" download="CV-Juan-Roa.pdf">Descargar PDF</a>
+            <a href="/api/cv" class="link-btn link-btn--primary" download="CV-Juan-Roa.pdf" data-i18n="cv.download">Descargar PDF</a>
         </footer>
     </dialog>
 </body>

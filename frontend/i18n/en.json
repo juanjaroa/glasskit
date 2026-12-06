@@ -37,7 +37,8 @@
 		"ctaTalk": "Let's talk"
 	},
 	"common": {
-		"close": "Close"
+		"close": "Close",
+		"newTab": " (opens in a new tab)"
 	},
 	"about": {
 		"title": "About me",
@@ -208,5 +209,39 @@
 		"min": "Min. 10",
 		"messagePlaceholder": "Tell me a bit about what you have in mind",
 		"send": "Send message"
+	},
+	"info": {
+		"title": "About this portfolio",
+		"purpose": "Purpose",
+		"purposeText": "This portfolio uses a design that mixes minimalism with a glassmorphism look, adapting classic navigation semantics and structures to a simpler, modern view.",
+		"kit": "Visual kit",
+		"kitText": "An opinionated and detailed look at glassmorphism interfaces: reusable and adaptable, with a wide range of components and examples that make it easy to use and replicate. For now, it's only available in Spanish.",
+		"seeKit": "See visual kit",
+		"kitRepo": "Kit repo",
+		"comingSoon": "(coming soon)",
+		"code": "Code",
+		"codeText": "The code for this portfolio is open source.",
+		"portfolioRepo": "Portfolio repo",
+		"builtWith": "Built with",
+		"lab": "Lab",
+		"labText": "Experimental features I'm still working on.",
+		"customCursors": "Custom cursors",
+		"credits": "Credits",
+		"icons": "Icons",
+		"font": "Font",
+		"cursors": "Cursors",
+		"inspiration": "Inspiration",
+		"authorSource": "Author / source",
+		"references": "References",
+		"thanks": "Thanks",
+		"thanksText": "Thanks to <a href=\"https://www.instagram.com/mardeflorez/\" target=\"_blank\" rel=\"noopener noreferrer\">@mardeflorez<span class=\"visually-hidden\"> on Instagram (opens in a new tab)</span></a> and <a href=\"https://www.instagram.com/jsuarcar/\" target=\"_blank\" rel=\"noopener noreferrer\">@jsuarcar<span class=\"visually-hidden\"> on Instagram (opens in a new tab)</span></a> for their collaboration, support and many hours of coffee, not only for helping curate the content, but also for all the conversations about topics as varied and connected to modern web development as marketing, design, usability and AI-assisted development."
+	},
+	"cv": {
+		"title": "Resume",
+		"text": "Check out my experience here or download the PDF to read it later.",
+		"iframeTitle": "Juan Roa's resume",
+		"open": "Open",
+		"openHidden": " the resume (opens in a new tab)",
+		"download": "Download PDF"
 	}
 }
