@@ -558,35 +558,35 @@
                      menos una tecnología tiene nivel asignado.
                 ========================== -->
                 <section id="habilidades">
-                    <h2>Habilidades y tecnologías</h2>
+                    <h2 data-i18n="skills.title">Habilidades y tecnologías</h2>
 
                     <!-- Level legend: each badge shows its meaning in a tooltip (hover / keyboard focus / tap) -->
                     <div class="skill-scale">
-                    <p class="skill-scale__label" id="skill-scale-label">Escala de dominio:</p>
+                    <p class="skill-scale__label" id="skill-scale-label" data-i18n="skills.scaleLabel">Escala de dominio:</p>
                     <ul class="skill-legend" aria-labelledby="skill-scale-label">
                         <li data-level="dominio">
-                            <button type="button" class="level-badge" aria-describedby="lvl-tip-dominio">Dominio</button>
-                            <span class="tooltip" role="tooltip" id="lvl-tip-dominio">Experiencia sólida y uso autónomo en proyectos.</span>
+                            <button type="button" class="level-badge" aria-describedby="lvl-tip-dominio" data-i18n="skills.levels.advanced">Dominio</button>
+                            <span class="tooltip" role="tooltip" id="lvl-tip-dominio" data-i18n="skills.levels.advancedTip">Experiencia sólida y uso autónomo en proyectos.</span>
                         </li>
                         <li data-level="buen-manejo">
-                            <button type="button" class="level-badge" aria-describedby="lvl-tip-buen-manejo">Buen manejo</button>
-                            <span class="tooltip" role="tooltip" id="lvl-tip-buen-manejo">Experiencia práctica y confianza en el uso.</span>
+                            <button type="button" class="level-badge" aria-describedby="lvl-tip-buen-manejo" data-i18n="skills.levels.confident">Buen manejo</button>
+                            <span class="tooltip" role="tooltip" id="lvl-tip-buen-manejo" data-i18n="skills.levels.confidentTip">Experiencia práctica y confianza en el uso.</span>
                         </li>
                         <li data-level="funcional">
-                            <button type="button" class="level-badge" aria-describedby="lvl-tip-funcional">Conocimientos funcionales</button>
-                            <span class="tooltip" role="tooltip" id="lvl-tip-funcional">Capacidad para trabajar con la tecnología, con aspectos por profundizar.</span>
+                            <button type="button" class="level-badge" aria-describedby="lvl-tip-funcional" data-i18n="skills.levels.working">Conocimientos funcionales</button>
+                            <span class="tooltip" role="tooltip" id="lvl-tip-funcional" data-i18n="skills.levels.workingTip">Capacidad para trabajar con la tecnología, con aspectos por profundizar.</span>
                         </li>
                         <li data-level="exploracion">
-                            <button type="button" class="level-badge" aria-describedby="lvl-tip-exploracion">En exploración</button>
-                            <span class="tooltip" role="tooltip" id="lvl-tip-exploracion">Tecnología que estoy explorando y aplicando en proyectos propios.</span>
+                            <button type="button" class="level-badge" aria-describedby="lvl-tip-exploracion" data-i18n="skills.levels.exploring">En exploración</button>
+                            <span class="tooltip" role="tooltip" id="lvl-tip-exploracion" data-i18n="skills.levels.exploringTip">Tecnología que estoy explorando y aplicando en proyectos propios.</span>
                         </li>
                     </ul>
                     </div>
 
                     <div class="skills-grid">
                         <article class="skill-area">
-                            <h3>Desarrollo frontend</h3>
-                            <p>
+                            <h3 data-i18n="skills.frontend.title">Desarrollo frontend</h3>
+                            <p data-i18n="skills.frontend.text">
                                 Desarrollo de interfaces y aplicaciones web, con especial atención a la estructura, la
                                 interacción, la reutilización de componentes y la adaptación a diferentes dispositivos.
                             </p>
@@ -602,8 +602,8 @@
                         </article>
 
                         <article class="skill-area">
-                            <h3>CMS y WordPress</h3>
-                            <p>
+                            <h3 data-i18n="skills.cms.title">CMS y WordPress</h3>
+                            <p data-i18n="skills.cms.text">
                                 Desarrollo y personalización de sitios, temas y funcionalidades a medida, desde la
                                 implementación visual hasta la integración de soluciones específicas.
                             </p>
@@ -615,21 +615,21 @@
                                 <li data-level="funcional">WooCommerce</li>
                             </ul>
                             <ul class="tags tags--concepts">
-                                <li>Tipos de contenido personalizados</li>
-                                <li>Campos personalizados</li>
+                                <li data-i18n="skills.concepts.customPostTypes">Tipos de contenido personalizados</li>
+                                <li data-i18n="skills.concepts.customFields">Campos personalizados</li>
                                 <li>Hooks</li>
-                                <li>Acciones y filtros</li>
+                                <li data-i18n="skills.concepts.actionsFilters">Acciones y filtros</li>
                             </ul>
                         </article>
 
                         <article class="skill-area">
-                            <h3>Backend e integraciones</h3>
-                            <p>
+                            <h3 data-i18n="skills.backend.title">Backend e integraciones</h3>
+                            <p data-i18n="skills.backend.text">
                                 Desarrollo de servicios, gestión de datos y conexión entre aplicaciones y plataformas
                                 externas mediante APIs e integraciones.
                             </p>
                             <ul class="tags">
-                                <li data-level="buen-manejo">APIs REST</li>
+                                <li data-level="buen-manejo" data-i18n="skills.restApis">APIs REST</li>
                                 <li data-level="buen-manejo">Supabase</li>
                                 <li data-level="funcional">Cloudflare Workers</li>
                                 <li data-level="exploracion">PostgreSQL</li>
@@ -638,8 +638,8 @@
                         </article>
 
                         <article class="skill-area">
-                            <h3>Diseño e implementación visual</h3>
-                            <p>
+                            <h3 data-i18n="skills.design.title">Diseño e implementación visual</h3>
+                            <p data-i18n="skills.design.text">
                                 Interpretación e implementación de diseños, cuidando la jerarquía visual, la composición y
                                 la consistencia de las interfaces.
                             </p>
@@ -652,8 +652,8 @@
                         </article>
 
                         <article class="skill-area">
-                            <h3>Flujo de desarrollo</h3>
-                            <p>
+                            <h3 data-i18n="skills.workflow.title">Flujo de desarrollo</h3>
+                            <p data-i18n="skills.workflow.text">
                                 Organización, control de versiones, construcción y depuración de proyectos, manteniendo
                                 flujos de trabajo claros y eficientes.
                             </p>

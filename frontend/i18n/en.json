@@ -121,5 +121,45 @@
 			"p4": "Besides building interfaces, I had freedom over many of the technical decisions needed to take projects to production. This included choosing hosting services, managing connections between domains and servers, defining deployment methods, setting up backups and evaluating specific tools and features.",
 			"p5": "This experience gave me a complete view of web development, combining visual implementation, programming, technical administration and problem solving."
 		}
+	},
+	"skills": {
+		"title": "Skills and technologies",
+		"scaleLabel": "Skill level:",
+		"levels": {
+			"advanced": "Advanced",
+			"advancedTip": "Solid experience; I use it on my own in real projects.",
+			"confident": "Confident",
+			"confidentTip": "Hands-on experience and I feel confident using it.",
+			"working": "Working knowledge",
+			"workingTip": "I can work with it, but there are still some things to learn.",
+			"exploring": "Exploring",
+			"exploringTip": "A technology I'm exploring and using in my own projects."
+		},
+		"frontend": {
+			"title": "Frontend development",
+			"text": "Building web interfaces and applications, with special care for structure, interaction, reusable components and adapting to different devices."
+		},
+		"cms": {
+			"title": "CMS and WordPress",
+			"text": "Building and customizing sites, themes and custom features, from the visual side to integrating specific solutions."
+		},
+		"concepts": {
+			"customPostTypes": "Custom post types",
+			"customFields": "Custom fields",
+			"actionsFilters": "Actions and filters"
+		},
+		"backend": {
+			"title": "Backend and integrations",
+			"text": "Building services, managing data and connecting apps with external platforms through APIs and integrations."
+		},
+		"restApis": "REST APIs",
+		"design": {
+			"title": "Design and visual implementation",
+			"text": "Reading and implementing designs, taking care of visual hierarchy, composition and consistency across interfaces."
+		},
+		"workflow": {
+			"title": "Development workflow",
+			"text": "Organizing projects, version control, building and debugging, keeping workflows clear and efficient."
+		}
 	}
 }
