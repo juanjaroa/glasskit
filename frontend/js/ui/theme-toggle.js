@@ -7,8 +7,14 @@ const STORAGE_KEY = "theme";
 // Tooltip (js/ui/tooltips.js) on the switch's label: names the action, i.e. the next theme
 const tipHost = toggle.closest("[data-tooltip]");
 
+// in the page's language (lang="en" on /en/, set by the Worker)
+const TIPS = {
+  es: { light: "Cambiar a tema claro", dark: "Cambiar a tema oscuro" },
+  en: { light: "Switch to light theme", dark: "Switch to dark theme" },
+}[document.documentElement.lang === "en" ? "en" : "es"];
+
 function updateTip() {
-  tipHost?.setAttribute("data-tooltip", toggle.checked ? "Cambiar a tema claro" : "Cambiar a tema oscuro");
+  tipHost?.setAttribute("data-tooltip", toggle.checked ? TIPS.light : TIPS.dark);
 }
 
 function applyTheme() {

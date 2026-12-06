@@ -4,6 +4,8 @@
 // Closing (button, backdrop click, Esc) is handled by modal.js / the browser.
 
 const drawer = document.getElementById("exp-drawer");
+// The page's language (the Worker sets lang="en" on /en/)
+const OF = document.documentElement.lang === "en" ? "of" : "de";
 const items = [...document.querySelectorAll(".timeline__item")].filter((item) =>
   item.querySelector(".timeline__more")
 );
@@ -37,13 +39,13 @@ if (drawer && items.length) {
     const paragraphs = [...item.querySelector(".timeline__more").children];
     body.replaceChildren(...paragraphs.map((n) => n.cloneNode(true)));
 
-    // visual "1 / 6"; screen readers (aria-live) hear "1 de 6", not "1 slash 6"
+    // visual "1 / 6"; screen readers (aria-live) hear "1 de 6" / "1 of 6", not "1 slash 6"
     const visual = document.createElement("span");
     visual.setAttribute("aria-hidden", "true");
     visual.textContent = `${index + 1} / ${items.length}`;
     const spoken = document.createElement("span");
     spoken.className = "visually-hidden";
-    spoken.textContent = `${index + 1} de ${items.length}`;
+    spoken.textContent = `${index + 1} ${OF} ${items.length}`;
     count.replaceChildren(visual, spoken);
     prevBtn.disabled = index === 0;
     nextBtn.disabled = index === items.length - 1;

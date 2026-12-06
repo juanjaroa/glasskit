@@ -4,7 +4,11 @@
 // Feedback like the kit's copy button (js/ui/kit.js): the label changes for
 // a moment; aria-live on the button announces it to screen readers.
 
-const LABELS = { idle: "Copiar", done: "¡Copiado!", failed: "No se pudo copiar" };
+// in the page's language (lang="en" on /en/, set by the Worker)
+const LABELS = {
+  es: { idle: "Copiar", done: "¡Copiado!", failed: "No se pudo copiar" },
+  en: { idle: "Copy", done: "Copied!", failed: "Couldn't copy" },
+}[document.documentElement.lang === "en" ? "en" : "es"];
 const RESET_MS = 2000;
 
 if (navigator.clipboard) {

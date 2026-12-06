@@ -4,10 +4,16 @@ const header = document.querySelector("header");
 const navLinks = document.querySelectorAll("nav a");
 const themeToggle = document.getElementById("theme-toggle");
 
+// in the page's language (lang="en" on /en/, set by the Worker)
+const LABELS = {
+  es: { open: "Abrir menú", close: "Cerrar menú" },
+  en: { open: "Open menu", close: "Close menu" },
+}[document.documentElement.lang === "en" ? "en" : "es"];
+
 function setMenu(open) {
   header.classList.toggle("menu-open", open);
   menuToggle.setAttribute("aria-expanded", String(open));
-  menuToggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+  menuToggle.setAttribute("aria-label", open ? LABELS.close : LABELS.open);
   menuIcon.classList.toggle("icon-bars", !open);
   menuIcon.classList.toggle("icon-xmark", open);
 }

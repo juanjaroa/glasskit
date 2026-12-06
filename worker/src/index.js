@@ -1,6 +1,7 @@
 import { handleContactForm } from './handlers/contact';
 import { handleCV } from './handlers/cv';
 import { handleCVRefresh } from './handlers/cv-refresh';
+import { isEnglishPath, loadDictionary, translate, prefersEnglish, getCookie } from './i18n';
 
 // Same basic security headers as frontend/_headers (which only covers static assets)
 const SECURITY_HEADERS = {
@@ -43,7 +44,41 @@ function route(request, env, ctx) {
 		return handleCV(request, env, ctx);
 	}
 
+	if (isEnglishPath(url.pathname)) {
+		return serveEnglish(request, url, env);
+	}
+
+	if (url.pathname === '/') {
+		return serveHome(request, url, env);
+	}
+
 	return serveAsset(request, url, env);
+}
+
+// Home: Spanish, unless the visitor's language says otherwise. A choice made with
+// the language switch (cookie "lang", set by js/ui/lang-switch.js) always wins;
+// without one, Accept-Language decides. Crawlers send none: they get Spanish.
+async function serveHome(request, url, env) {
+	const choice = getCookie(request, 'lang');
+	const wantsEnglish = choice === 'en' || (choice !== 'es' && prefersEnglish(request.headers.get('Accept-Language')));
+	if (wantsEnglish) {
+		return new Response(null, { status: 302, headers: { Location: `/en/${url.search}`, Vary: 'Accept-Language, Cookie' } });
+	}
+	const page = await serveAsset(request, url, env);
+	const response = new Response(page.body, page);
+	response.headers.append('Vary', 'Accept-Language, Cookie');
+	return response;
+}
+
+// English: /en/ is index.html translated (src/i18n.js); any other /en/… path is the
+// English 404. Assets keep their own paths (index.html uses root-absolute URLs).
+async function serveEnglish(request, url, env) {
+	if (url.pathname === '/en') return Response.redirect(new URL(`/en/${url.search}`, url), 301);
+	if (url.pathname !== '/en/' || !env.ASSETS) return notFound(url, env);
+	// no conditional headers: a 304 from the Spanish file must not answer for /en/
+	const page = await env.ASSETS.fetch(new URL('/', url));
+	if (!page.ok) return notFound(url, env);
+	return translate(page, await loadDictionary(env, url));
 }
 
 // Static files (frontend/), with their _headers rules. No matching file: styled 404.
@@ -61,7 +96,10 @@ async function serveAsset(request, url, env) {
 async function notFound(url, env) {
 	if (!url.pathname.startsWith('/api/') && env.ASSETS) {
 		const page = await env.ASSETS.fetch(new URL('/404', url));
-		if (page.ok) return new Response(page.body, { status: 404, headers: page.headers });
+		if (page.ok) {
+			const response = new Response(page.body, { status: 404, headers: page.headers });
+			return isEnglishPath(url.pathname) ? translate(response, await loadDictionary(env, url)) : response;
+		}
 	}
 	return new Response('Not found', { status: 404 });
 }

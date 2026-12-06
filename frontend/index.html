@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Juan Roa · Web Developer</title>
-    <meta name="description"
+    <meta name="description" data-i18n-attr="content:meta.description"
         content="Juan Roa, desarrollador web. Conecto diseño y desarrollo para crear experiencias web funcionales, intuitivas y visualmente cuidadas.">
     <!-- browser UI color per scheme (same logic as the favicon) -->
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f2f2">
@@ -15,17 +15,24 @@
          <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
          and add it (plus a 512×512 PNG) to manifest.webmanifest -->
     <link rel="manifest" href="/manifest.webmanifest">
-    <!-- Domain: canonical, og:url, JSON-LD, robots.txt and sitemap.xml share it; change them together -->
+    <!-- Domain: canonical, og:url, JSON-LD, robots.txt and sitemap.xml share it; change them together.
+         English lives at /en/: the Worker serves this same file there, with lang, canonical,
+         og:url, og:locale and every [data-i18n] text swapped (worker/src/i18n.js, frontend/i18n/en.json). -->
     <link rel="canonical" href="https://jroa.win/">
+    <link rel="alternate" hreflang="es" href="https://jroa.win/">
+    <link rel="alternate" hreflang="en" href="https://jroa.win/en/">
+    <link rel="alternate" hreflang="x-default" href="https://jroa.win/">
 
     <!-- OPEN GRAPH -->
     <meta property="og:title" content="Juan Roa · Web Developer">
-    <meta property="og:description" content="Juan Roa, desarrollador web. Conecto diseño y desarrollo para crear experiencias web funcionales, intuitivas y visualmente cuidadas.">
+    <meta property="og:description" data-i18n-attr="content:meta.description" content="Juan Roa, desarrollador web. Conecto diseño y desarrollo para crear experiencias web funcionales, intuitivas y visualmente cuidadas.">
     <!-- provisional preview: the portrait (og:image must be an absolute URL) -->
     <meta property="og:image" content="https://jroa.win/img/jjr-avatar.png">
     <meta property="og:image:alt" content="Juan Roa">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://jroa.win/">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:locale:alternate" content="en_US">
 
     <!-- STRUCTURED DATA: who this site is about (search engines). No email on purpose. -->
     <script type="application/ld+json">
@@ -61,128 +68,126 @@
     <link rel="preconnect" href="https://dev.iconly.io" crossorigin>
 
     <!-- LCP: the avatar card's background (a CSS image, found late without this) -->
-    <link rel="preload" href="img/avatar-bg-b.webp" as="image" type="image/webp" fetchpriority="high">
+    <link rel="preload" href="/img/avatar-bg-b.webp" as="image" type="image/webp" fetchpriority="high">
 
     <!-- FONTS: preload the faces of the first render (body text, name heading, role line).
          If one arrives late, the metric-matched fallbacks (typographic.css) keep the layout in place. -->
-    <link rel="preload" href="fonts/SaansRegular.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="fonts/HafferXHBold.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="fonts/HafferMedium.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/SaansRegular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/HafferXHBold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/HafferMedium.woff2" as="font" type="font/woff2" crossorigin>
     <!-- Mono font (nav, links, typed line), self-hosted: upright only; the italic
          face is declared but only downloads if used -->
-    <link rel="preload" href="fonts/JetBrainsMono-Latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/JetBrainsMono-Latin.woff2" as="font" type="font/woff2" crossorigin>
 
     <!-- ICONS: rules self-hosted in styles/icons.css, font served by Iconly -->
     <link rel="preload" href="https://dev.iconly.io/public/r9DjpOCUlamk/iconly.woff2?1778791053496" as="font"
         type="font/woff2" crossorigin>
 
     <!-- BASE CSS -->
-    <link rel="stylesheet" href="styles/reset.css">
-    <link rel="stylesheet" href="styles/icons.css">
-    <link rel="stylesheet" href="styles/styles.css">
-    <link rel="stylesheet" href="styles/typographic.css">
+    <link rel="stylesheet" href="/styles/reset.css">
+    <link rel="stylesheet" href="/styles/icons.css">
+    <link rel="stylesheet" href="/styles/styles.css">
+    <link rel="stylesheet" href="/styles/typographic.css">
 
     <!-- LAYOUT -->
-    <link rel="stylesheet" href="styles/layout.css">
+    <link rel="stylesheet" href="/styles/layout.css">
 
     <!-- COMPONENTS
          Dialog sheets don't block rendering: every dialog is closed on first paint.
          media="print" + onload is the standard non-blocking pattern; the <link>
          keeps its place, so the cascade order is unchanged.
          styles/kit.css is injected here by js/ui/kit-loader.js on first open. -->
-    <link rel="stylesheet" href="styles/dialog.css" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="styles/popup.css" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="styles/experience-drawer.css" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="styles/info-drawer.css" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="styles/toggle.css">
+    <link rel="stylesheet" href="/styles/dialog.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="/styles/popup.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="/styles/experience-drawer.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="/styles/info-drawer.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="/styles/toggle.css">
     <!-- contact form: at the end of the page, not needed for the first paint -->
-    <link rel="stylesheet" href="styles/form.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="/styles/form.css" media="print" onload="this.media='all'">
 
     <!-- THEME -->
-    <link rel="stylesheet" href="styles/theme.css">
+    <link rel="stylesheet" href="/styles/theme.css">
     <!-- only used when the theme is toggled -->
-    <link rel="stylesheet" href="styles/theme-transition.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="/styles/theme-transition.css" media="print" onload="this.media='all'">
 
     <!-- EXPERIMENTAL: custom cursor set, only active with <html class="custom-cursors"> (non-blocking) -->
-    <link rel="stylesheet" href="styles/cursors.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="/styles/cursors.css" media="print" onload="this.media='all'">
 
     <!-- PRINT: one readable column, no glass or effects (only applies when printing) -->
-    <link rel="stylesheet" href="styles/print.css" media="print">
+    <link rel="stylesheet" href="/styles/print.css" media="print">
 
     <!-- JS: one entry (js/main.js); every module is preloaded so they download in parallel -->
-    <link rel="modulepreload" href="js/main.js">
-    <link rel="modulepreload" href="js/ui/theme-toggle.js">
-    <link rel="modulepreload" href="js/ui/cursor-toggle.js">
-    <link rel="modulepreload" href="js/ui/modal.js">
-    <link rel="modulepreload" href="js/ui/kit-loader.js">
-    <link rel="modulepreload" href="js/ui/experience-drawer.js">
-    <link rel="modulepreload" href="js/ui/sheet-drag.js">
-    <link rel="modulepreload" href="js/ui/hero-typer.js">
-    <link rel="modulepreload" href="js/ui/menu-toggle.js">
-    <link rel="modulepreload" href="js/ui/lang-switch.js">
-    <link rel="modulepreload" href="js/ui/to-top.js">
-    <link rel="modulepreload" href="js/ui/nav-highlight.js">
-    <link rel="modulepreload" href="js/ui/tooltips.js">
-    <link rel="modulepreload" href="js/ui/edge-fade.js">
-    <link rel="modulepreload" href="js/ui/offscreen-pause.js">
-    <link rel="modulepreload" href="js/ui/copy-text.js">
-    <link rel="modulepreload" href="js/ui/mailto-new-tab.js">
+    <link rel="modulepreload" href="/js/main.js">
+    <link rel="modulepreload" href="/js/ui/theme-toggle.js">
+    <link rel="modulepreload" href="/js/ui/cursor-toggle.js">
+    <link rel="modulepreload" href="/js/ui/modal.js">
+    <link rel="modulepreload" href="/js/ui/kit-loader.js">
+    <link rel="modulepreload" href="/js/ui/experience-drawer.js">
+    <link rel="modulepreload" href="/js/ui/sheet-drag.js">
+    <link rel="modulepreload" href="/js/ui/hero-typer.js">
+    <link rel="modulepreload" href="/js/ui/menu-toggle.js">
+    <link rel="modulepreload" href="/js/ui/lang-switch.js">
+    <link rel="modulepreload" href="/js/ui/to-top.js">
+    <link rel="modulepreload" href="/js/ui/nav-highlight.js">
+    <link rel="modulepreload" href="/js/ui/tooltips.js">
+    <link rel="modulepreload" href="/js/ui/edge-fade.js">
+    <link rel="modulepreload" href="/js/ui/offscreen-pause.js">
+    <link rel="modulepreload" href="/js/ui/copy-text.js">
+    <link rel="modulepreload" href="/js/ui/mailto-new-tab.js">
     <!-- contact form + easter egg: loaded on demand by main.js (not preloaded) -->
-    <script type="module" src="js/main.js"></script>
+    <script type="module" src="/js/main.js"></script>
 </head>
 
 <body>
-    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <a class="skip-link" href="#contenido" data-i18n="header.skip">Saltar al contenido</a>
     <div class="layout">
         <header class="glass border-radius-full">
             <button type="button" class="avatar-btn" data-modal-open="info-drawer" aria-haspopup="dialog"
-                aria-label="Sobre este portafolio">
+                aria-label="Sobre este portafolio" data-i18n-attr="aria-label:header.aboutPortfolio">
                 <span class="avatar-btn__photo avatar-crop">
-                    <img src="./img/jjr-avatar-button.webp" alt="" width="694" height="896">
+                    <img src="/img/jjr-avatar-button.webp" alt="" width="694" height="896">
                 </span>
                 <!-- visible only in the open mobile menu (styles.css) -->
                 <span class="avatar-btn__text" aria-hidden="true">
                     <strong>Juan Roa</strong>
-                    <small>Sobre este portafolio</small>
+                    <small data-i18n="header.aboutPortfolio">Sobre este portafolio</small>
                 </span>
             </button>
-            <nav aria-label="Navegación principal">
+            <nav aria-label="Navegación principal" data-i18n-attr="aria-label:header.navLabel">
                 <ul>
-                    <li><a href="#sobre-mi">Sobre mí</a></li>
-                    <li><a href="#experiencia">Experiencia</a></li>
-                    <li><a href="#habilidades">Habilidades</a></li>
-                    <li><a href="#enfoque">Enfoque</a></li>
-                    <li><a href="#proyectos">Proyectos</a></li>
-                    <li><a href="#contacto">Contacto</a></li>
+                    <li><a href="#sobre-mi" data-i18n="nav.about">Sobre mí</a></li>
+                    <li><a href="#experiencia" data-i18n="nav.experience">Experiencia</a></li>
+                    <li><a href="#habilidades" data-i18n="nav.skills">Habilidades</a></li>
+                    <li><a href="#enfoque" data-i18n="nav.approach">Enfoque</a></li>
+                    <li><a href="#proyectos" data-i18n="nav.projects">Proyectos</a></li>
+                    <li><a href="#contacto" data-i18n="nav.contact">Contacto</a></li>
                 </ul>
             </nav>
             <div class="header__controls">
                 <!-- Language switch: one link that always points to the other language
-                     (click anywhere on it switches). TEST: js/ui/lang-switch.js only swaps
-                     the labels (no translation yet); the ?lang href is a placeholder for the
-                     real URLs ("/" and "/en/"). DOM order is fixed: CSS "order" puts the
-                     current label first. data-tooltip and the hidden text are kept in sync
-                     by the script; the invite is written in the target language.
-                     DISABLED until the English version exists: no href = not clickable nor
-                     focusable, dimmed (styles.css), and lang-switch.js doesn't attach.
-                     To enable it again: restore href="?lang=en" hreflang="en",
-                     data-tooltip="View in English" and the invite text "View in English". -->
-                <a class="lang-switch" data-tooltip="English version coming soon">
+                     (click anywhere on it switches): "/en/" here, "/" on the English page
+                     (data-i18n-attr, swapped by the Worker). js/ui/lang-switch.js saves the
+                     choice (cookie "lang", so the home page stops guessing from the browser
+                     language) and plays the label swap before navigating. DOM order is fixed:
+                     CSS "order" puts the current label first (the Worker marks it on /en/).
+                     The invite (tooltip + hidden text) is written in the target language. -->
+                <a class="lang-switch" href="/en/" hreflang="en" data-tooltip="View in English"
+                    data-i18n-attr="href:switch.href; hreflang:switch.hreflang; data-tooltip:switch.invite">
                     <span class="lang-switch__label" data-lang="es" data-current aria-hidden="true">ES</span>
                     <span class="lang-switch__sep" aria-hidden="true">/</span>
                     <span class="lang-switch__label" data-lang="en" aria-hidden="true">EN</span>
                     <!-- each part in its own language, so screen readers switch voice -->
-                    <span class="visually-hidden"><span class="lang-switch__current" lang="es">Español (actual).</span> <span class="lang-switch__invite" lang="en">English version coming soon</span></span>
+                    <span class="visually-hidden"><span class="lang-switch__current" lang="es" data-i18n="switch.current" data-i18n-attr="lang:switch.currentLang">Español (actual).</span> <span class="lang-switch__invite" lang="en" data-i18n="switch.invite" data-i18n-attr="lang:switch.inviteLang">View in English</span></span>
                 </a>
                 <!-- data-tooltip: set by js/ui/theme-toggle.js (next theme) -->
                 <label class="theme-toggle-label" data-tooltip>
                     <span class="custom-switch">
-                        <input id="theme-toggle" type="checkbox" role="switch" aria-label="Tema oscuro">
+                        <input id="theme-toggle" type="checkbox" role="switch" aria-label="Tema oscuro" data-i18n-attr="aria-label:header.darkTheme">
                         <span class="toggle-switch"></span>
                     </span>
                 </label>
             </div>
-            <button type="button" id="menu-toggle" aria-expanded="false" aria-label="Abrir menú">
+            <button type="button" id="menu-toggle" aria-expanded="false" aria-label="Abrir menú" data-i18n-attr="aria-label:header.openMenu">
                 <i class="icon-bars" aria-hidden="true"></i>
             </button>
         </header>
@@ -190,25 +195,25 @@
              the portrait (<figure>; the alt describes it, no caption to avoid repeating the h1)
              and the contact links (<nav>). No <section>: without a heading it would be a
              generic container, and headings here would come before the page's h1. -->
-        <aside aria-label="Perfil">
+        <aside aria-label="Perfil" data-i18n-attr="aria-label:aside.label">
             <figure class="glass glass-intense border-radius-b">
-                <img src="./img/jjr-avatar.webp" srcset="./img/jjr-avatar-480.webp 480w, ./img/jjr-avatar.webp 694w"
-                    sizes="(max-width: 1199px) 250px, (max-width: 1439px) 280px, (max-width: 1919px) 300px, 350px" alt="Retrato de Juan Roa" class="avatar" width="694" height="896"
+                <img src="/img/jjr-avatar.webp" srcset="/img/jjr-avatar-480.webp 480w, /img/jjr-avatar.webp 694w"
+                    sizes="(max-width: 1199px) 250px, (max-width: 1439px) 280px, (max-width: 1919px) 300px, 350px" alt="Retrato de Juan Roa" data-i18n-attr="alt:aside.portraitAlt" class="avatar" width="694" height="896"
                     fetchpriority="high">
             </figure>
-            <nav class="glass border-radius-b social-links" aria-label="Redes sociales">
+            <nav class="glass border-radius-b social-links" aria-label="Redes sociales" data-i18n-attr="aria-label:aside.socialLabel">
                     <!-- Icon-only links: aria-label is the accessible name; data-tooltip
                          shows the visual hint (js/ui/tooltips.js). -->
                     <ul>
                         <li>
                             <a href="https://www.linkedin.com/in/jjroa/" target="_blank" rel="noopener noreferrer"
-                                aria-label="LinkedIn (se abre en una pestaña nueva)" data-tooltip="LinkedIn">
+                                aria-label="LinkedIn (se abre en una pestaña nueva)" data-tooltip="LinkedIn" data-i18n-attr="aria-label:aside.linkedin">
                                 <i class="icon-linkedin" aria-hidden="true"></i>
                             </a>
                         </li>
                         <li>
                             <a href="https://github.com/juanjaroa" target="_blank" rel="noopener noreferrer"
-                                aria-label="GitHub (se abre en una pestaña nueva)" data-tooltip="GitHub">
+                                aria-label="GitHub (se abre en una pestaña nueva)" data-tooltip="GitHub" data-i18n-attr="aria-label:aside.github">
                                 <i class="icon-github" aria-hidden="true"></i>
                             </a>
                         </li>
@@ -219,14 +224,14 @@
                                  No mail handler? The address can be copied in #contacto. -->
                             <a href="mailto:contact@jroa.win" target="_blank" rel="noopener noreferrer"
                                 aria-label="Enviar correo a contact@jroa.win (se abre en una pestaña nueva)"
-                                data-tooltip="Correo">
+                                data-tooltip="Correo" data-i18n-attr="aria-label:aside.email; data-tooltip:aside.emailTip">
                                 <i class="icon-envelop" aria-hidden="true"></i>
                             </a>
                         </li>
                         <li>
                             <!-- opens a dialog, so it's a button (not a link) -->
                             <button type="button" class="see-resume" data-modal-open="modal" aria-haspopup="dialog"
-                                aria-label="Ver currículum" data-tooltip>
+                                aria-label="Ver currículum" data-tooltip data-i18n-attr="aria-label:aside.resume">
                                 <i class="icon-file-word" aria-hidden="true"></i>
                             </button>
                         </li>
@@ -250,22 +255,22 @@
                     <!-- Identity line: screen readers get the full sentence; the visual
                          line rotates phrases (js/ui/hero-typer.js). Edit data-phrases freely. -->
                     <p class="hero__typed">
-                        <span class="visually-hidden">Con sensibilidad visual, atención al detalle y curiosidad técnica.</span>
-                        <span class="hero__typed-line" aria-hidden="true"
+                        <span class="visually-hidden" data-i18n="intro.typedFull">Con sensibilidad visual, atención al detalle y curiosidad técnica.</span>
+                        <span class="hero__typed-line" aria-hidden="true" data-i18n-attr="data-phrases:intro.phrases"
                             data-phrases='["sensibilidad visual", "atención al detalle", "curiosidad técnica", "criterio de diseño", "código limpio y mantenible", "foco en la accesibilidad", "obsesión por el rendimiento", "ganas de aprender"]'>
-                            <span>Con</span>
-                            <span class="hero__typed-text">sensibilidad visual</span><span class="hero__caret"></span>
+                            <span data-i18n="intro.typedPrefix">Con</span>
+                            <span class="hero__typed-text" data-i18n="intro.typedFirst">sensibilidad visual</span><span class="hero__caret"></span>
                         </span>
                     </p>
 
-                    <p class="lead">
+                    <p class="lead" data-i18n="intro.lead">
                         Conecto diseño y desarrollo para crear experiencias web funcionales,
                         intuitivas y visualmente cuidadas.
                     </p>
 
                     <div class="hero__actions">
-                        <a href="#proyectos" class="hero__cta hero__cta--primary">Ver proyectos</a>
-                        <a href="#contacto" class="hero__cta">Hablemos</a>
+                        <a href="#proyectos" class="hero__cta hero__cta--primary" data-i18n="intro.ctaProjects">Ver proyectos</a>
+                        <a href="#contacto" class="hero__cta" data-i18n="intro.ctaTalk">Hablemos</a>
                     </div>
                 </section>
 
@@ -273,9 +278,9 @@
                      SOBRE MÍ
                 ========================== -->
                 <section id="sobre-mi">
-                    <h2>Sobre mí</h2>
+                    <h2 data-i18n="about.title">Sobre mí</h2>
 
-                    <p class="summary">
+                    <p class="summary" data-i18n="about.summary">
                         Soy desarrollador web, me apasiona conectar diseño y tecnología. A lo largo de mi
                         recorrido, he combinado la experiencia práctica con el aprendizaje y la experimentación
                         para explorar nuevas posibilidades, resolver problemas y transformar conceptos visuales en
@@ -283,50 +288,50 @@
                     </p>
 
                     <button type="button" class="read-more-btn" data-modal-open="about-dialog"
-                        aria-haspopup="dialog">Leer más sobre mí</button>
+                        aria-haspopup="dialog" data-i18n="about.readMore">Leer más sobre mí</button>
                 </section>
 
                 <!-- =========================
                      EXPERIENCIA
                 ========================== -->
                 <section id="experiencia">
-                    <h2>Experiencia</h2>
+                    <h2 data-i18n="experience.title">Experiencia</h2>
 
                     <ol class="timeline">
 
                         <li class="timeline__item" data-type="exploration">
                             <div class="timeline__header">
                                 <p class="timeline__period">
-                                    <time datetime="2025">2025</time> <span class="timeline__sep">–</span> <span>Actualidad</span>
+                                    <time datetime="2025">2025</time> <span class="timeline__sep">–</span> <span data-i18n="experience.present">Actualidad</span>
                                 </p>
-                                <h3 class="timeline__org">Desarrollo independiente y consultoría</h3>
+                                <h3 class="timeline__org" data-i18n="experience.freelance.org">Desarrollo independiente y consultoría</h3>
                                 <p class="timeline__role">
-                                    <span class="badge">Etapa independiente</span>
+                                    <span class="badge" data-i18n="experience.freelance.badge">Etapa independiente</span>
                                 </p>
                             </div>
-                            <p class="timeline__summary">
+                            <p class="timeline__summary" data-i18n="experience.freelance.summary">
                                 Ampliando mi perfil técnico con proyectos propios, nuevas tecnologías y consultorías
                                 independientes.
                             </p>
-                            <button type="button" class="exp-more" aria-haspopup="dialog">Ver detalles</button>
+                            <button type="button" class="exp-more" aria-haspopup="dialog" data-i18n="experience.seeDetails">Ver detalles</button>
                             <!-- Extended content: shown in the drawer (js/ui/experience-drawer.js) -->
                             <div class="timeline__more" hidden>
-                                    <p>
+                                    <p data-i18n="experience.freelance.p1">
                                         Una etapa dedicada a ampliar mis conocimientos, explorar nuevas tecnologías y desarrollar
                                         proyectos propios, mientras continúo participando en colaboraciones profesionales mediante
                                         asesorías y consultorías independientes.
                                     </p>
-                                    <p>
+                                    <p data-i18n="experience.freelance.p2">
                                         He profundizado en herramientas y tecnologías como Nuxt, Supabase y Cloudflare,
                                         explorando distintas formas de construir aplicaciones, integrar servicios y
                                         desarrollar soluciones backend. También he experimentado con APIs y herramientas de
                                         inteligencia artificial como apoyo en los procesos de desarrollo.
                                     </p>
-                                    <p>
+                                    <p data-i18n="experience.freelance.p3">
                                         Paralelamente, he mantenido espacios de colaboración informal, intercambio de
                                         conocimientos y acompañamiento a otros desarrolladores.
                                     </p>
-                                    <p>
+                                    <p data-i18n="experience.freelance.p4">
                                         Esta etapa representa una evolución de mi perfil técnico: una oportunidad para
                                         ampliar mi perspectiva más allá del desarrollo de interfaces, aplicar mi experiencia
                                         en distintos contextos profesionales y ganar conocimientos en diferentes partes del
@@ -338,37 +343,37 @@
                         <li class="timeline__item">
                             <div class="timeline__header">
                                 <p class="timeline__period">
-                                    <time datetime="2024-02">feb. 2024</time> <span class="timeline__sep">–</span> <time datetime="2025-08">ago. 2025</time>
+                                    <time datetime="2024-02" data-i18n="dates.m2024_02">feb. 2024</time> <span class="timeline__sep">–</span> <time datetime="2025-08" data-i18n="dates.m2025_08">ago. 2025</time>
                                 </p>
                                 <h3 class="timeline__org">Websiteness</h3>
                                 <p class="timeline__role">
                                     <span class="timeline__location">Las Vegas, NV</span>
-                                    Desarrollador WordPress <span class="timeline__mode">Remoto</span>
+                                    <span data-i18n="experience.websiteness.role">Desarrollador WordPress</span> <span class="timeline__mode" data-i18n="experience.remote">Remoto</span>
                                 </p>
                             </div>
-                            <p class="timeline__summary">
+                            <p class="timeline__summary" data-i18n="experience.websiteness.summary">
                                 Desarrollo, mantenimiento y soporte de sitios WordPress para clientes de Estados Unidos.
                             </p>
-                            <button type="button" class="exp-more" aria-haspopup="dialog">Ver detalles</button>
+                            <button type="button" class="exp-more" aria-haspopup="dialog" data-i18n="experience.seeDetails">Ver detalles</button>
                             <!-- Extended content: shown in the drawer (js/ui/experience-drawer.js) -->
                             <div class="timeline__more" hidden>
-                                    <p>
+                                    <p data-i18n="experience.websiteness.p1">
                                         Formé parte de un equipo multicultural encargado del desarrollo, mantenimiento y soporte de
                                         sitios web para clientes de Estados Unidos.
                                     </p>
-                                    <p>
+                                    <p data-i18n="experience.websiteness.p2">
                                         Mi trabajo incluía desarrollar sitios e interfaces desde cero, implementar diseños
                                         proporcionados por el equipo y realizar ajustes sobre proyectos existentes. Trabajé
                                         principalmente con WordPress, utilizando constructores visuales y temas
                                         personalizados, además de desarrollar soluciones específicas cuando los
                                         requerimientos lo necesitaban.
                                     </p>
-                                    <p>
+                                    <p data-i18n="experience.websiteness.p3">
                                         También me encargaba de corregir problemas visuales y funcionales, optimizar el
                                         rendimiento de los sitios mediante herramientas como PageSpeed Insights y atender
                                         incidentes relacionados con seguridad, incluyendo la detección y limpieza de malware.
                                     </p>
-                                    <p>
+                                    <p data-i18n="experience.websiteness.p4">
                                         Esta experiencia fortaleció mi capacidad para trabajar sobre proyectos diversos,
                                         adaptarme a diferentes estructuras y resolver problemas de manera eficiente,
                                         manteniendo la calidad visual y funcional de los sitios.
@@ -379,36 +384,36 @@
                         <li class="timeline__item">
                             <div class="timeline__header">
                                 <p class="timeline__period">
-                                    <time datetime="2023-05">may. 2023</time> <span class="timeline__sep">–</span> <time datetime="2023-10">oct. 2023</time>
+                                    <time datetime="2023-05" data-i18n="dates.m2023_05">may. 2023</time> <span class="timeline__sep">–</span> <time datetime="2023-10" data-i18n="dates.m2023_10">oct. 2023</time>
                                 </p>
                                 <h3 class="timeline__org">EOS Technology</h3>
                                 <p class="timeline__role">
                                     <span class="timeline__location">Barranquilla, Colombia</span>
-                                    Desarrollador frontend <span class="timeline__mode">Remoto</span>
+                                    <span data-i18n="experience.eos.role">Desarrollador frontend</span> <span class="timeline__mode" data-i18n="experience.remote">Remoto</span>
                                 </p>
                             </div>
-                            <p class="timeline__summary">
+                            <p class="timeline__summary" data-i18n="experience.eos.summary">
                                 Interfaces en Vue 3 para aplicaciones web del sector de las criptomonedas.
                             </p>
-                            <button type="button" class="exp-more" aria-haspopup="dialog">Ver detalles</button>
+                            <button type="button" class="exp-more" aria-haspopup="dialog" data-i18n="experience.seeDetails">Ver detalles</button>
                             <!-- Extended content: shown in the drawer (js/ui/experience-drawer.js) -->
                             <div class="timeline__more" hidden>
-                                    <p>
+                                    <p data-i18n="experience.eos.p1">
                                         Formé parte del equipo de frontend de EOS Technology, participando en el desarrollo de
                                         interfaces para aplicaciones web del sector de las criptomonedas.
                                     </p>
-                                    <p>
+                                    <p data-i18n="experience.eos.p2">
                                         Trabajé principalmente con Vue 3 y JavaScript, utilizando bibliotecas de componentes
                                         como Bootstrap, Vuetify y Prime para construir interfaces adaptables y consistentes.
                                         Entre las soluciones desarrolladas se encontraban dashboards y distintas vistas de
                                         aplicaciones, incluyendo formularios y funcionalidades de autenticación.
                                     </p>
-                                    <p>
+                                    <p data-i18n="experience.eos.p3">
                                         Mi trabajo se centraba en la implementación de interfaces a partir de los
                                         requerimientos del proyecto, procurando mantener una estructura clara, utilizar HTML
                                         semántico y aplicar buenas prácticas de desarrollo frontend.
                                     </p>
-                                    <p>
+                                    <p data-i18n="experience.eos.p4">
                                         También participé en el flujo de trabajo colaborativo del equipo mediante Git y
                                         GitHub, siguiendo dinámicas de trabajo basadas en Git Flow.
                                     </p>
@@ -418,33 +423,33 @@
                         <li class="timeline__item">
                             <div class="timeline__header">
                                 <p class="timeline__period">
-                                    <time datetime="2022-02">feb. 2022</time> <span class="timeline__sep">–</span> <time datetime="2023-03">mar. 2023</time>
+                                    <time datetime="2022-02" data-i18n="dates.m2022_02">feb. 2022</time> <span class="timeline__sep">–</span> <time datetime="2023-03" data-i18n="dates.m2023_03">mar. 2023</time>
                                 </p>
                                 <h3 class="timeline__org">Webcat LLC</h3>
                                 <p class="timeline__role">
                                     <span class="timeline__location">Bogotá, Colombia</span>
-                                    Desarrollador low-code <span class="timeline__mode">Remoto</span>
+                                    <span data-i18n="experience.webcat.role">Desarrollador low-code</span> <span class="timeline__mode" data-i18n="experience.remote">Remoto</span>
                                 </p>
                             </div>
-                            <p class="timeline__summary">
+                            <p class="timeline__summary" data-i18n="experience.webcat.summary">
                                 Soluciones web para clientes y proyectos internos con una plataforma low-code basada en Vue.
                             </p>
-                            <button type="button" class="exp-more" aria-haspopup="dialog">Ver detalles</button>
+                            <button type="button" class="exp-more" aria-haspopup="dialog" data-i18n="experience.seeDetails">Ver detalles</button>
                             <!-- Extended content: shown in the drawer (js/ui/experience-drawer.js) -->
                             <div class="timeline__more" hidden>
-                                    <p>
+                                    <p data-i18n="experience.webcat.p1">
                                         Trabajé en el desarrollo de soluciones web para clientes y proyectos internos utilizando una
                                         plataforma visual de construcción basada en Vue. Mi labor consistía en aprovechar las
                                         capacidades de la herramienta para crear interfaces y funcionalidades personalizadas, así
                                         como explorar sus posibilidades y validar nuevas formas de resolver necesidades de
                                         desarrollo.
                                     </p>
-                                    <p>
+                                    <p data-i18n="experience.webcat.p2">
                                         Construí componentes reutilizables, páginas de precios, calculadoras de cotizaciones
                                         y formularios dinámicos conectados a bases de datos, además de implementar vistas que
                                         generaban contenido a partir de información almacenada.
                                     </p>
-                                    <p>
+                                    <p data-i18n="experience.webcat.p3">
                                         También participé en la definición y evaluación de mejoras para la plataforma,
                                         principalmente desde la perspectiva frontend. Paralelamente, colaboré en procesos de
                                         selección técnica, evaluación de candidatos y acompañamiento de nuevos
@@ -457,32 +462,32 @@
                         <li class="timeline__item">
                             <div class="timeline__header">
                                 <p class="timeline__period">
-                                    <time datetime="2021-04">abr. 2021</time> <span class="timeline__sep">–</span> <time datetime="2021-08">ago. 2021</time>
+                                    <time datetime="2021-04" data-i18n="dates.m2021_04">abr. 2021</time> <span class="timeline__sep">–</span> <time datetime="2021-08" data-i18n="dates.m2021_08">ago. 2021</time>
                                 </p>
                                 <h3 class="timeline__org">Club Of Course</h3>
                                 <p class="timeline__role">
-                                    <span class="timeline__location">Barcelona, España</span>
-                                    Desarrollador web <span class="timeline__mode">Remoto</span>
+                                    <span class="timeline__location" data-i18n="experience.clubofcourse.location">Barcelona, España</span>
+                                    <span data-i18n="experience.clubofcourse.role">Desarrollador web</span> <span class="timeline__mode" data-i18n="experience.remote">Remoto</span>
                                 </p>
                             </div>
-                            <p class="timeline__summary">
+                            <p class="timeline__summary" data-i18n="experience.clubofcourse.summary">
                                 Sitio corporativo y sistema de tarjetas digitales de networking para una iniciativa
                                 turística europea.
                             </p>
-                            <button type="button" class="exp-more" aria-haspopup="dialog">Ver detalles</button>
+                            <button type="button" class="exp-more" aria-haspopup="dialog" data-i18n="experience.seeDetails">Ver detalles</button>
                             <!-- Extended content: shown in the drawer (js/ui/experience-drawer.js) -->
                             <div class="timeline__more" hidden>
-                                    <p>
+                                    <p data-i18n="experience.clubofcourse.p1">
                                         Participé en el desarrollo de soluciones digitales para una iniciativa orientada al sector
                                         turístico europeo, colaborando en la construcción de su presencia web y herramientas
                                         digitales para sus miembros.
                                     </p>
-                                    <p>
+                                    <p data-i18n="experience.clubofcourse.p2">
                                         Desarrollé el sitio corporativo de la organización y un sistema personalizado de
                                         tarjetas digitales de networking, utilizando WordPress como base y complementándolo
                                         con funcionalidades desarrolladas mediante PHP y JavaScript.
                                     </p>
-                                    <p>
+                                    <p data-i18n="experience.clubofcourse.p3">
                                         El sistema permitía que cada socio dispusiera de un espacio privado protegido por
                                         contraseña, desde el cual podía administrar sus datos de contacto, incorporar
                                         fotografías y logotipos y obtener un enlace personalizado para compartir su
@@ -494,45 +499,45 @@
                         <li class="timeline__item">
                             <div class="timeline__header">
                                 <p class="timeline__period">
-                                    <time datetime="2016-02">feb. 2016</time> <span class="timeline__sep">–</span> <time datetime="2021-09">sep. 2021</time>
+                                    <time datetime="2016-02" data-i18n="dates.m2016_02">feb. 2016</time> <span class="timeline__sep">–</span> <time datetime="2021-09" data-i18n="dates.m2021_09">sep. 2021</time>
                                 </p>
-                                <h3 class="timeline__org">Vatra Creative Group <span class="timeline__aka">(antes Löhe)</span></h3>
+                                <h3 class="timeline__org">Vatra Creative Group <span class="timeline__aka" data-i18n="experience.vatra.aka">(antes Löhe)</span></h3>
                                 <p class="timeline__role">
                                     <span class="timeline__location">Armenia, Colombia</span>
-                                    Desarrollador web <span class="timeline__mode">Presencial</span>
+                                    <span data-i18n="experience.vatra.role">Desarrollador web</span> <span class="timeline__mode" data-i18n="experience.onsite">Presencial</span>
                                 </p>
                             </div>
-                            <p class="timeline__summary">
+                            <p class="timeline__summary" data-i18n="experience.vatra.summary">
                                 Más de cinco años convirtiendo propuestas de diseño y branding en sitios web funcionales.
                             </p>
-                            <button type="button" class="exp-more" aria-haspopup="dialog">Ver detalles</button>
+                            <button type="button" class="exp-more" aria-haspopup="dialog" data-i18n="experience.seeDetails">Ver detalles</button>
                             <!-- Extended content: shown in the drawer (js/ui/experience-drawer.js) -->
                             <div class="timeline__more" hidden>
-                                    <p>
+                                    <p data-i18n="experience.vatra.p1">
                                         Durante más de cinco años formé parte de Vatra Creative Group, una agencia especializada en
                                         diseño gráfico, identidad visual y branding, donde fui responsable de convertir las
                                         propuestas creativas del equipo en soluciones web funcionales.
                                     </p>
-                                    <p>
+                                    <p data-i18n="experience.vatra.p2">
                                         Mi trabajo se desarrollaba principalmente dentro del ecosistema WordPress, utilizando
                                         tanto constructores visuales como desarrollos personalizados. A lo largo de esta
                                         etapa evolucioné progresivamente hacia una implementación más orientada al código,
                                         desarrollando temas desde cero y creando soluciones específicas con HTML, CSS,
                                         JavaScript, jQuery y PHP.
                                     </p>
-                                    <p>
+                                    <p data-i18n="experience.vatra.p3">
                                         Trabajaba habitualmente a partir de diseños proporcionados por el equipo creativo,
                                         procurando reproducir fielmente sus propuestas mediante implementaciones pixel
                                         perfect y adaptables a diferentes dispositivos. En algunas ocasiones también
                                         participé en la creación de propuestas visuales desde cero.
                                     </p>
-                                    <p>
+                                    <p data-i18n="experience.vatra.p4">
                                         Además del desarrollo de interfaces, tenía autonomía sobre muchas de las decisiones
                                         técnicas necesarias para llevar los proyectos a producción. Esto incluía seleccionar
                                         servicios de hosting, gestionar conexiones entre dominios y servidores, definir
                                         métodos de despliegue, configurar respaldos, evaluar herramientas y funcionalidades específicas.
                                     </p>
-                                    <p>
+                                    <p data-i18n="experience.vatra.p5">
                                         Esta experiencia me permitió desarrollar una visión integral del desarrollo web,
                                         combinando implementación visual, programación, administración técnica y resolución
                                         de problemas.
@@ -551,35 +556,35 @@
                      menos una tecnología tiene nivel asignado.
                 ========================== -->
                 <section id="habilidades">
-                    <h2>Habilidades y tecnologías</h2>
+                    <h2 data-i18n="skills.title">Habilidades y tecnologías</h2>
 
                     <!-- Level legend: each badge shows its meaning in a tooltip (hover / keyboard focus / tap) -->
                     <div class="skill-scale">
-                    <p class="skill-scale__label" id="skill-scale-label">Escala de dominio:</p>
+                    <p class="skill-scale__label" id="skill-scale-label" data-i18n="skills.scaleLabel">Escala de dominio:</p>
                     <ul class="skill-legend" aria-labelledby="skill-scale-label">
                         <li data-level="dominio">
-                            <button type="button" class="level-badge" aria-describedby="lvl-tip-dominio">Dominio</button>
-                            <span class="tooltip" role="tooltip" id="lvl-tip-dominio">Experiencia sólida y uso autónomo en proyectos.</span>
+                            <button type="button" class="level-badge" aria-describedby="lvl-tip-dominio" data-i18n="skills.levels.advanced">Dominio</button>
+                            <span class="tooltip" role="tooltip" id="lvl-tip-dominio" data-i18n="skills.levels.advancedTip">Experiencia sólida y uso autónomo en proyectos.</span>
                         </li>
                         <li data-level="buen-manejo">
-                            <button type="button" class="level-badge" aria-describedby="lvl-tip-buen-manejo">Buen manejo</button>
-                            <span class="tooltip" role="tooltip" id="lvl-tip-buen-manejo">Experiencia práctica y confianza en el uso.</span>
+                            <button type="button" class="level-badge" aria-describedby="lvl-tip-buen-manejo" data-i18n="skills.levels.confident">Buen manejo</button>
+                            <span class="tooltip" role="tooltip" id="lvl-tip-buen-manejo" data-i18n="skills.levels.confidentTip">Experiencia práctica y confianza en el uso.</span>
                         </li>
                         <li data-level="funcional">
-                            <button type="button" class="level-badge" aria-describedby="lvl-tip-funcional">Conocimientos funcionales</button>
-                            <span class="tooltip" role="tooltip" id="lvl-tip-funcional">Capacidad para trabajar con la tecnología, con aspectos por profundizar.</span>
+                            <button type="button" class="level-badge" aria-describedby="lvl-tip-funcional" data-i18n="skills.levels.working">Conocimientos funcionales</button>
+                            <span class="tooltip" role="tooltip" id="lvl-tip-funcional" data-i18n="skills.levels.workingTip">Capacidad para trabajar con la tecnología, con aspectos por profundizar.</span>
                         </li>
                         <li data-level="exploracion">
-                            <button type="button" class="level-badge" aria-describedby="lvl-tip-exploracion">En exploración</button>
-                            <span class="tooltip" role="tooltip" id="lvl-tip-exploracion">Tecnología que estoy explorando y aplicando en proyectos propios.</span>
+                            <button type="button" class="level-badge" aria-describedby="lvl-tip-exploracion" data-i18n="skills.levels.exploring">En exploración</button>
+                            <span class="tooltip" role="tooltip" id="lvl-tip-exploracion" data-i18n="skills.levels.exploringTip">Tecnología que estoy explorando y aplicando en proyectos propios.</span>
                         </li>
                     </ul>
                     </div>
 
                     <div class="skills-grid">
                         <article class="skill-area">
-                            <h3>Desarrollo frontend</h3>
-                            <p>
+                            <h3 data-i18n="skills.frontend.title">Desarrollo frontend</h3>
+                            <p data-i18n="skills.frontend.text">
                                 Desarrollo de interfaces y aplicaciones web, con especial atención a la estructura, la
                                 interacción, la reutilización de componentes y la adaptación a diferentes dispositivos.
                             </p>
@@ -595,8 +600,8 @@
                         </article>
 
                         <article class="skill-area">
-                            <h3>CMS y WordPress</h3>
-                            <p>
+                            <h3 data-i18n="skills.cms.title">CMS y WordPress</h3>
+                            <p data-i18n="skills.cms.text">
                                 Desarrollo y personalización de sitios, temas y funcionalidades a medida, desde la
                                 implementación visual hasta la integración de soluciones específicas.
                             </p>
@@ -608,21 +613,21 @@
                                 <li data-level="funcional">WooCommerce</li>
                             </ul>
                             <ul class="tags tags--concepts">
-                                <li>Tipos de contenido personalizados</li>
-                                <li>Campos personalizados</li>
+                                <li data-i18n="skills.concepts.customPostTypes">Tipos de contenido personalizados</li>
+                                <li data-i18n="skills.concepts.customFields">Campos personalizados</li>
                                 <li>Hooks</li>
-                                <li>Acciones y filtros</li>
+                                <li data-i18n="skills.concepts.actionsFilters">Acciones y filtros</li>
                             </ul>
                         </article>
 
                         <article class="skill-area">
-                            <h3>Backend e integraciones</h3>
-                            <p>
+                            <h3 data-i18n="skills.backend.title">Backend e integraciones</h3>
+                            <p data-i18n="skills.backend.text">
                                 Desarrollo de servicios, gestión de datos y conexión entre aplicaciones y plataformas
                                 externas mediante APIs e integraciones.
                             </p>
                             <ul class="tags">
-                                <li data-level="buen-manejo">APIs REST</li>
+                                <li data-level="buen-manejo" data-i18n="skills.restApis">APIs REST</li>
                                 <li data-level="buen-manejo">Supabase</li>
                                 <li data-level="funcional">Cloudflare Workers</li>
                                 <li data-level="exploracion">PostgreSQL</li>
@@ -631,8 +636,8 @@
                         </article>
 
                         <article class="skill-area">
-                            <h3>Diseño e implementación visual</h3>
-                            <p>
+                            <h3 data-i18n="skills.design.title">Diseño e implementación visual</h3>
+                            <p data-i18n="skills.design.text">
                                 Interpretación e implementación de diseños, cuidando la jerarquía visual, la composición y
                                 la consistencia de las interfaces.
                             </p>
@@ -645,8 +650,8 @@
                         </article>
 
                         <article class="skill-area">
-                            <h3>Flujo de desarrollo</h3>
-                            <p>
+                            <h3 data-i18n="skills.workflow.title">Flujo de desarrollo</h3>
+                            <p data-i18n="skills.workflow.text">
                                 Organización, control de versiones, construcción y depuración de proyectos, manteniendo
                                 flujos de trabajo claros y eficientes.
                             </p>
@@ -667,45 +672,45 @@
                      MI ENFOQUE
                 ========================== -->
                 <section id="enfoque">
-                    <h2>Mi enfoque</h2>
+                    <h2 data-i18n="approach.title">Mi enfoque</h2>
 
                     <div class="principles-wrap">
                         <ol class="principles">
                             <li>
-                                <h3>El contexto antes que el código</h3>
-                                <p>
+                                <h3 data-i18n="approach.context.title">El contexto antes que el código</h3>
+                                <p data-i18n="approach.context.text">
                                     Antes de comenzar a desarrollar, procuro comprender el propósito del proyecto, sus
                                     necesidades y los recursos disponibles. Considero que entender el contexto permite tomar
                                     mejores decisiones desde el principio.
                                 </p>
                             </li>
                             <li>
-                                <h3>Diseño adaptable desde el inicio</h3>
-                                <p>
+                                <h3 data-i18n="approach.responsive.title">Diseño adaptable desde el inicio</h3>
+                                <p data-i18n="approach.responsive.text">
                                     Pienso en la experiencia a través de diferentes dispositivos y tamaños de pantalla desde las
                                     primeras etapas. La adaptación no debería ser un ajuste posterior, sino parte de la
                                     construcción de la interfaz.
                                 </p>
                             </li>
                             <li>
-                                <h3>La función por encima del adorno</h3>
-                                <p>
+                                <h3 data-i18n="approach.function.title">La función por encima del adorno</h3>
+                                <p data-i18n="approach.function.text">
                                     Priorizo el contenido, la funcionalidad y la claridad de las interfaces. Las animaciones y
                                     los efectos visuales pueden aportar personalidad, pero deben complementar una experiencia
                                     que ya tenga sentido por sí misma.
                                 </p>
                             </li>
                             <li>
-                                <h3>Decisiones técnicas prácticas</h3>
-                                <p>
+                                <h3 data-i18n="approach.practical.title">Decisiones técnicas prácticas</h3>
+                                <p data-i18n="approach.practical.text">
                                     Busco soluciones que respondan a las necesidades reales del proyecto, considerando su
                                     complejidad, mantenimiento y recursos disponibles. No siempre hacen falta herramientas
                                     complejas o servicios costosos para conseguir buenos resultados.
                                 </p>
                             </li>
                             <li>
-                                <h3>Experiencias sin fricción</h3>
-                                <p>
+                                <h3 data-i18n="approach.frictionless.title">Experiencias sin fricción</h3>
+                                <p data-i18n="approach.frictionless.text">
                                     Me interesa construir experiencias intuitivas, donde las personas puedan comprender cómo
                                     funciona una interfaz y completar sus tareas sin obstáculos innecesarios.
                                 </p>
@@ -721,6 +726,9 @@
                      Para publicar un proyecto: cambia data-status a "disponible",
                      cambia el texto de .project__state y añade sus enlaces:
                      <p class="project__links"><a href="…">Ver demo</a> <a href="…">Código</a></p>
+                     English (/en/): give the new texts their own data-i18n keys (description,
+                     state, links) and add them to i18n/en.json; the shared projects.* keys
+                     only cover the "in progress" placeholder.
                      Descripciones reales (usar al publicar cada proyecto):
                      - Personal To-do: Gestión personal de tareas.
                      - Inventory Manager: Gestión y seguimiento de inventario.
@@ -730,39 +738,39 @@
                      - Zero-Friction Publishing Platform: Servicio de publicación web de baja fricción, con herramientas para gestionar proyectos y simplificar su puesta en línea.
                 ========================== -->
                 <section id="proyectos" class="projects-band" data-edge-flush>
-                    <h2>Proyectos</h2>
+                    <h2 data-i18n="projects.title">Proyectos</h2>
 
                     <div class="projects-wrap">
                         <ul class="projects">
                             <li class="project" data-status="en-desarrollo">
-                                <p class="project__state"><svg class="project__lock" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>En desarrollo</span></p>
+                                <p class="project__state"><svg class="project__lock" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-i18n="projects.inProgress">En desarrollo</span></p>
                                 <h3>Personal To-do</h3>
-                                <p class="project__desc">Los detalles de este proyecto se publicarán cuando esté disponible.</p>
+                                <p class="project__desc" data-i18n="projects.comingSoon">Los detalles de este proyecto se publicarán cuando esté disponible.</p>
                             </li>
                             <li class="project" data-status="en-desarrollo">
-                                <p class="project__state"><svg class="project__lock" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>En desarrollo</span></p>
+                                <p class="project__state"><svg class="project__lock" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-i18n="projects.inProgress">En desarrollo</span></p>
                                 <h3>Inventory Manager</h3>
-                                <p class="project__desc">Los detalles de este proyecto se publicarán cuando esté disponible.</p>
+                                <p class="project__desc" data-i18n="projects.comingSoon">Los detalles de este proyecto se publicarán cuando esté disponible.</p>
                             </li>
                             <li class="project" data-status="en-desarrollo">
-                                <p class="project__state"><svg class="project__lock" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>En desarrollo</span></p>
+                                <p class="project__state"><svg class="project__lock" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-i18n="projects.inProgress">En desarrollo</span></p>
                                 <h3>Appointment Scheduler</h3>
-                                <p class="project__desc">Los detalles de este proyecto se publicarán cuando esté disponible.</p>
+                                <p class="project__desc" data-i18n="projects.comingSoon">Los detalles de este proyecto se publicarán cuando esté disponible.</p>
                             </li>
                             <li class="project" data-status="en-desarrollo">
-                                <p class="project__state"><svg class="project__lock" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>En desarrollo</span></p>
+                                <p class="project__state"><svg class="project__lock" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-i18n="projects.inProgress">En desarrollo</span></p>
                                 <h3>Store</h3>
-                                <p class="project__desc">Los detalles de este proyecto se publicarán cuando esté disponible.</p>
+                                <p class="project__desc" data-i18n="projects.comingSoon">Los detalles de este proyecto se publicarán cuando esté disponible.</p>
                             </li>
                             <li class="project" data-status="en-desarrollo">
-                                <p class="project__state"><svg class="project__lock" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>En desarrollo</span></p>
+                                <p class="project__state"><svg class="project__lock" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-i18n="projects.inProgress">En desarrollo</span></p>
                                 <h3>Deployment Engine</h3>
-                                <p class="project__desc">Los detalles de este proyecto se publicarán cuando esté disponible.</p>
+                                <p class="project__desc" data-i18n="projects.comingSoon">Los detalles de este proyecto se publicarán cuando esté disponible.</p>
                             </li>
                             <li class="project" data-status="en-desarrollo">
-                                <p class="project__state"><svg class="project__lock" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>En desarrollo</span></p>
+                                <p class="project__state"><svg class="project__lock" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-i18n="projects.inProgress">En desarrollo</span></p>
                                 <h3>Zero-Friction Publishing Platform</h3>
-                                <p class="project__desc">Los detalles de este proyecto se publicarán cuando esté disponible.</p>
+                                <p class="project__desc" data-i18n="projects.comingSoon">Los detalles de este proyecto se publicarán cuando esté disponible.</p>
                             </li>
                         </ul>
                     </div>
@@ -772,9 +780,9 @@
                      CONTACTO
                 ========================== -->
                 <section id="contacto">
-                    <h2>Contacto</h2>
+                    <h2 data-i18n="contact.title">Contacto</h2>
 
-                    <p>
+                    <p data-i18n="contact.intro">
                         ¿Tienes una propuesta, una idea o simplemente quieres ponerte en contacto? Cuéntame un poco sobre
                         lo que tienes en mente.
                     </p>
@@ -782,26 +790,26 @@
                     <!-- Direct address: visible text (copyable by hand) + native mailto + copy button
                          (shown by js/ui/copy-text.js only where the Clipboard API exists) -->
                     <p class="contact-direct">
-                        ¿Prefieres el correo?
-                        <a href="mailto:contact@jroa.win" target="_blank" rel="noopener noreferrer">contact@jroa.win<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a>
+                        <span data-i18n="contact.preferEmail">¿Prefieres el correo?</span>
+                        <a href="mailto:contact@jroa.win" target="_blank" rel="noopener noreferrer">contact@jroa.win<span class="visually-hidden" data-i18n="contact.newTab"> (se abre en una pestaña nueva)</span></a>
                         <button type="button" class="copy-btn" data-copy="contact@jroa.win"
-                            aria-live="polite" hidden>Copiar</button>
+                            aria-live="polite" hidden data-i18n="contact.copy">Copiar</button>
                     </p>
 
                     <form id="contact-form" method="post" novalidate>
                         <fieldset>
-                            <legend class="visually-hidden">Formulario de contacto</legend>
+                            <legend class="visually-hidden" data-i18n="contact.formLabel">Formulario de contacto</legend>
 
                             <div class="form-row">
                                 <label>
-                                    <span>Nombre</span>
-                                    <input type="text" name="name" required placeholder="Tu nombre" minlength="2"
+                                    <span data-i18n="contact.name">Nombre</span>
+                                    <input type="text" name="name" required placeholder="Tu nombre" data-i18n-attr="placeholder:contact.namePlaceholder" minlength="2"
                                         maxlength="100" autocomplete="name" />
                                 </label>
 
                                 <label>
-                                    <span>Correo electrónico</span>
-                                    <input type="email" name="email" required placeholder="tu@correo.com"
+                                    <span data-i18n="contact.email">Correo electrónico</span>
+                                    <input type="email" name="email" required placeholder="tu@correo.com" data-i18n-attr="placeholder:contact.emailPlaceholder"
                                         autocomplete="email" maxlength="254"
                                         pattern="^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9]([a-zA-Z0-9\-]*[a-zA-Z0-9])?(\.[a-zA-Z0-9]([a-zA-Z0-9\-]*[a-zA-Z0-9])?)*\.[a-zA-Z]{2,}$" />
                                 </label>
@@ -814,29 +822,29 @@
 
                             <!-- Reason (optional): radio chips; nothing chosen = "general" (contact-form.js + Worker) -->
                             <fieldset class="form-chips">
-                                <legend>¿De qué se trata? <span>(opcional)</span></legend>
-                                <label class="chip"><input type="radio" name="reason" value="job" class="visually-hidden">Oportunidad laboral</label>
+                                <legend data-i18n="contact.reason">¿De qué se trata? <span>(opcional)</span></legend>
+                                <label class="chip"><input type="radio" name="reason" value="job" class="visually-hidden"><span data-i18n="contact.reasonJob">Oportunidad laboral</span></label>
                                 <label class="chip"><input type="radio" name="reason" value="freelance" class="visually-hidden">Freelance</label>
-                                <label class="chip"><input type="radio" name="reason" value="collaboration" class="visually-hidden">Colaboración</label>
+                                <label class="chip"><input type="radio" name="reason" value="collaboration" class="visually-hidden"><span data-i18n="contact.reasonCollab">Colaboración</span></label>
                             </fieldset>
 
                             <!-- Counter on the label line: aria-hidden keeps it out of the field's name;
                                  aria-describedby still reads it as the description (js/contact-form/contact-form.js) -->
                             <label>
                                 <span class="field-head">
-                                    <span>Mensaje</span>
-                                    <small class="field-hint" id="message-hint" aria-hidden="true">Mín. 10 · <span data-char-count>0</span>/1000</small>
+                                    <span data-i18n="contact.message">Mensaje</span>
+                                    <small class="field-hint" id="message-hint" aria-hidden="true"><span data-i18n="contact.min">Mín. 10</span> · <span data-char-count>0</span>/1000</small>
                                 </span>
                                 <textarea name="message" rows="3" minlength="10" maxlength="1000" required
                                     aria-describedby="message-hint"
-                                    placeholder="Cuéntame un poco sobre lo que tienes en mente"></textarea>
+                                    placeholder="Cuéntame un poco sobre lo que tienes en mente" data-i18n-attr="placeholder:contact.messagePlaceholder"></textarea>
                             </label>
 
                             <!-- Turnstile (anti-bot): rendered by js/contact-form/turnstile.js;
                                  invisible unless Cloudflare asks for a click -->
                             <div class="form-turnstile"></div>
 
-                            <button type="submit">Enviar mensaje</button>
+                            <button type="submit" data-i18n="contact.send">Enviar mensaje</button>
                             <!-- tabindex="-1": receives focus after a successful send (the form is emptied) -->
                             <p class="form-status" role="status" aria-live="polite" tabindex="-1"></p>
                         </fieldset>
@@ -852,7 +860,7 @@
     <!-- Back to top: hidden while the intro is on screen (js/ui/to-top.js).
          Outside .layout on purpose: main's backdrop-filter and .layout's
          container-type would trap position: fixed inside them. -->
-    <a href="#intro" class="to-top" aria-label="Volver al inicio" data-tooltip>
+    <a href="#intro" class="to-top" aria-label="Volver al inicio" data-tooltip data-i18n-attr="aria-label:common.backToTop">
         <i class="icon-chevron-up" aria-hidden="true"></i>
     </a>
     <!-- =========================
@@ -863,53 +871,53 @@
     <dialog id="about-dialog" class="about-popup about-popup--dense"aria-labelledby="about-popup-title">
         <!-- No loading="lazy": inside a closed <dialog> it would only start loading on open -->
         <div class="about-popup__media">
-            <img src="./img/outdoor-portrait-900.webp"
-                srcset="./img/outdoor-portrait-600.webp 600w, ./img/outdoor-portrait-900.webp 900w, ./img/outdoor-portrait-1122.webp 1122w"
+            <img src="/img/outdoor-portrait-900.webp"
+                srcset="/img/outdoor-portrait-600.webp 600w, /img/outdoor-portrait-900.webp 900w, /img/outdoor-portrait-1122.webp 1122w"
                 sizes="(max-aspect-ratio: 1/1) 100vw, min(50vw, 80vh)"
-                alt="Juan Roa al aire libre, con gafas de sol" width="1122" height="1402"
+                alt="Juan Roa al aire libre, con gafas de sol" data-i18n-attr="alt:about.photoAlt" width="1122" height="1402"
                 decoding="async" fetchpriority="low">
         </div>
 
         <div class="about-popup__content">
             <div class="about-popup__text">
-                <h2 id="about-popup-title">Sobre mí</h2>
+                <h2 id="about-popup-title" data-i18n="about.title">Sobre mí</h2>
 
-                <p class="lead">
+                <p class="lead" data-i18n="about.summary">
                     Soy desarrollador web, me apasiona conectar diseño y tecnología. A lo largo de mi recorrido, he
                     combinado la experiencia práctica con el aprendizaje y la experimentación para explorar nuevas
                     posibilidades, resolver problemas y transformar conceptos visuales en experiencias web funcionales
                     y bien construidas.
                 </p>
-                <p>
+                <p data-i18n="about.p1">
                     Mi acercamiento al desarrollo web comenzó por curiosidad, mucho antes de convertirlo en mi
                     profesión. Con el tiempo, esa curiosidad se transformó en una carrera en la que he tenido la
                     oportunidad de trabajar junto a diseñadores, equipos creativos y desarrolladores de diferentes
                     partes del mundo.
                 </p>
-                <p>
+                <p data-i18n="about.p2">
                     Gran parte de mi trayectoria ha estado relacionada con el frontend, un área que disfruto
                     especialmente porque me permite combinar dos perspectivas que considero inseparables: la visual y
                     la técnica.
                 </p>
-                <p>
+                <p data-i18n="about.p3">
                     Me gusta entender cómo funcionan las cosas, experimentar con distintas posibilidades y encontrar
                     soluciones que tengan sentido tanto para quienes utilizan un producto como para quienes deben
                     mantenerlo y hacerlo evolucionar.
                 </p>
-                <p>
+                <p data-i18n="about.p4">
                     A lo largo de los años he ampliado mis conocimientos mediante la práctica, la investigación y el
                     aprendizaje autodidacta. Disfruto explorar tecnologías nuevas y enfrentarme a problemas que me
                     obligan a salir de mi zona de confort, procurando siempre mantener un criterio práctico sobre las
                     herramientas y soluciones que utilizo.
                 </p>
-                <p>
+                <p data-i18n="about.p5">
                     Creo que esa combinación de curiosidad, experiencia y sensibilidad visual es una parte importante
                     de mi manera de entender el desarrollo web.
                 </p>
             </div>
         </div>
 
-        <button type="button" class="close-btn dialog-close" aria-label="Cerrar">
+        <button type="button" class="close-btn dialog-close" aria-label="Cerrar" data-i18n-attr="aria-label:common.close">
             <i class="icon-xmark" aria-hidden="true"></i>
         </button>
     </dialog>
@@ -922,7 +930,7 @@
     <dialog id="exp-drawer" class="exp-drawer" aria-labelledby="exp-drawer-title">
         <!-- bottom sheet (narrow screens): drag down to close (js/ui/sheet-drag.js) -->
         <span class="sheet-handle" aria-hidden="true"></span>
-        <button type="button" class="close-btn dialog-close exp-drawer__close" aria-label="Cerrar">
+        <button type="button" class="close-btn dialog-close exp-drawer__close" aria-label="Cerrar" data-i18n-attr="aria-label:common.close">
             <i class="icon-xmark" aria-hidden="true"></i>
         </button>
 
@@ -935,13 +943,13 @@
             <div class="exp-drawer__body"></div>
         </div>
 
-        <nav class="exp-drawer__nav" aria-label="Navegar entre experiencias">
+        <nav class="exp-drawer__nav" aria-label="Navegar entre experiencias" data-i18n-attr="aria-label:experience.drawerNav">
             <button type="button" class="exp-drawer__step" data-step="-1">
-                <span aria-hidden="true">‹</span> Anterior
+                <span aria-hidden="true">‹</span> <span data-i18n="experience.prev">Anterior</span>
             </button>
             <span class="exp-drawer__count" aria-live="polite"></span>
             <button type="button" class="exp-drawer__step" data-step="1">
-                Siguiente <span aria-hidden="true">›</span>
+                <span data-i18n="experience.next">Siguiente</span> <span aria-hidden="true">›</span>
             </button>
         </nav>
     </dialog>
@@ -954,57 +962,57 @@
     <dialog id="info-drawer" class="info-drawer" aria-labelledby="info-drawer-title">
         <!-- bottom sheet (narrow screens): drag down to close (js/ui/sheet-drag.js) -->
         <span class="sheet-handle" aria-hidden="true"></span>
-        <button type="button" class="close-btn dialog-close info-drawer__close" aria-label="Cerrar">
+        <button type="button" class="close-btn dialog-close info-drawer__close" aria-label="Cerrar" data-i18n-attr="aria-label:common.close">
             <i class="icon-xmark" aria-hidden="true"></i>
         </button>
 
         <div class="info-drawer__inner">
             <div class="info-drawer__header">
                 <span class="info-drawer__avatar avatar-crop">
-                    <img src="./img/jjr-avatar-button.webp" alt="" width="694" height="896" loading="lazy" decoding="async">
+                    <img src="/img/jjr-avatar-button.webp" alt="" width="694" height="896" loading="lazy" decoding="async">
                 </span>
-                <h2 id="info-drawer-title">Sobre este portafolio</h2>
+                <h2 id="info-drawer-title" data-i18n="info.title">Sobre este portafolio</h2>
             </div>
 
             <section class="info-drawer__block" aria-labelledby="info-purpose-title">
-                <h3 id="info-purpose-title">Propósito</h3>
-                <p>Este portafolio presenta un diseño que combina el minimalismo y la estética glassmorphism,
+                <h3 id="info-purpose-title" data-i18n="info.purpose">Propósito</h3>
+                <p data-i18n="info.purposeText">Este portafolio presenta un diseño que combina el minimalismo y la estética glassmorphism,
                     adaptando la semántica y las estructuras clásicas de navegación a una vista simplificada y moderna.</p>
             </section>
 
             <section class="info-drawer__block" aria-labelledby="info-kit-title">
-                <h3 id="info-kit-title">Kit visual</h3>
-                <p>Una mirada opinionada y exhaustiva sobre las interfaces con estética glassmorphism: reutilizable
+                <h3 id="info-kit-title" data-i18n="info.kit">Kit visual</h3>
+                <p data-i18n="info.kitText">Una mirada opinionada y exhaustiva sobre las interfaces con estética glassmorphism: reutilizable
                     y adaptable, con una amplia gama de componentes y ejemplos para facilitar su uso y replicación.</p>
                 <div class="info-drawer__actions">
                     <button type="button" class="link-btn" data-modal-open="kit-dialog"
-                        aria-haspopup="dialog">Ver kit visual</button>
+                        aria-haspopup="dialog" data-i18n="info.seeKit">Ver kit visual</button>
                     <!-- TODO: URL del repo del kit visual. Sin href = enlace no disponible (no enfocable,
                          atenuado en info-drawer.css). Al tenerla: href + target="_blank" rel="noopener noreferrer"
                          + <span class="visually-hidden">(se abre en una pestaña nueva)</span> -->
                     <a class="link-btn">
-                        <i class="icon-github" aria-hidden="true"></i> Repo del kit
-                        <span class="visually-hidden">(próximamente)</span>
+                        <i class="icon-github" aria-hidden="true"></i> <span data-i18n="info.kitRepo">Repo del kit</span>
+                        <span class="visually-hidden" data-i18n="info.comingSoon">(próximamente)</span>
                     </a>
                 </div>
             </section>
 
             <!-- hidden for now: shown again when the portfolio repo URL is ready (remove [hidden]) -->
             <section class="info-drawer__block" aria-labelledby="info-code-title" hidden>
-                <h3 id="info-code-title">Código</h3>
+                <h3 id="info-code-title" data-i18n="info.code">Código</h3>
                 <!-- TODO contenido -->
-                <p class="info-drawer__placeholder">El código de este portafolio es abierto.</p>
+                <p class="info-drawer__placeholder" data-i18n="info.codeText">El código de este portafolio es abierto.</p>
                 <div class="info-drawer__actions">
                     <!-- TODO: URL del repo del portafolio (mismo patrón que el repo del kit) -->
                     <a class="link-btn">
-                        <i class="icon-github" aria-hidden="true"></i> Repo del portafolio
-                        <span class="visually-hidden">(próximamente)</span>
+                        <i class="icon-github" aria-hidden="true"></i> <span data-i18n="info.portfolioRepo">Repo del portafolio</span>
+                        <span class="visually-hidden" data-i18n="info.comingSoon">(próximamente)</span>
                     </a>
                 </div>
             </section>
 
             <section class="info-drawer__block" aria-labelledby="info-stack-title">
-                <h3 id="info-stack-title">Construido con</h3>
+                <h3 id="info-stack-title" data-i18n="info.builtWith">Construido con</h3>
                 <!-- TODO: confirmar lista final de tecnologías y servicios -->
                 <ul class="info-drawer__tags">
                     <li>HTML</li>
@@ -1019,29 +1027,29 @@
             <!-- Lab: never on mobile/touch (info-drawer.css). TEMPORARY: hidden everywhere
                  while the cursors are redesigned; remove "hidden" to bring it back on desktop. -->
             <section class="info-drawer__block info-drawer__lab" aria-labelledby="info-lab-title" hidden>
-                <h3 id="info-lab-title">Laboratorio</h3>
-                <p>Funciones experimentales en las que sigo trabajando.</p>
+                <h3 id="info-lab-title" data-i18n="info.lab">Laboratorio</h3>
+                <p data-i18n="info.labText">Funciones experimentales en las que sigo trabajando.</p>
                 <label class="info-drawer__switch">
                     <input type="checkbox" role="switch" id="cursor-toggle">
                     <span class="info-drawer__switch-track" aria-hidden="true"></span>
-                    Cursores personalizados
+                    <span data-i18n="info.customCursors">Cursores personalizados</span>
                 </label>
             </section>
 
             <section class="info-drawer__block" aria-labelledby="info-credits-title">
-                <h3 id="info-credits-title">Créditos</h3>
+                <h3 id="info-credits-title" data-i18n="info.credits">Créditos</h3>
                 <!-- TODO: confirmar recursos, autores y enlaces -->
                 <ul class="info-drawer__credits">
-                    <li><span>Iconos</span> <a href="https://iconly.io" target="_blank" rel="noopener noreferrer">Iconly<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a></li>
-                    <li><span>Tipografía</span> <a href="https://fonts.google.com/specimen/JetBrains+Mono" target="_blank" rel="noopener noreferrer">JetBrains Mono<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a></li>
-                    <li><span>Cursores</span> <span class="info-drawer__placeholder">Autor / fuente</span></li>
-                    <li><span>Inspiración</span> <span class="info-drawer__placeholder">Referencias</span></li>
+                    <li><span data-i18n="info.icons">Iconos</span> <a href="https://iconly.io" target="_blank" rel="noopener noreferrer">Iconly<span class="visually-hidden" data-i18n="common.newTab"> (se abre en una pestaña nueva)</span></a></li>
+                    <li><span data-i18n="info.font">Tipografía</span> <a href="https://fonts.google.com/specimen/JetBrains+Mono" target="_blank" rel="noopener noreferrer">JetBrains Mono<span class="visually-hidden" data-i18n="common.newTab"> (se abre en una pestaña nueva)</span></a></li>
+                    <li><span data-i18n="info.cursors">Cursores</span> <span class="info-drawer__placeholder" data-i18n="info.authorSource">Autor / fuente</span></li>
+                    <li><span data-i18n="info.inspiration">Inspiración</span> <span class="info-drawer__placeholder" data-i18n="info.references">Referencias</span></li>
                 </ul>
             </section>
 
             <section class="info-drawer__block" aria-labelledby="info-thanks-title">
-                <h3 id="info-thanks-title">Gracias</h3>
-                <p>Agradecimientos a
+                <h3 id="info-thanks-title" data-i18n="info.thanks">Gracias</h3>
+                <p data-i18n="info.thanksText">Agradecimientos a
                     <a href="https://www.instagram.com/mardeflorez/" target="_blank" rel="noopener noreferrer">@mardeflorez<span class="visually-hidden"> en Instagram (se abre en una pestaña nueva)</span></a>
                     y
                     <a href="https://www.instagram.com/jsuarcar/" target="_blank" rel="noopener noreferrer">@jsuarcar<span class="visually-hidden"> en Instagram (se abre en una pestaña nueva)</span></a>
@@ -1071,24 +1079,24 @@
     <dialog id="modal" class="cv-popup" aria-labelledby="modal-title">
         <!-- bottom sheet (narrow screens): drag down to close (js/ui/sheet-drag.js) -->
         <span class="sheet-handle" aria-hidden="true"></span>
-        <button type="button" class="close-btn dialog-close cv-popup__close" aria-label="Cerrar">
+        <button type="button" class="close-btn dialog-close cv-popup__close" aria-label="Cerrar" data-i18n-attr="aria-label:common.close">
             <i class="icon-xmark" aria-hidden="true"></i>
         </button>
 
         <header class="cv-popup__header">
-            <h2 id="modal-title">Currículum</h2>
-            <p>Consulta mi experiencia aquí o descarga el PDF para verlo después.</p>
+            <h2 id="modal-title" data-i18n="cv.title">Currículum</h2>
+            <p data-i18n="cv.text">Consulta mi experiencia aquí o descarga el PDF para verlo después.</p>
         </header>
 
         <div class="cv-popup__body">
-            <iframe data-src="/api/cv" title="Currículum de Juan Roa" loading="lazy"></iframe>
+            <iframe data-src="/api/cv" title="Currículum de Juan Roa" data-i18n-attr="title:cv.iframeTitle" loading="lazy"></iframe>
         </div>
 
         <footer class="cv-popup__footer">
             <a href="/api/cv" class="link-btn cv-popup__open" target="_blank" rel="noopener noreferrer">
-                Abrir<span class="visually-hidden"> el currículum (se abre en una pestaña nueva)</span>
+                <span data-i18n="cv.open">Abrir</span><span class="visually-hidden" data-i18n="cv.openHidden"> el currículum (se abre en una pestaña nueva)</span>
             </a>
-            <a href="/api/cv" class="link-btn link-btn--primary" download="CV-Juan-Roa.pdf">Descargar PDF</a>
+            <a href="/api/cv" class="link-btn link-btn--primary" download="CV-Juan-Roa.pdf" data-i18n="cv.download">Descargar PDF</a>
         </footer>
     </dialog>
 </body>

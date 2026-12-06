@@ -1,0 +1,263 @@
+{
+	"meta": {
+		"description": "Juan Roa, web developer. I connect design and development to build web experiences that work well, feel easy to use and look good."
+	},
+	"header": {
+		"skip": "Skip to content",
+		"aboutPortfolio": "About this portfolio",
+		"navLabel": "Main navigation",
+		"darkTheme": "Dark theme",
+		"openMenu": "Open menu"
+	},
+	"nav": {
+		"about": "About me",
+		"experience": "Experience",
+		"skills": "Skills",
+		"approach": "Approach",
+		"projects": "Projects",
+		"contact": "Contact"
+	},
+	"aside": {
+		"label": "Profile",
+		"portraitAlt": "Portrait of Juan Roa",
+		"socialLabel": "Social links",
+		"linkedin": "LinkedIn (opens in a new tab)",
+		"github": "GitHub (opens in a new tab)",
+		"email": "Send an email to contact@jroa.win (opens in a new tab)",
+		"emailTip": "Email",
+		"resume": "View resume"
+	},
+	"intro": {
+		"typedFull": "With an eye for visuals, attention to detail and technical curiosity.",
+		"phrases": "[\"an eye for visuals\",\"attention to detail\",\"technical curiosity\",\"good design sense\",\"clean, maintainable code\",\"a focus on accessibility\",\"an obsession with performance\",\"a love for learning\"]",
+		"typedPrefix": "With",
+		"typedFirst": "an eye for visuals",
+		"lead": "I connect design and development to build web experiences that work well, feel easy to use and look good.",
+		"ctaProjects": "See my projects",
+		"ctaTalk": "Let's talk"
+	},
+	"common": {
+		"close": "Close",
+		"newTab": " (opens in a new tab)",
+		"backToTop": "Back to top"
+	},
+	"about": {
+		"title": "About me",
+		"summary": "I'm a web developer and I love connecting design and technology. Along the way, I've mixed hands-on experience with learning and experimenting, to explore new possibilities, solve problems and turn visual ideas into functional, well-built web experiences.",
+		"readMore": "Read more about me",
+		"photoAlt": "Juan Roa outdoors, wearing sunglasses",
+		"p1": "I got into web development out of curiosity, long before it became my job. Over time, that curiosity turned into a career where I've had the chance to work with designers, creative teams and developers from different parts of the world.",
+		"p2": "A big part of my path has been in frontend, an area I really enjoy because it lets me mix two sides that, for me, always go together: the visual one and the technical one.",
+		"p3": "I like to understand how things work, try different options and find solutions that make sense both for the people who use a product and for the people who have to maintain it and help it grow.",
+		"p4": "Over the years I've grown my knowledge through practice, research and teaching myself. I enjoy exploring new technologies and facing problems that push me out of my comfort zone, while always trying to stay practical about the tools and solutions I use.",
+		"p5": "I think this mix of curiosity, experience and a good visual eye is an important part of how I see web development."
+	},
+	"dates": {
+		"m2016_02": "Feb 2016",
+		"m2021_04": "Apr 2021",
+		"m2021_08": "Aug 2021",
+		"m2021_09": "Sep 2021",
+		"m2022_02": "Feb 2022",
+		"m2023_03": "Mar 2023",
+		"m2023_05": "May 2023",
+		"m2023_10": "Oct 2023",
+		"m2024_02": "Feb 2024",
+		"m2025_08": "Aug 2025"
+	},
+	"experience": {
+		"title": "Experience",
+		"seeDetails": "See details",
+		"present": "Present",
+		"remote": "Remote",
+		"onsite": "On-site",
+		"drawerNav": "Browse experiences",
+		"prev": "Previous",
+		"next": "Next",
+		"freelance": {
+			"org": "Independent development and consulting",
+			"badge": "Freelance",
+			"summary": "Growing my technical profile with my own projects, new technologies and independent consulting.",
+			"p1": "A period focused on growing my knowledge, exploring new technologies and building my own projects, while I keep working on professional collaborations through independent advising and consulting.",
+			"p2": "I've gone deeper into tools and technologies like Nuxt, Supabase and Cloudflare, exploring different ways to build applications, connect services and create backend solutions. I've also experimented with AI APIs and tools to support the development process.",
+			"p3": "At the same time, I've kept doing informal collaboration, sharing knowledge and supporting other developers.",
+			"p4": "This stage is a step forward in my technical profile: a chance to look beyond interface development, use my experience in different professional settings and learn more about different parts of building digital products."
+		},
+		"websiteness": {
+			"role": "WordPress Developer",
+			"summary": "Development, maintenance and support of WordPress sites for clients in the United States.",
+			"p1": "I was part of a multicultural team in charge of building, maintaining and supporting websites for clients in the United States.",
+			"p2": "My work included building sites and interfaces from scratch, implementing designs from the team and making changes to existing projects. I worked mostly with WordPress, using page builders and custom themes, and I also built specific solutions when the requirements needed it.",
+			"p3": "I was also in charge of fixing visual and functional issues, improving site performance with tools like PageSpeed Insights and handling security incidents, including finding and cleaning malware.",
+			"p4": "This experience made me better at working on many kinds of projects, adapting to different structures and solving problems efficiently, while keeping the sites looking good and working well."
+		},
+		"eos": {
+			"role": "Frontend Developer",
+			"summary": "Vue 3 interfaces for web apps in the cryptocurrency industry.",
+			"p1": "I was part of the frontend team at EOS Technology, helping build interfaces for web applications in the cryptocurrency industry.",
+			"p2": "I worked mainly with Vue 3 and JavaScript, using component libraries like Bootstrap, Vuetify and Prime to build responsive and consistent interfaces. Some of the things I built were dashboards and different app views, including forms and authentication features.",
+			"p3": "My work focused on building interfaces from the project requirements, trying to keep a clear structure, use semantic HTML and follow good frontend practices.",
+			"p4": "I was also part of the team's shared workflow with Git and GitHub, following a process based on Git Flow."
+		},
+		"webcat": {
+			"role": "Low-code Developer",
+			"summary": "Web solutions for clients and internal projects with a Vue-based low-code platform.",
+			"p1": "I worked on web solutions for clients and internal projects using a Vue-based visual building platform. My job was to make the most of the tool to create custom interfaces and features, and also to explore what it could do and test new ways to solve development needs.",
+			"p2": "I built reusable components, pricing pages, quote calculators and dynamic forms connected to databases, and I also built views that generated content from stored data.",
+			"p3": "I also helped define and review improvements for the platform, mostly from a frontend point of view. At the same time, I took part in technical hiring, reviewing candidates and supporting new developers, sharing implementation criteria, good practices and knowledge about how the solutions built with the tool were structured."
+		},
+		"clubofcourse": {
+			"location": "Barcelona, Spain",
+			"role": "Web Developer",
+			"summary": "Corporate website and a digital networking card system for a European tourism initiative.",
+			"p1": "I helped build digital solutions for an initiative focused on the European tourism industry, working on its web presence and digital tools for its members.",
+			"p2": "I built the organization's corporate website and a custom system of digital networking cards, using WordPress as the base and adding features built with PHP and JavaScript.",
+			"p3": "The system gave each member a private, password-protected space where they could manage their contact details, add photos and logos and get a personal link to share their professional information."
+		},
+		"vatra": {
+			"aka": "(formerly Löhe)",
+			"role": "Web Developer",
+			"summary": "More than five years turning design and branding proposals into functional websites.",
+			"p1": "For more than five years I was part of Vatra Creative Group, an agency specialized in graphic design, visual identity and branding, where I was in charge of turning the team's creative proposals into functional web solutions.",
+			"p2": "My work was mostly inside the WordPress ecosystem, using both page builders and custom development. Over time I moved step by step toward a more code-focused approach, building themes from scratch and creating specific solutions with HTML, CSS, JavaScript, jQuery and PHP.",
+			"p3": "I usually worked from designs made by the creative team, trying to stay faithful to them with pixel-perfect builds that adapted to different devices. Sometimes I also helped create visual proposals from scratch.",
+			"p4": "Besides building interfaces, I had freedom over many of the technical decisions needed to take projects to production. This included choosing hosting services, managing connections between domains and servers, defining deployment methods, setting up backups and evaluating specific tools and features.",
+			"p5": "This experience gave me a complete view of web development, combining visual implementation, programming, technical administration and problem solving."
+		}
+	},
+	"skills": {
+		"title": "Skills and technologies",
+		"scaleLabel": "Skill level:",
+		"levels": {
+			"advanced": "Advanced",
+			"advancedTip": "Solid experience; I use it on my own in real projects.",
+			"confident": "Confident",
+			"confidentTip": "Hands-on experience and I feel confident using it.",
+			"working": "Working knowledge",
+			"workingTip": "I can work with it, but there are still some things to learn.",
+			"exploring": "Exploring",
+			"exploringTip": "A technology I'm exploring and using in my own projects."
+		},
+		"frontend": {
+			"title": "Frontend development",
+			"text": "Building web interfaces and applications, with special care for structure, interaction, reusable components and adapting to different devices."
+		},
+		"cms": {
+			"title": "CMS and WordPress",
+			"text": "Building and customizing sites, themes and custom features, from the visual side to integrating specific solutions."
+		},
+		"concepts": {
+			"customPostTypes": "Custom post types",
+			"customFields": "Custom fields",
+			"actionsFilters": "Actions and filters"
+		},
+		"backend": {
+			"title": "Backend and integrations",
+			"text": "Building services, managing data and connecting apps with external platforms through APIs and integrations."
+		},
+		"restApis": "REST APIs",
+		"design": {
+			"title": "Design and visual implementation",
+			"text": "Reading and implementing designs, taking care of visual hierarchy, composition and consistency across interfaces."
+		},
+		"workflow": {
+			"title": "Development workflow",
+			"text": "Organizing projects, version control, building and debugging, keeping workflows clear and efficient."
+		}
+	},
+	"approach": {
+		"title": "My approach",
+		"context": {
+			"title": "Context before code",
+			"text": "Before I start building, I try to understand the purpose of the project, what it needs and what resources are available. I believe understanding the context helps make better decisions from the start."
+		},
+		"responsive": {
+			"title": "Responsive from the start",
+			"text": "I think about the experience on different devices and screen sizes from the early stages. Adapting the layout shouldn't be a fix at the end, but part of building the interface."
+		},
+		"function": {
+			"title": "Function over decoration",
+			"text": "I put content, functionality and clear interfaces first. Animations and visual effects can add personality, but they should support an experience that already makes sense on its own."
+		},
+		"practical": {
+			"title": "Practical technical decisions",
+			"text": "I look for solutions that fit the real needs of the project, thinking about its complexity, maintenance and available resources. You don't always need complex tools or expensive services to get good results."
+		},
+		"frictionless": {
+			"title": "Frictionless experiences",
+			"text": "I like building experiences that feel natural, where people can understand how an interface works and get their tasks done without unnecessary obstacles."
+		}
+	},
+	"projects": {
+		"title": "Projects",
+		"inProgress": "In progress",
+		"comingSoon": "Details about this project will be shared once it's ready."
+	},
+	"contact": {
+		"title": "Contact",
+		"intro": "Do you have a proposal, an idea or just want to get in touch? Tell me a bit about what you have in mind.",
+		"preferEmail": "Prefer email?",
+		"newTab": " (opens in a new tab)",
+		"copy": "Copy",
+		"formLabel": "Contact form",
+		"name": "Name",
+		"namePlaceholder": "Your name",
+		"email": "Email",
+		"emailPlaceholder": "you@email.com",
+		"reason": "What's it about? <span>(optional)</span>",
+		"reasonJob": "Job opportunity",
+		"reasonCollab": "Collaboration",
+		"message": "Message",
+		"min": "Min. 10",
+		"messagePlaceholder": "Tell me a bit about what you have in mind",
+		"send": "Send message"
+	},
+	"info": {
+		"title": "About this portfolio",
+		"purpose": "Purpose",
+		"purposeText": "This portfolio uses a design that mixes minimalism with a glassmorphism look, adapting classic navigation semantics and structures to a simpler, modern view.",
+		"kit": "Visual kit",
+		"kitText": "An opinionated and detailed look at glassmorphism interfaces: reusable and adaptable, with a wide range of components and examples that make it easy to use and replicate. For now, it's only available in Spanish.",
+		"seeKit": "See visual kit",
+		"kitRepo": "Kit repo",
+		"comingSoon": "(coming soon)",
+		"code": "Code",
+		"codeText": "The code for this portfolio is open source.",
+		"portfolioRepo": "Portfolio repo",
+		"builtWith": "Built with",
+		"lab": "Lab",
+		"labText": "Experimental features I'm still working on.",
+		"customCursors": "Custom cursors",
+		"credits": "Credits",
+		"icons": "Icons",
+		"font": "Font",
+		"cursors": "Cursors",
+		"inspiration": "Inspiration",
+		"authorSource": "Author / source",
+		"references": "References",
+		"thanks": "Thanks",
+		"thanksText": "Thanks to <a href=\"https://www.instagram.com/mardeflorez/\" target=\"_blank\" rel=\"noopener noreferrer\">@mardeflorez<span class=\"visually-hidden\"> on Instagram (opens in a new tab)</span></a> and <a href=\"https://www.instagram.com/jsuarcar/\" target=\"_blank\" rel=\"noopener noreferrer\">@jsuarcar<span class=\"visually-hidden\"> on Instagram (opens in a new tab)</span></a> for their collaboration, support and many hours of coffee, not only for helping curate the content, but also for all the conversations about topics as varied and connected to modern web development as marketing, design, usability and AI-assisted development."
+	},
+	"cv": {
+		"title": "Resume",
+		"text": "Check out my experience here or download the PDF to read it later.",
+		"iframeTitle": "Juan Roa's resume",
+		"open": "Open",
+		"openHidden": " the resume (opens in a new tab)",
+		"download": "Download PDF"
+	},
+	"notFound": {
+		"title": "Page not found · Juan Roa",
+		"heading": "Page not found",
+		"text": "The page you're looking for doesn't exist or has moved.",
+		"home": "Back to home",
+		"homeHref": "/en/"
+	},
+	"switch": {
+		"href": "/",
+		"hreflang": "es",
+		"invite": "Ver en español",
+		"current": "English (current).",
+		"currentLang": "en",
+		"inviteLang": "es"
+	}
+}

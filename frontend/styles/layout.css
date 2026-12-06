@@ -967,6 +967,11 @@
   .tags [data-level="buen-manejo"]::after { content: "" / ", nivel: buen manejo"; }
   .tags [data-level="funcional"]::after { content: "" / ", nivel: conocimientos funcionales"; }
   .tags [data-level="exploracion"]::after { content: "" / ", nivel: en exploración"; }
+  /* English page (/en/, lang="en" set by the Worker) */
+  :lang(en) .tags [data-level="dominio"]::after { content: "" / ", level: advanced"; }
+  :lang(en) .tags [data-level="buen-manejo"]::after { content: "" / ", level: confident"; }
+  :lang(en) .tags [data-level="funcional"]::after { content: "" / ", level: working knowledge"; }
+  :lang(en) .tags [data-level="exploracion"]::after { content: "" / ", level: exploring"; }
 
   /* ---------- Legend: "Escala de dominio:" label + badges, meaning in a tooltip ---------- */
   .skill-scale {
