@@ -257,22 +257,22 @@
                     <!-- Identity line: screen readers get the full sentence; the visual
                          line rotates phrases (js/ui/hero-typer.js). Edit data-phrases freely. -->
                     <p class="hero__typed">
-                        <span class="visually-hidden">Con sensibilidad visual, atención al detalle y curiosidad técnica.</span>
-                        <span class="hero__typed-line" aria-hidden="true"
+                        <span class="visually-hidden" data-i18n="intro.typedFull">Con sensibilidad visual, atención al detalle y curiosidad técnica.</span>
+                        <span class="hero__typed-line" aria-hidden="true" data-i18n-attr="data-phrases:intro.phrases"
                             data-phrases='["sensibilidad visual", "atención al detalle", "curiosidad técnica", "criterio de diseño", "código limpio y mantenible", "foco en la accesibilidad", "obsesión por el rendimiento", "ganas de aprender"]'>
-                            <span>Con</span>
-                            <span class="hero__typed-text">sensibilidad visual</span><span class="hero__caret"></span>
+                            <span data-i18n="intro.typedPrefix">Con</span>
+                            <span class="hero__typed-text" data-i18n="intro.typedFirst">sensibilidad visual</span><span class="hero__caret"></span>
                         </span>
                     </p>
 
-                    <p class="lead">
+                    <p class="lead" data-i18n="intro.lead">
                         Conecto diseño y desarrollo para crear experiencias web funcionales,
                         intuitivas y visualmente cuidadas.
                     </p>
 
                     <div class="hero__actions">
-                        <a href="#proyectos" class="hero__cta hero__cta--primary">Ver proyectos</a>
-                        <a href="#contacto" class="hero__cta">Hablemos</a>
+                        <a href="#proyectos" class="hero__cta hero__cta--primary" data-i18n="intro.ctaProjects">Ver proyectos</a>
+                        <a href="#contacto" class="hero__cta" data-i18n="intro.ctaTalk">Hablemos</a>
                     </div>
                 </section>
 

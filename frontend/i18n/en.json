@@ -26,5 +26,14 @@
 		"email": "Send an email to contact@jroa.win (opens in a new tab)",
 		"emailTip": "Email",
 		"resume": "View resume"
+	},
+	"intro": {
+		"typedFull": "With an eye for visuals, attention to detail and technical curiosity.",
+		"phrases": "[\"an eye for visuals\",\"attention to detail\",\"technical curiosity\",\"good design sense\",\"clean, maintainable code\",\"a focus on accessibility\",\"an obsession with performance\",\"a love for learning\"]",
+		"typedPrefix": "With",
+		"typedFirst": "an eye for visuals",
+		"lead": "I connect design and development to build web experiences that work well, feel easy to use and look good.",
+		"ctaProjects": "See my projects",
+		"ctaTalk": "Let's talk"
 	}
 }
