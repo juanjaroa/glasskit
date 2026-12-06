@@ -5,6 +5,7 @@ import { describe, it, expect, vi } from 'vitest';
 import worker from '../src';
 import { prefersEnglish, lookup } from '../src/i18n';
 import indexHtml from '../../frontend/index.html?raw';
+import notFoundHtml from '../../frontend/404.html?raw';
 import en from '../../frontend/i18n/en.json';
 
 const PAGE = `<!DOCTYPE html><html lang="es"><head>
@@ -144,13 +145,15 @@ describe('home language', () => {
 	});
 });
 
-// Every key used in index.html has its English text in en.json, and en.json
-// has no leftovers. Fails while a section is half done, by design.
+// Every key used in index.html and 404.html has its English text in en.json,
+// and en.json has no leftovers. Fails while a section is half done, by design.
 describe('en.json coverage', () => {
 	const used = new Set();
-	for (const [, key] of indexHtml.matchAll(/data-i18n="([^"]+)"/g)) used.add(key);
-	for (const [, attrs] of indexHtml.matchAll(/data-i18n-attr="([^"]+)"/g)) {
-		for (const pair of attrs.split(';')) used.add(pair.split(':')[1].trim());
+	for (const html of [indexHtml, notFoundHtml]) {
+		for (const [, key] of html.matchAll(/data-i18n="([^"]+)"/g)) used.add(key);
+		for (const [, attrs] of html.matchAll(/data-i18n-attr="([^"]+)"/g)) {
+			for (const pair of attrs.split(';')) used.add(pair.split(':')[1].trim());
+		}
 	}
 	const defined = new Set();
 	const walk = (node, prefix) => {

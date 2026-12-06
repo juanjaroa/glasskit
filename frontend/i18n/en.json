@@ -38,7 +38,8 @@
 	},
 	"common": {
 		"close": "Close",
-		"newTab": " (opens in a new tab)"
+		"newTab": " (opens in a new tab)",
+		"backToTop": "Back to top"
 	},
 	"about": {
 		"title": "About me",
@@ -243,5 +244,12 @@
 		"open": "Open",
 		"openHidden": " the resume (opens in a new tab)",
 		"download": "Download PDF"
+	},
+	"notFound": {
+		"title": "Page not found · Juan Roa",
+		"heading": "Page not found",
+		"text": "The page you're looking for doesn't exist or has moved.",
+		"home": "Back to home",
+		"homeHref": "/en/"
 	}
 }

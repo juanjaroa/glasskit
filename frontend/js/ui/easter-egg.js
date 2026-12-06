@@ -2,8 +2,13 @@
 // TODO: replace the repo URL once it's public.
 const REPO_URL = "https://github.com/juanjaroa";
 
+const TEXT = {
+  es: { hello: "¡Hola, curioso! 👋", code: "¿Revisando el código? Está abierto: " },
+  en: { hello: "Hi there, curious one! 👋", code: "Checking out the code? It's open: " },
+}[document.documentElement.lang === "en" ? "en" : "es"];
+
 console.log(
-  "%c¡Hola, curioso! 👋%c\n¿Revisando el código? Está abierto: " + REPO_URL,
+  `%c${TEXT.hello}%c\n${TEXT.code}${REPO_URL}`,
   "font: 600 16px 'JetBrains Mono', monospace; color: #00c2a8;",
   "font: 12px 'JetBrains Mono', monospace;"
 );
