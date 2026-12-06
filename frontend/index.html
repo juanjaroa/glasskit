@@ -165,21 +165,19 @@
             </nav>
             <div class="header__controls">
                 <!-- Language switch: one link that always points to the other language
-                     (click anywhere on it switches). TEST: js/ui/lang-switch.js only swaps
-                     the labels (no translation yet); the ?lang href is a placeholder for the
-                     real URLs ("/" and "/en/"). DOM order is fixed: CSS "order" puts the
-                     current label first. data-tooltip and the hidden text are kept in sync
-                     by the script; the invite is written in the target language.
-                     DISABLED until the English version exists: no href = not clickable nor
-                     focusable, dimmed (styles.css), and lang-switch.js doesn't attach.
-                     To enable it again: restore href="?lang=en" hreflang="en",
-                     data-tooltip="View in English" and the invite text "View in English". -->
-                <a class="lang-switch" data-tooltip="English version coming soon">
+                     (click anywhere on it switches): "/en/" here, "/" on the English page
+                     (data-i18n-attr, swapped by the Worker). js/ui/lang-switch.js saves the
+                     choice (cookie "lang", so the home page stops guessing from the browser
+                     language) and plays the label swap before navigating. DOM order is fixed:
+                     CSS "order" puts the current label first (the Worker marks it on /en/).
+                     The invite (tooltip + hidden text) is written in the target language. -->
+                <a class="lang-switch" href="/en/" hreflang="en" data-tooltip="View in English"
+                    data-i18n-attr="href:switch.href; hreflang:switch.hreflang; data-tooltip:switch.invite">
                     <span class="lang-switch__label" data-lang="es" data-current aria-hidden="true">ES</span>
                     <span class="lang-switch__sep" aria-hidden="true">/</span>
                     <span class="lang-switch__label" data-lang="en" aria-hidden="true">EN</span>
                     <!-- each part in its own language, so screen readers switch voice -->
-                    <span class="visually-hidden"><span class="lang-switch__current" lang="es">Español (actual).</span> <span class="lang-switch__invite" lang="en">English version coming soon</span></span>
+                    <span class="visually-hidden"><span class="lang-switch__current" lang="es" data-i18n="switch.current" data-i18n-attr="lang:switch.currentLang">Español (actual).</span> <span class="lang-switch__invite" lang="en" data-i18n="switch.invite" data-i18n-attr="lang:switch.inviteLang">View in English</span></span>
                 </a>
                 <!-- data-tooltip: set by js/ui/theme-toggle.js (next theme) -->
                 <label class="theme-toggle-label" data-tooltip>

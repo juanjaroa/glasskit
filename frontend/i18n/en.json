@@ -251,5 +251,13 @@
 		"text": "The page you're looking for doesn't exist or has moved.",
 		"home": "Back to home",
 		"homeHref": "/en/"
+	},
+	"switch": {
+		"href": "/",
+		"hreflang": "es",
+		"invite": "Ver en español",
+		"current": "English (current).",
+		"currentLang": "en",
+		"inviteLang": "es"
 	}
 }
