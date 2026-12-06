@@ -189,5 +189,24 @@
 		"title": "Projects",
 		"inProgress": "In progress",
 		"comingSoon": "Details about this project will be shared once it's ready."
+	},
+	"contact": {
+		"title": "Contact",
+		"intro": "Do you have a proposal, an idea or just want to get in touch? Tell me a bit about what you have in mind.",
+		"preferEmail": "Prefer email?",
+		"newTab": " (opens in a new tab)",
+		"copy": "Copy",
+		"formLabel": "Contact form",
+		"name": "Name",
+		"namePlaceholder": "Your name",
+		"email": "Email",
+		"emailPlaceholder": "you@email.com",
+		"reason": "What's it about? <span>(optional)</span>",
+		"reasonJob": "Job opportunity",
+		"reasonCollab": "Collaboration",
+		"message": "Message",
+		"min": "Min. 10",
+		"messagePlaceholder": "Tell me a bit about what you have in mind",
+		"send": "Send message"
 	}
 }

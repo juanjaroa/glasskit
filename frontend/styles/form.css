@@ -59,6 +59,13 @@ form {
   -webkit-tap-highlight-color: transparent;
   /* the checked fill changes instantly, so it lands with the finger */
   transition: border-color 0.2s ease, transform 0.1s ease;
+  /* the chip's text <span> (translatable on /en/) looks like plain label
+     text, not like a field label (fieldset label span, below) */
+  & span {
+    display: inline;
+    font: inherit;
+    margin: 0;
+  }
   /* invisible hit area: half of the 0.5rem gap on each side, so a tap
      between two chips still selects the nearest one */
   &::after {

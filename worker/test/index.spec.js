@@ -311,6 +311,28 @@ describe('sending', () => {
 		expect(reply.tags).toEqual(['contact-form', 'auto-reply']);
 		expect(reply.headers).toEqual({ 'Auto-Submitted': 'auto-replied' });
 		expect(reply.textContent).toContain('Hola, Ada Lovelace:');
+		expect(owner.textContent).not.toContain('Idioma');
+	});
+
+	it('lang=en: English auto-reply; owner email stays Spanish and flags it', async () => {
+		const spy = mockFetch();
+		await call(post({ ...VALID, name: 'Eve <b>', lang: 'en' }));
+		const [owner, reply] = brevoCalls(spy).map(([, init]) => JSON.parse(init.body));
+		expect(reply.subject).toBe('Thanks for getting in touch');
+		expect(reply.textContent).toContain('Hi Eve <b>,');
+		expect(reply.textContent).toContain('Best regards,\nJuan Roa');
+		expect(reply.htmlContent).toContain('<p>Hi Eve &lt;b&gt;,</p>');
+		expect(owner.subject).toBe('[Oportunidad laboral] Nuevo mensaje de Eve <b>');
+		expect(owner.textContent).toContain('Motivo: Oportunidad laboral\nIdioma: EN');
+		expect(owner.htmlContent).toContain('<strong>Idioma:</strong><br>EN');
+	});
+
+	it('unknown lang -> Spanish auto-reply, not a validation error', async () => {
+		const spy = mockFetch();
+		const { res } = await call(post({ ...VALID, lang: 'fr' }));
+		expect(res.status).toBe(200);
+		const reply = JSON.parse(brevoCalls(spy)[1][1].body);
+		expect(reply.subject).toBe('Gracias por escribirme');
 	});
 
 	it.each([['missing', undefined], ['empty', '']])('reason %s -> sent as Consulta general', async (_, reason) => {

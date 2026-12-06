@@ -88,6 +88,8 @@ export function validate(body) {
 	const message = typeof body.message === 'string' ? body.message.trim() : '';
 	// optional: missing or empty = general; any other unknown key is still rejected
 	const reason = body.reason == null || body.reason === '' ? 'general' : body.reason;
+	// page language (the form sends it): only picks the auto-reply's language
+	const lang = body.lang === 'en' ? 'en' : 'es';
 
 	const fields = [];
 	if (name.length < 2 || name.length > 100) fields.push('name');
@@ -95,7 +97,7 @@ export function validate(body) {
 	if (!Object.hasOwn(REASONS, reason)) fields.push('reason');
 	if (message.length < 10 || message.length > 1000) fields.push('message');
 
-	return { fields, data: { name, email, message, reason } };
+	return { fields, data: { name, email, message, reason, lang } };
 }
 
 /* ---------- Turnstile ---------- */
@@ -153,7 +155,9 @@ ${inner}
 // Every email carries an HTML and a plain-text version (better deliverability
 // and spam scores) and Brevo tags to filter the logs (Transactional → Logs).
 
-function ownerEmail({ name, email, message, reason }) {
+function ownerEmail({ name, email, message, reason, lang }) {
+	// Always in Spanish; a line flags messages sent from the English page
+	const langLine = lang === 'en' ? 'Idioma: EN' : null;
 	const safe = {
 		name: escapeHTML(name),
 		email: escapeHTML(email),
@@ -171,6 +175,7 @@ function ownerEmail({ name, email, message, reason }) {
 			`Nombre: ${name}`,
 			`Correo: ${email}`,
 			`Motivo: ${REASONS[reason]}`,
+			...(langLine ? [langLine] : []),
 			'',
 			'Mensaje:',
 			message,
@@ -182,37 +187,51 @@ function ownerEmail({ name, email, message, reason }) {
 <h2 style="margin: 0 0 16px;">Nuevo mensaje desde el formulario</h2>
 <p><strong>Nombre:</strong><br>${safe.name}</p>
 <p><strong>Correo:</strong><br><a href="mailto:${safe.email}">${safe.email}</a></p>
-<p><strong>Motivo:</strong><br>${REASONS[reason]}</p>
+<p><strong>Motivo:</strong><br>${REASONS[reason]}</p>${langLine ? `\n<p><strong>Idioma:</strong><br>EN</p>` : ''}
 <p><strong>Mensaje:</strong><br>${safe.message}</p>
 <hr style="margin: 24px 0; border: 0; border-top: 1px solid #ddd;">
 <p style="font-size: 12px; color: #666;">Enviado desde el formulario de jroa.win. Responde a este correo para contestar a ${safe.name}.</p>`),
 	};
 }
 
-function autoReply({ name, email }) {
+// Auto-reply texts, in the language of the page the visitor wrote from
+const AUTO_REPLY = {
+	es: {
+		subject: 'Gracias por escribirme',
+		greeting: (name) => `Hola, ${name}:`,
+		lines: [
+			'Gracias por escribirme. He recibido tu mensaje y te responderé lo antes posible.',
+			'Si quieres añadir algo, puedes responder directamente a este correo.',
+		],
+		signoff: 'Un saludo,',
+	},
+	en: {
+		subject: 'Thanks for getting in touch',
+		greeting: (name) => `Hi ${name},`,
+		lines: [
+			"Thanks for writing to me. I got your message and I'll reply as soon as I can.",
+			'If you want to add something, you can just reply to this email.',
+		],
+		signoff: 'Best regards,',
+	},
+};
+
+function autoReply({ name, email, lang }) {
+	const t = AUTO_REPLY[lang] ?? AUTO_REPLY.es;
 	return {
 		sender: SENDER,
 		to: [{ email, name }],
 		replyTo: { email: OWNER_EMAIL, name: SENDER.name },
-		subject: 'Gracias por escribirme',
+		subject: t.subject,
 		tags: ['contact-form', 'auto-reply'],
 		// RFC 3834: marks it as an automatic reply, so other autoresponders
 		// (e.g. "out of office") don't answer it back in a loop
 		headers: { 'Auto-Submitted': 'auto-replied' },
-		textContent: [
-			`Hola, ${name}:`,
-			'',
-			'Gracias por escribirme. He recibido tu mensaje y te responderé lo antes posible.',
-			'Si quieres añadir algo, puedes responder directamente a este correo.',
-			'',
-			'Un saludo,',
-			'Juan Roa',
-		].join('\n'),
+		textContent: [t.greeting(name), '', ...t.lines, '', t.signoff, 'Juan Roa'].join('\n'),
 		htmlContent: WRAP(`
-<p>Hola, ${escapeHTML(name)}:</p>
-<p>Gracias por escribirme. He recibido tu mensaje y te responderé lo antes posible.</p>
-<p>Si quieres añadir algo, puedes responder directamente a este correo.</p>
-<p style="margin-top: 24px;">Un saludo,<br><strong>Juan Roa</strong></p>`),
+<p>${t.greeting(escapeHTML(name))}</p>
+${t.lines.map((line) => `<p>${line}</p>`).join('\n')}
+<p style="margin-top: 24px;">${t.signoff}<br><strong>Juan Roa</strong></p>`),
 	};
 }
 

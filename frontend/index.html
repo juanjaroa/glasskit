@@ -782,9 +782,9 @@
                      CONTACTO
                 ========================== -->
                 <section id="contacto">
-                    <h2>Contacto</h2>
+                    <h2 data-i18n="contact.title">Contacto</h2>
 
-                    <p>
+                    <p data-i18n="contact.intro">
                         ¿Tienes una propuesta, una idea o simplemente quieres ponerte en contacto? Cuéntame un poco sobre
                         lo que tienes en mente.
                     </p>
@@ -792,26 +792,26 @@
                     <!-- Direct address: visible text (copyable by hand) + native mailto + copy button
                          (shown by js/ui/copy-text.js only where the Clipboard API exists) -->
                     <p class="contact-direct">
-                        ¿Prefieres el correo?
-                        <a href="mailto:contact@jroa.win" target="_blank" rel="noopener noreferrer">contact@jroa.win<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a>
+                        <span data-i18n="contact.preferEmail">¿Prefieres el correo?</span>
+                        <a href="mailto:contact@jroa.win" target="_blank" rel="noopener noreferrer">contact@jroa.win<span class="visually-hidden" data-i18n="contact.newTab"> (se abre en una pestaña nueva)</span></a>
                         <button type="button" class="copy-btn" data-copy="contact@jroa.win"
-                            aria-live="polite" hidden>Copiar</button>
+                            aria-live="polite" hidden data-i18n="contact.copy">Copiar</button>
                     </p>
 
                     <form id="contact-form" method="post" novalidate>
                         <fieldset>
-                            <legend class="visually-hidden">Formulario de contacto</legend>
+                            <legend class="visually-hidden" data-i18n="contact.formLabel">Formulario de contacto</legend>
 
                             <div class="form-row">
                                 <label>
-                                    <span>Nombre</span>
-                                    <input type="text" name="name" required placeholder="Tu nombre" minlength="2"
+                                    <span data-i18n="contact.name">Nombre</span>
+                                    <input type="text" name="name" required placeholder="Tu nombre" data-i18n-attr="placeholder:contact.namePlaceholder" minlength="2"
                                         maxlength="100" autocomplete="name" />
                                 </label>
 
                                 <label>
-                                    <span>Correo electrónico</span>
-                                    <input type="email" name="email" required placeholder="tu@correo.com"
+                                    <span data-i18n="contact.email">Correo electrónico</span>
+                                    <input type="email" name="email" required placeholder="tu@correo.com" data-i18n-attr="placeholder:contact.emailPlaceholder"
                                         autocomplete="email" maxlength="254"
                                         pattern="^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9]([a-zA-Z0-9\-]*[a-zA-Z0-9])?(\.[a-zA-Z0-9]([a-zA-Z0-9\-]*[a-zA-Z0-9])?)*\.[a-zA-Z]{2,}$" />
                                 </label>
@@ -824,29 +824,29 @@
 
                             <!-- Reason (optional): radio chips; nothing chosen = "general" (contact-form.js + Worker) -->
                             <fieldset class="form-chips">
-                                <legend>¿De qué se trata? <span>(opcional)</span></legend>
-                                <label class="chip"><input type="radio" name="reason" value="job" class="visually-hidden">Oportunidad laboral</label>
+                                <legend data-i18n="contact.reason">¿De qué se trata? <span>(opcional)</span></legend>
+                                <label class="chip"><input type="radio" name="reason" value="job" class="visually-hidden"><span data-i18n="contact.reasonJob">Oportunidad laboral</span></label>
                                 <label class="chip"><input type="radio" name="reason" value="freelance" class="visually-hidden">Freelance</label>
-                                <label class="chip"><input type="radio" name="reason" value="collaboration" class="visually-hidden">Colaboración</label>
+                                <label class="chip"><input type="radio" name="reason" value="collaboration" class="visually-hidden"><span data-i18n="contact.reasonCollab">Colaboración</span></label>
                             </fieldset>
 
                             <!-- Counter on the label line: aria-hidden keeps it out of the field's name;
                                  aria-describedby still reads it as the description (js/contact-form/contact-form.js) -->
                             <label>
                                 <span class="field-head">
-                                    <span>Mensaje</span>
-                                    <small class="field-hint" id="message-hint" aria-hidden="true">Mín. 10 · <span data-char-count>0</span>/1000</small>
+                                    <span data-i18n="contact.message">Mensaje</span>
+                                    <small class="field-hint" id="message-hint" aria-hidden="true"><span data-i18n="contact.min">Mín. 10</span> · <span data-char-count>0</span>/1000</small>
                                 </span>
                                 <textarea name="message" rows="3" minlength="10" maxlength="1000" required
                                     aria-describedby="message-hint"
-                                    placeholder="Cuéntame un poco sobre lo que tienes en mente"></textarea>
+                                    placeholder="Cuéntame un poco sobre lo que tienes en mente" data-i18n-attr="placeholder:contact.messagePlaceholder"></textarea>
                             </label>
 
                             <!-- Turnstile (anti-bot): rendered by js/contact-form/turnstile.js;
                                  invisible unless Cloudflare asks for a click -->
                             <div class="form-turnstile"></div>
 
-                            <button type="submit">Enviar mensaje</button>
+                            <button type="submit" data-i18n="contact.send">Enviar mensaje</button>
                             <!-- tabindex="-1": receives focus after a successful send (the form is emptied) -->
                             <p class="form-status" role="status" aria-live="polite" tabindex="-1"></p>
                         </fieldset>

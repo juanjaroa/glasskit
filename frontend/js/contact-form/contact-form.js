@@ -15,37 +15,71 @@ const DIRECT_EMAIL = "contact@jroa.win";
 // The Worker discards forms completed faster than a person could (bots)
 const startedAt = performance.now();
 
-const LABELS = { idle: "Enviar mensaje", loading: "Enviando…" };
+// Page language: the Worker sets lang="en" on /en/ (worker/src/i18n.js).
+// It is also sent with the form, so the auto-reply email uses it too.
+const LANG = document.documentElement.lang === "en" ? "en" : "es";
 
-// One message per outcome (data-state drives the look: success | error | info)
-const STATUS = {
-  success: ["success", "¡Gracias! Tu mensaje se ha enviado. Te responderé lo antes posible."],
-  dryRun: ["info", "Modo prueba: el mensaje es válido, pero no se ha enviado ningún correo."],
-  validation: ["error", "Revisa los campos marcados."],
-  rate_limited: ["error", "Has enviado varios mensajes seguidos. Espera un minuto e inténtalo de nuevo."],
-  captcha: ["error", "No pudimos verificar que eres una persona. Inténtalo de nuevo."],
-  turnstile_unavailable: [
-    "error",
-    `No se pudo cargar la verificación anti-spam (¿un bloqueador de contenido?). Desactívalo o escríbeme a ${DIRECT_EMAIL}.`,
-  ],
-  offline: ["error", "Parece que no tienes conexión. Revisa tu red e inténtalo de nuevo."],
-  timeout: ["error", "El servidor está tardando demasiado en responder. Inténtalo de nuevo."],
-  failed: ["error", `No se pudo enviar el mensaje. Inténtalo de nuevo en unos minutos o escríbeme a ${DIRECT_EMAIL}.`],
-};
-
-// Inline error texts (Spanish, instead of the browser's bubbles in its own
-// language). Each one lives in a <small class="field-error"> created on
-// demand after its field and linked with aria-describedby.
-const ERRORS = {
-  name: { valueMissing: "Escribe tu nombre.", tooShort: "El nombre debe tener al menos 2 caracteres." },
-  email: {
-    valueMissing: "Escribe tu correo electrónico.",
-    typeMismatch: "Revisa el formato del correo (ej. tu@correo.com).",
-    patternMismatch: "Revisa el formato del correo (ej. tu@correo.com).",
+// - labels: submit button
+// - status: one message per outcome (data-state drives the look: success | error | info)
+// - errors: inline field errors (in the page's language, instead of the
+//   browser's bubbles in its own). Each one lives in a <small class="field-error">
+//   created on demand after its field and linked with aria-describedby.
+const TEXTS = {
+  es: {
+    labels: { idle: "Enviar mensaje", loading: "Enviando…" },
+    status: {
+      success: "¡Gracias! Tu mensaje se ha enviado. Te responderé lo antes posible.",
+      dryRun: "Modo prueba: el mensaje es válido, pero no se ha enviado ningún correo.",
+      validation: "Revisa los campos marcados.",
+      rate_limited: "Has enviado varios mensajes seguidos. Espera un minuto e inténtalo de nuevo.",
+      captcha: "No pudimos verificar que eres una persona. Inténtalo de nuevo.",
+      turnstile_unavailable: `No se pudo cargar la verificación anti-spam (¿un bloqueador de contenido?). Desactívalo o escríbeme a ${DIRECT_EMAIL}.`,
+      offline: "Parece que no tienes conexión. Revisa tu red e inténtalo de nuevo.",
+      timeout: "El servidor está tardando demasiado en responder. Inténtalo de nuevo.",
+      failed: `No se pudo enviar el mensaje. Inténtalo de nuevo en unos minutos o escríbeme a ${DIRECT_EMAIL}.`,
+    },
+    errors: {
+      name: { valueMissing: "Escribe tu nombre.", tooShort: "El nombre debe tener al menos 2 caracteres." },
+      email: {
+        valueMissing: "Escribe tu correo electrónico.",
+        typeMismatch: "Revisa el formato del correo (ej. tu@correo.com).",
+        patternMismatch: "Revisa el formato del correo (ej. tu@correo.com).",
+      },
+      message: { valueMissing: "Escribe tu mensaje.", tooShort: "El mensaje debe tener al menos 10 caracteres." },
+    },
+    serverInvalid: "Revisa este campo.",
   },
-  message: { valueMissing: "Escribe tu mensaje.", tooShort: "El mensaje debe tener al menos 10 caracteres." },
+  en: {
+    labels: { idle: "Send message", loading: "Sending…" },
+    status: {
+      success: "Thanks! Your message has been sent. I'll get back to you as soon as I can.",
+      dryRun: "Test mode: the message is valid, but no email was sent.",
+      validation: "Please check the highlighted fields.",
+      rate_limited: "You've sent several messages in a row. Please wait a minute and try again.",
+      captcha: "We couldn't verify that you're a person. Please try again.",
+      turnstile_unavailable: `The anti-spam check couldn't load (maybe a content blocker?). Turn it off or email me at ${DIRECT_EMAIL}.`,
+      offline: "Looks like you're offline. Check your connection and try again.",
+      timeout: "The server is taking too long to respond. Please try again.",
+      failed: `Your message couldn't be sent. Try again in a few minutes or email me at ${DIRECT_EMAIL}.`,
+    },
+    errors: {
+      name: { valueMissing: "Please enter your name.", tooShort: "Your name needs at least 2 characters." },
+      email: {
+        valueMissing: "Please enter your email.",
+        typeMismatch: "Check the email format (e.g. you@email.com).",
+        patternMismatch: "Check the email format (e.g. you@email.com).",
+      },
+      message: { valueMissing: "Please write your message.", tooShort: "Your message needs at least 10 characters." },
+    },
+    serverInvalid: "Please check this field.",
+  },
 };
-const SERVER_INVALID = "Revisa este campo.";
+
+const { labels: LABELS, errors: ERRORS, serverInvalid: SERVER_INVALID } = TEXTS[LANG];
+const STATE = { success: "success", dryRun: "info" }; // anything else: "error"
+const STATUS = Object.fromEntries(
+  Object.entries(TEXTS[LANG].status).map(([key, text]) => [key, [STATE[key] ?? "error", text]]),
+);
 
 let submitted = false; // after a failed submit, empty required fields count as errors
 const serverInvalid = new Set(); // fields rejected by the Worker, until edited
@@ -147,6 +181,7 @@ function getFormData() {
     message: formData.get("message").trim(),
     company: formData.get("company") || "",
     elapsedMs: Math.round(performance.now() - startedAt),
+    lang: LANG,
   };
 }
 
