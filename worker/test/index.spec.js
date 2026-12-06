@@ -16,14 +16,14 @@ const VALID = {
 	turnstileToken: 'token-ok',
 };
 
-const SITEVERIFY_OK = { success: true, action: 'contact', hostname: 'glass-layout.jroa.win' };
+const SITEVERIFY_OK = { success: true, action: 'contact', hostname: 'jroa.win' };
 
 function makeEnv(overrides = {}) {
 	return {
 		CONTACT_DRY_RUN: 'false',
 		BREVO_API_KEY: 'test-brevo-key',
 		TURNSTILE_SECRET: 'test-turnstile-secret',
-		TURNSTILE_HOSTNAMES: 'glass-layout.jroa.win,jroa.win',
+		TURNSTILE_HOSTNAMES: 'jroa.win,www.jroa.win',
 		CONTACT_RATE_LIMITER: { limit: vi.fn(async () => ({ success: true })) },
 		CV_DOC_ID: 'test-doc-id',
 		...overrides,
@@ -31,9 +31,9 @@ function makeEnv(overrides = {}) {
 }
 
 function post(body, headers = {}) {
-	return new Request('https://glass-layout.jroa.win/api/contact', {
+	return new Request('https://jroa.win/api/contact', {
 		method: 'POST',
-		headers: { 'Content-Type': 'application/json', Origin: 'https://glass-layout.jroa.win', 'CF-Connecting-IP': '203.0.113.7', ...headers },
+		headers: { 'Content-Type': 'application/json', Origin: 'https://jroa.win', 'CF-Connecting-IP': '203.0.113.7', ...headers },
 		body: typeof body === 'string' ? body : JSON.stringify(body),
 	});
 }
@@ -67,22 +67,55 @@ afterEach(() => vi.restoreAllMocks());
 
 describe('routing', () => {
 	it('unknown paths return 404', async () => {
-		const res = await worker.fetch(new Request('https://glass-layout.jroa.win/nope'), makeEnv(), {});
+		const res = await worker.fetch(new Request('https://jroa.win/nope'), makeEnv(), {});
 		expect(res.status).toBe(404);
 	});
 
 	it('unknown page -> styled 404.html from the assets, still status 404', async () => {
-		const ASSETS = { fetch: vi.fn(async () => new Response('<h1>404</h1>', { headers: { 'Content-Type': 'text/html' } })) };
-		const res = await worker.fetch(new Request('https://glass-layout.jroa.win/a/b'), makeEnv({ ASSETS }), {});
+		// Fake assets: only /404 exists
+		const ASSETS = {
+			fetch: vi.fn(async (input) =>
+				new URL(input.url ?? input).pathname === '/404'
+					? new Response('<h1>404</h1>', { headers: { 'Content-Type': 'text/html' } })
+					: new Response('Not found', { status: 404 }),
+			),
+		};
+		const res = await worker.fetch(new Request('https://jroa.win/a/b'), makeEnv({ ASSETS }), {});
 		expect(res.status).toBe(404);
 		expect(res.headers.get('Content-Type')).toBe('text/html');
 		expect(await res.text()).toBe('<h1>404</h1>');
-		expect(String(ASSETS.fetch.mock.calls[0][0])).toBe('https://glass-layout.jroa.win/404');
+		expect(String(ASSETS.fetch.mock.calls[1][0])).toBe('https://jroa.win/404');
+	});
+
+	it('existing files are served from the assets', async () => {
+		const ASSETS = { fetch: vi.fn(async () => new Response('<h1>Portfolio</h1>', { headers: { 'Content-Type': 'text/html' } })) };
+		const res = await worker.fetch(new Request('https://jroa.win/'), makeEnv({ ASSETS }), {});
+		expect(res.status).toBe(200);
+		expect(await res.text()).toBe('<h1>Portfolio</h1>');
+		expect(res.headers.get('X-Content-Type-Options')).toBe('nosniff');
+	});
+
+	it('www and the old subdomain redirect to jroa.win, keeping path and query', async () => {
+		const ASSETS = { fetch: vi.fn() };
+		for (const host of ['www.jroa.win', 'glass-layout.jroa.win']) {
+			for (const path of ['/', '/styles/styles.css?v=2', '/api/cv']) {
+				const res = await worker.fetch(new Request(`https://${host}${path}`), makeEnv({ ASSETS }), {});
+				expect(res.status).toBe(301);
+				expect(res.headers.get('Location')).toBe(`https://jroa.win${path}`);
+			}
+		}
+		expect(ASSETS.fetch).not.toHaveBeenCalled();
+	});
+
+	it('local hosts are not redirected', async () => {
+		const ASSETS = { fetch: vi.fn(async () => new Response('ok')) };
+		const res = await worker.fetch(new Request('http://localhost:8787/'), makeEnv({ ASSETS }), {});
+		expect(res.status).toBe(200);
 	});
 
 	it('unknown API path -> plain-text 404, assets not used', async () => {
 		const ASSETS = { fetch: vi.fn() };
-		const res = await worker.fetch(new Request('https://glass-layout.jroa.win/api/nope'), makeEnv({ ASSETS }), {});
+		const res = await worker.fetch(new Request('https://jroa.win/api/nope'), makeEnv({ ASSETS }), {});
 		expect(res.status).toBe(404);
 		expect(await res.text()).toBe('Not found');
 		expect(ASSETS.fetch).not.toHaveBeenCalled();
@@ -91,14 +124,14 @@ describe('routing', () => {
 
 describe('request checks', () => {
 	it('OPTIONS answers the CORS preflight', async () => {
-		const req = new Request('https://glass-layout.jroa.win/api/contact', { method: 'OPTIONS', headers: { Origin: 'https://jroa.win' } });
+		const req = new Request('https://jroa.win/api/contact', { method: 'OPTIONS', headers: { Origin: 'https://jroa.win' } });
 		const res = await handleContactForm(req, makeEnv());
 		expect(res.status).toBe(204);
 		expect(res.headers.get('Access-Control-Allow-Origin')).toBe('https://jroa.win');
 	});
 
 	it('GET is not allowed', async () => {
-		const { res } = await call(new Request('https://glass-layout.jroa.win/api/contact'));
+		const { res } = await call(new Request('https://jroa.win/api/contact'));
 		expect(res.status).toBe(405);
 	});
 
@@ -214,7 +247,7 @@ describe('turnstile', () => {
 	});
 
 	it('missing action from a real hostname -> 403 captcha', async () => {
-		mockFetch({ verify: { success: true, hostname: 'glass-layout.jroa.win' } });
+		mockFetch({ verify: { success: true, hostname: 'jroa.win' } });
 		expect((await call(post(VALID))).body.error).toBe('captcha');
 	});
 
@@ -324,7 +357,7 @@ describe('sending', () => {
 // CV endpoint: Google Docs export and the edge cache are mocked (the real cache
 // storage trips miniflare's isolated storage on Windows).
 describe('cv', () => {
-	const CV_URL = 'https://glass-layout.jroa.win/api/cv';
+	const CV_URL = 'https://jroa.win/api/cv';
 	const ctx = () => ({ waitUntil: vi.fn() });
 	let cache;
 
@@ -362,8 +395,8 @@ describe('cv', () => {
 		mockGoogle('%PDF-1.4', 'application/pdf');
 		const responses = [
 			await worker.fetch(new Request(CV_URL), makeEnv(), ctx()),
-			await worker.fetch(new Request('https://glass-layout.jroa.win/api/contact', { method: 'GET' }), makeEnv(), ctx()),
-			await worker.fetch(new Request('https://glass-layout.jroa.win/nope'), makeEnv(), ctx()),
+			await worker.fetch(new Request('https://jroa.win/api/contact', { method: 'GET' }), makeEnv(), ctx()),
+			await worker.fetch(new Request('https://jroa.win/nope'), makeEnv(), ctx()),
 		];
 		for (const res of responses) {
 			expect(res.headers.get('X-Content-Type-Options')).toBe('nosniff');

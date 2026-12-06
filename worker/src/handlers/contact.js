@@ -38,7 +38,7 @@ const REASONS = {
 	general: 'Consulta general',
 };
 
-const ALLOWED_ORIGIN_HOSTS = ['glass-layout.jroa.win', 'jroa.win', 'www.jroa.win'];
+const ALLOWED_ORIGIN_HOSTS = ['jroa.win', 'www.jroa.win'];
 const LOCAL_HOSTS = ['localhost', '127.0.0.1', '[::1]', '::1'];
 
 /* ---------- Helpers ---------- */
@@ -176,7 +176,7 @@ function ownerEmail({ name, email, message, reason }) {
 			message,
 			'',
 			'--',
-			`Enviado desde el formulario de glass-layout.jroa.win. Responde a este correo para contestar a ${name}.`,
+			`Enviado desde el formulario de jroa.win. Responde a este correo para contestar a ${name}.`,
 		].join('\n'),
 		htmlContent: WRAP(`
 <h2 style="margin: 0 0 16px;">Nuevo mensaje desde el formulario</h2>
@@ -185,7 +185,7 @@ function ownerEmail({ name, email, message, reason }) {
 <p><strong>Motivo:</strong><br>${REASONS[reason]}</p>
 <p><strong>Mensaje:</strong><br>${safe.message}</p>
 <hr style="margin: 24px 0; border: 0; border-top: 1px solid #ddd;">
-<p style="font-size: 12px; color: #666;">Enviado desde el formulario de glass-layout.jroa.win. Responde a este correo para contestar a ${safe.name}.</p>`),
+<p style="font-size: 12px; color: #666;">Enviado desde el formulario de jroa.win. Responde a este correo para contestar a ${safe.name}.</p>`),
 	};
 }
 
