@@ -1,1 +1,30 @@
-{}
+{
+	"meta": {
+		"description": "Juan Roa, web developer. I connect design and development to build web experiences that work well, feel easy to use and look good."
+	},
+	"header": {
+		"skip": "Skip to content",
+		"aboutPortfolio": "About this portfolio",
+		"navLabel": "Main navigation",
+		"darkTheme": "Dark theme",
+		"openMenu": "Open menu"
+	},
+	"nav": {
+		"about": "About me",
+		"experience": "Experience",
+		"skills": "Skills",
+		"approach": "Approach",
+		"projects": "Projects",
+		"contact": "Contact"
+	},
+	"aside": {
+		"label": "Profile",
+		"portraitAlt": "Portrait of Juan Roa",
+		"socialLabel": "Social links",
+		"linkedin": "LinkedIn (opens in a new tab)",
+		"github": "GitHub (opens in a new tab)",
+		"email": "Send an email to contact@jroa.win (opens in a new tab)",
+		"emailTip": "Email",
+		"resume": "View resume"
+	}
+}

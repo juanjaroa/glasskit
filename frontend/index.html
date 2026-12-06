@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Juan Roa · Web Developer</title>
-    <meta name="description"
+    <meta name="description" data-i18n-attr="content:meta.description"
         content="Juan Roa, desarrollador web. Conecto diseño y desarrollo para crear experiencias web funcionales, intuitivas y visualmente cuidadas.">
     <!-- browser UI color per scheme (same logic as the favicon) -->
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f2f2">
@@ -25,7 +25,7 @@
 
     <!-- OPEN GRAPH -->
     <meta property="og:title" content="Juan Roa · Web Developer">
-    <meta property="og:description" content="Juan Roa, desarrollador web. Conecto diseño y desarrollo para crear experiencias web funcionales, intuitivas y visualmente cuidadas.">
+    <meta property="og:description" data-i18n-attr="content:meta.description" content="Juan Roa, desarrollador web. Conecto diseño y desarrollo para crear experiencias web funcionales, intuitivas y visualmente cuidadas.">
     <!-- provisional preview: the portrait (og:image must be an absolute URL) -->
     <meta property="og:image" content="https://jroa.win/img/jjr-avatar.png">
     <meta property="og:image:alt" content="Juan Roa">
@@ -139,28 +139,28 @@
 </head>
 
 <body>
-    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <a class="skip-link" href="#contenido" data-i18n="header.skip">Saltar al contenido</a>
     <div class="layout">
         <header class="glass border-radius-full">
             <button type="button" class="avatar-btn" data-modal-open="info-drawer" aria-haspopup="dialog"
-                aria-label="Sobre este portafolio">
+                aria-label="Sobre este portafolio" data-i18n-attr="aria-label:header.aboutPortfolio">
                 <span class="avatar-btn__photo avatar-crop">
                     <img src="/img/jjr-avatar-button.webp" alt="" width="694" height="896">
                 </span>
                 <!-- visible only in the open mobile menu (styles.css) -->
                 <span class="avatar-btn__text" aria-hidden="true">
                     <strong>Juan Roa</strong>
-                    <small>Sobre este portafolio</small>
+                    <small data-i18n="header.aboutPortfolio">Sobre este portafolio</small>
                 </span>
             </button>
-            <nav aria-label="Navegación principal">
+            <nav aria-label="Navegación principal" data-i18n-attr="aria-label:header.navLabel">
                 <ul>
-                    <li><a href="#sobre-mi">Sobre mí</a></li>
-                    <li><a href="#experiencia">Experiencia</a></li>
-                    <li><a href="#habilidades">Habilidades</a></li>
-                    <li><a href="#enfoque">Enfoque</a></li>
-                    <li><a href="#proyectos">Proyectos</a></li>
-                    <li><a href="#contacto">Contacto</a></li>
+                    <li><a href="#sobre-mi" data-i18n="nav.about">Sobre mí</a></li>
+                    <li><a href="#experiencia" data-i18n="nav.experience">Experiencia</a></li>
+                    <li><a href="#habilidades" data-i18n="nav.skills">Habilidades</a></li>
+                    <li><a href="#enfoque" data-i18n="nav.approach">Enfoque</a></li>
+                    <li><a href="#proyectos" data-i18n="nav.projects">Proyectos</a></li>
+                    <li><a href="#contacto" data-i18n="nav.contact">Contacto</a></li>
                 </ul>
             </nav>
             <div class="header__controls">
@@ -184,12 +184,12 @@
                 <!-- data-tooltip: set by js/ui/theme-toggle.js (next theme) -->
                 <label class="theme-toggle-label" data-tooltip>
                     <span class="custom-switch">
-                        <input id="theme-toggle" type="checkbox" role="switch" aria-label="Tema oscuro">
+                        <input id="theme-toggle" type="checkbox" role="switch" aria-label="Tema oscuro" data-i18n-attr="aria-label:header.darkTheme">
                         <span class="toggle-switch"></span>
                     </span>
                 </label>
             </div>
-            <button type="button" id="menu-toggle" aria-expanded="false" aria-label="Abrir menú">
+            <button type="button" id="menu-toggle" aria-expanded="false" aria-label="Abrir menú" data-i18n-attr="aria-label:header.openMenu">
                 <i class="icon-bars" aria-hidden="true"></i>
             </button>
         </header>
@@ -197,25 +197,25 @@
              the portrait (<figure>; the alt describes it, no caption to avoid repeating the h1)
              and the contact links (<nav>). No <section>: without a heading it would be a
              generic container, and headings here would come before the page's h1. -->
-        <aside aria-label="Perfil">
+        <aside aria-label="Perfil" data-i18n-attr="aria-label:aside.label">
             <figure class="glass glass-intense border-radius-b">
                 <img src="/img/jjr-avatar.webp" srcset="/img/jjr-avatar-480.webp 480w, /img/jjr-avatar.webp 694w"
-                    sizes="(max-width: 1199px) 250px, (max-width: 1439px) 280px, (max-width: 1919px) 300px, 350px" alt="Retrato de Juan Roa" class="avatar" width="694" height="896"
+                    sizes="(max-width: 1199px) 250px, (max-width: 1439px) 280px, (max-width: 1919px) 300px, 350px" alt="Retrato de Juan Roa" data-i18n-attr="alt:aside.portraitAlt" class="avatar" width="694" height="896"
                     fetchpriority="high">
             </figure>
-            <nav class="glass border-radius-b social-links" aria-label="Redes sociales">
+            <nav class="glass border-radius-b social-links" aria-label="Redes sociales" data-i18n-attr="aria-label:aside.socialLabel">
                     <!-- Icon-only links: aria-label is the accessible name; data-tooltip
                          shows the visual hint (js/ui/tooltips.js). -->
                     <ul>
                         <li>
                             <a href="https://www.linkedin.com/in/jjroa/" target="_blank" rel="noopener noreferrer"
-                                aria-label="LinkedIn (se abre en una pestaña nueva)" data-tooltip="LinkedIn">
+                                aria-label="LinkedIn (se abre en una pestaña nueva)" data-tooltip="LinkedIn" data-i18n-attr="aria-label:aside.linkedin">
                                 <i class="icon-linkedin" aria-hidden="true"></i>
                             </a>
                         </li>
                         <li>
                             <a href="https://github.com/juanjaroa" target="_blank" rel="noopener noreferrer"
-                                aria-label="GitHub (se abre en una pestaña nueva)" data-tooltip="GitHub">
+                                aria-label="GitHub (se abre en una pestaña nueva)" data-tooltip="GitHub" data-i18n-attr="aria-label:aside.github">
                                 <i class="icon-github" aria-hidden="true"></i>
                             </a>
                         </li>
@@ -226,14 +226,14 @@
                                  No mail handler? The address can be copied in #contacto. -->
                             <a href="mailto:contact@jroa.win" target="_blank" rel="noopener noreferrer"
                                 aria-label="Enviar correo a contact@jroa.win (se abre en una pestaña nueva)"
-                                data-tooltip="Correo">
+                                data-tooltip="Correo" data-i18n-attr="aria-label:aside.email; data-tooltip:aside.emailTip">
                                 <i class="icon-envelop" aria-hidden="true"></i>
                             </a>
                         </li>
                         <li>
                             <!-- opens a dialog, so it's a button (not a link) -->
                             <button type="button" class="see-resume" data-modal-open="modal" aria-haspopup="dialog"
-                                aria-label="Ver currículum" data-tooltip>
+                                aria-label="Ver currículum" data-tooltip data-i18n-attr="aria-label:aside.resume">
                                 <i class="icon-file-word" aria-hidden="true"></i>
                             </button>
                         </li>
