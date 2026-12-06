@@ -161,5 +161,28 @@
 			"title": "Development workflow",
 			"text": "Organizing projects, version control, building and debugging, keeping workflows clear and efficient."
 		}
+	},
+	"approach": {
+		"title": "My approach",
+		"context": {
+			"title": "Context before code",
+			"text": "Before I start building, I try to understand the purpose of the project, what it needs and what resources are available. I believe understanding the context helps make better decisions from the start."
+		},
+		"responsive": {
+			"title": "Responsive from the start",
+			"text": "I think about the experience on different devices and screen sizes from the early stages. Adapting the layout shouldn't be a fix at the end, but part of building the interface."
+		},
+		"function": {
+			"title": "Function over decoration",
+			"text": "I put content, functionality and clear interfaces first. Animations and visual effects can add personality, but they should support an experience that already makes sense on its own."
+		},
+		"practical": {
+			"title": "Practical technical decisions",
+			"text": "I look for solutions that fit the real needs of the project, thinking about its complexity, maintenance and available resources. You don't always need complex tools or expensive services to get good results."
+		},
+		"frictionless": {
+			"title": "Frictionless experiences",
+			"text": "I like building experiences that feel natural, where people can understand how an interface works and get their tasks done without unnecessary obstacles."
+		}
 	}
 }
