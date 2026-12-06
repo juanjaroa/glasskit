@@ -9,10 +9,6 @@ body, h1, h2, h3, h4, h5, h6, p, figure, blockquote {
     margin: 0;
 }
 
-p {
-    margin-bottom: 1rem;
-}
-
 p:last-child {
     margin-bottom: 0;
 }
@@ -24,12 +20,6 @@ html {
     text-size-adjust: none;
 }
 
-body {
-    line-height: 1.5;
-    -webkit-font-smoothing: antialiased;
-    font-family: system-ui, sans-serif;
-}
-
 /* 4. Altura estable para layouts tipo app */
 html, body {
     height: 100%;
@@ -39,6 +29,8 @@ html, body {
 img, picture, video, canvas, svg {
     display: block;
     max-width: 100%;
+    /* keeps the ratio when width/height attributes are set (they reserve space, no CLS) */
+    height: auto;
 }
 
 /* 6. Inputs, botones y selects heredan fuente */
@@ -59,10 +51,12 @@ a {
     text-decoration: none;
 }
 
-q::before {
-  content: '"';
-}
-
-q::after {
-  content: '"';
+/* 9. No transitions while the page loads. Chrome can compute styles once
+      before the stylesheets apply; without this, buttons, borders and cards
+      would animate in from the browser defaults (looks broken and costs
+      style/layout work). Class set in index.html <head>, removed by js/main.js. */
+.no-transitions *,
+.no-transitions *::before,
+.no-transitions *::after {
+    transition: none !important;
 }

@@ -13,7 +13,7 @@
 		display: flex;
 		align-items: center;
 		border-radius: 100vw;
-		transition: all 0.25s ease-out;
+		transition: opacity 0.25s ease-out, background-color 0.25s ease-out;
 		opacity: 0.85;
         overflow: hidden;
 
@@ -29,7 +29,7 @@
 			left: 15%;
 			border-radius: 100%;
 			background: rgba(255, 191, 91, 0.8);
-			transition: all 0.5s ease-out;
+			transition: transform 0.5s ease-out, width 0.5s ease-out, background-color 0.5s ease-out;
 		}
         &::after{
             position: absolute;
@@ -40,12 +40,19 @@
             top: 0;
             border-radius: 100%;
             background: #5d95cd;
-            transition: all 0.25s ease-out;
+            transition: background-color 0.25s ease-out;
         }
 	}
 
 	input[type="checkbox"] {
 		opacity: 0;
+
+		/* the input is invisible: keyboard focus is shown on the track
+		   (only for keyboard, so mouse/touch look is unchanged) */
+		&:focus-visible + .toggle-switch {
+			outline: 2px solid var(--focus-ring);
+			outline-offset: 2px;
+		}
 
 		&:checked {
 			+ .toggle-switch {
@@ -72,7 +79,7 @@
                     top: 0;
                     border-radius: 100%;
                     background: rgb(34, 34, 34);
-                    transition: all 0.5s ease;
+                    transition: background-color 0.5s ease;
                 }
 			}
 		}

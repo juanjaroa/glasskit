@@ -1,67 +1,62 @@
-# Glasskit
+# Glasskit · Portafolio de Juan Roa
 
-**Glasskit** is a lightweight, accessible and customizable UI system based on glassmorphism design principles.
-Built with HTML, CSS and JavaScript, it focuses on performance, semantic structure and a refined visual experience.
-
----
-
-## Overview
-
-Glasskit is the foundation of a design system intended to power a personal portfolio.
-
-Rather than being just a layout, it explores how visual style, semantic HTML and interaction patterns can work together to create a cohesive UI layer.
+Portafolio personal construido sobre **Glasskit**, un sistema visual ligero basado en glassmorphism.
+HTML, CSS y JavaScript sin frameworks ni build, con foco en semántica, accesibilidad y rendimiento.
+Lo sirve un Cloudflare Worker, que también expone la API del formulario de contacto y del CV.
 
 ---
 
-## Goals
+## Estructura
 
-* Build a reusable UI system based on glassmorphism
-* Maintain strong semantic HTML structure
-* Ensure accessibility and usability
-* Keep performance as a first-class concern
-* Serve as a foundation for a personal portfolio
+```
+frontend/   sitio estático (servido como assets del Worker)
+  index.html        página única
+  partials/kit.html kit visual, cargado bajo demanda
+  styles/           una hoja por componente (theme.css define los tokens de color)
+  js/main.js        entrada única; un módulo por responsabilidad en js/ui/
+  js/contact-form/  formulario: validación, Turnstile y envío
+worker/     Cloudflare Worker (API + assets)
+  src/handlers/     contact.js, cv.js, cv-refresh.js
+  test/             tests con Vitest (@cloudflare/vitest-pool-workers)
+```
 
----
+## Funcionalidades
 
-## Current Features
+### Layout y contenido
+* Header con navegación, aside con retrato y enlaces, y `main` con scroll propio en escritorio
+* Secciones: intro, sobre mí, experiencia (timeline), habilidades (con niveles), enfoque, proyectos y contacto
+* Tema claro/oscuro sin parpadeo al cargar, con transición circular (View Transitions)
 
-### Layout
+### Diálogos (`<dialog>` nativo, `js/ui/modal.js`)
+* "Sobre mí" a pantalla completa, drawers de experiencia y de "Sobre este portafolio", y popup del CV
+* Botón de cierre compartido (`.dialog-close`), cierre con Esc o clic en el velo; bottom sheet en pantallas estrechas
+* Kit visual en `/#kit`: enlace compartible, se cierra con el botón "atrás"
 
-* Responsive layout with `header`, `aside` and `main`
-* `main` with fixed heigh and scrollable content
-* Glass-style card containers
+### Formulario de contacto
+* Validación accesible con mensajes en español y estados de éxito/error/info
+* Anti-spam: Turnstile, honeypot, tiempo mínimo de llenado y rate limit por IP
+* Envío con Brevo desde el Worker (`POST /api/contact`), con auto-respuesta al visitante
 
-### Typography, Content & Semantics
+### CV
+* `GET /api/cv`: PDF exportado desde Google Docs y cacheado en el edge
 
-* Full heading scale (`h1`–`h6`)
-* Paragraphs, lead text and inline elements
-* Rich text formatting (`strong`, `em`, `mark`, etc.)
-* Semantic elements (`abbr`, `cite`, `dfn`, `time`, `blockquote`)
-* Lists (`ul`, `ol`)
-* Code blocks (`pre`, `code`)
-* Inline technical elements (`kbd`, `samp`, `sub`, `sup`)
-* Interactive HTML elements (`details`, `summary`)
+### Accesibilidad y rendimiento
+* Skip link, foco visible, tooltips accesibles (WCAG 1.4.13) y animaciones que respetan `prefers-reduced-motion`
+* Carga diferida del kit, del formulario y de las hojas de los diálogos; fuentes y módulos precargados
 
-### Basic Contact Forms
+## Desarrollo
 
-* Accessible form structure
-* Input validation
-* Anti-spam field
-* Prepared for API integration
+```sh
+cd worker
+npm install
+npm run dev    # sitio + API en local (wrangler dev)
+npm test       # tests del Worker
+```
 
-### UI Elements
+Secretos del Worker (en `worker/.dev.vars` en local, nunca en el repo): `TURNSTILE_SECRET`, `BREVO_API_KEY`, `CV_DOC_ID`, entre otros (ver `worker/src/handlers/`).
 
-* Theme toggle (light/dark)
-* Navigation menu
-* Social links section
-* Scroll controls (prev / next)
+## Pendiente
 
----
-
-## Roadmap
-
-* Form components (inputs, selects, validation states)
-* Modal / popup components 
-* Notifications and feedback system
-* Media handling (images, video)
-* Language switch
+* Versión en inglés (el selector ES/EN es, por ahora, solo la interacción)
+* Publicar los proyectos
+* Contenido final del drawer "Sobre este portafolio"

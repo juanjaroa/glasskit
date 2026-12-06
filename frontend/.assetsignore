@@ -1,0 +1,15 @@
+# Files in frontend/ that `wrangler deploy` must NOT upload as public assets.
+# (Same syntax as .gitignore. _headers and this file are never served.)
+
+# Design sources
+*.ai
+*.eps
+*.psd
+
+# Raw icons, only used before uploading to Iconly
+img/iconos-raw/
+
+# Secrets / local env / tooling config, just in case one ever lands here
+.env*
+.dev.vars*
+
