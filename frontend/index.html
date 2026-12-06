@@ -15,8 +15,13 @@
          <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
          and add it (plus a 512×512 PNG) to manifest.webmanifest -->
     <link rel="manifest" href="/manifest.webmanifest">
-    <!-- Domain: canonical, og:url, JSON-LD, robots.txt and sitemap.xml share it; change them together -->
+    <!-- Domain: canonical, og:url, JSON-LD, robots.txt and sitemap.xml share it; change them together.
+         English lives at /en/: the Worker serves this same file there, with lang, canonical,
+         og:url, og:locale and every [data-i18n] text swapped (worker/src/i18n.js, frontend/i18n/en.json). -->
     <link rel="canonical" href="https://jroa.win/">
+    <link rel="alternate" hreflang="es" href="https://jroa.win/">
+    <link rel="alternate" hreflang="en" href="https://jroa.win/en/">
+    <link rel="alternate" hreflang="x-default" href="https://jroa.win/">
 
     <!-- OPEN GRAPH -->
     <meta property="og:title" content="Juan Roa · Web Developer">
@@ -26,6 +31,8 @@
     <meta property="og:image:alt" content="Juan Roa">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://jroa.win/">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:locale:alternate" content="en_US">
 
     <!-- STRUCTURED DATA: who this site is about (search engines). No email on purpose. -->
     <script type="application/ld+json">
@@ -61,74 +68,74 @@
     <link rel="preconnect" href="https://dev.iconly.io" crossorigin>
 
     <!-- LCP: the avatar card's background (a CSS image, found late without this) -->
-    <link rel="preload" href="img/avatar-bg-b.webp" as="image" type="image/webp" fetchpriority="high">
+    <link rel="preload" href="/img/avatar-bg-b.webp" as="image" type="image/webp" fetchpriority="high">
 
     <!-- FONTS: preload the faces of the first render (body text, name heading, role line).
          If one arrives late, the metric-matched fallbacks (typographic.css) keep the layout in place. -->
-    <link rel="preload" href="fonts/SaansRegular.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="fonts/HafferXHBold.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="fonts/HafferMedium.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/SaansRegular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/HafferXHBold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/HafferMedium.woff2" as="font" type="font/woff2" crossorigin>
     <!-- Mono font (nav, links, typed line), self-hosted: upright only; the italic
          face is declared but only downloads if used -->
-    <link rel="preload" href="fonts/JetBrainsMono-Latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/JetBrainsMono-Latin.woff2" as="font" type="font/woff2" crossorigin>
 
     <!-- ICONS: rules self-hosted in styles/icons.css, font served by Iconly -->
     <link rel="preload" href="https://dev.iconly.io/public/r9DjpOCUlamk/iconly.woff2?1778791053496" as="font"
         type="font/woff2" crossorigin>
 
     <!-- BASE CSS -->
-    <link rel="stylesheet" href="styles/reset.css">
-    <link rel="stylesheet" href="styles/icons.css">
-    <link rel="stylesheet" href="styles/styles.css">
-    <link rel="stylesheet" href="styles/typographic.css">
+    <link rel="stylesheet" href="/styles/reset.css">
+    <link rel="stylesheet" href="/styles/icons.css">
+    <link rel="stylesheet" href="/styles/styles.css">
+    <link rel="stylesheet" href="/styles/typographic.css">
 
     <!-- LAYOUT -->
-    <link rel="stylesheet" href="styles/layout.css">
+    <link rel="stylesheet" href="/styles/layout.css">
 
     <!-- COMPONENTS
          Dialog sheets don't block rendering: every dialog is closed on first paint.
          media="print" + onload is the standard non-blocking pattern; the <link>
          keeps its place, so the cascade order is unchanged.
          styles/kit.css is injected here by js/ui/kit-loader.js on first open. -->
-    <link rel="stylesheet" href="styles/dialog.css" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="styles/popup.css" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="styles/experience-drawer.css" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="styles/info-drawer.css" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="styles/toggle.css">
+    <link rel="stylesheet" href="/styles/dialog.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="/styles/popup.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="/styles/experience-drawer.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="/styles/info-drawer.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="/styles/toggle.css">
     <!-- contact form: at the end of the page, not needed for the first paint -->
-    <link rel="stylesheet" href="styles/form.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="/styles/form.css" media="print" onload="this.media='all'">
 
     <!-- THEME -->
-    <link rel="stylesheet" href="styles/theme.css">
+    <link rel="stylesheet" href="/styles/theme.css">
     <!-- only used when the theme is toggled -->
-    <link rel="stylesheet" href="styles/theme-transition.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="/styles/theme-transition.css" media="print" onload="this.media='all'">
 
     <!-- EXPERIMENTAL: custom cursor set, only active with <html class="custom-cursors"> (non-blocking) -->
-    <link rel="stylesheet" href="styles/cursors.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="/styles/cursors.css" media="print" onload="this.media='all'">
 
     <!-- PRINT: one readable column, no glass or effects (only applies when printing) -->
-    <link rel="stylesheet" href="styles/print.css" media="print">
+    <link rel="stylesheet" href="/styles/print.css" media="print">
 
     <!-- JS: one entry (js/main.js); every module is preloaded so they download in parallel -->
-    <link rel="modulepreload" href="js/main.js">
-    <link rel="modulepreload" href="js/ui/theme-toggle.js">
-    <link rel="modulepreload" href="js/ui/cursor-toggle.js">
-    <link rel="modulepreload" href="js/ui/modal.js">
-    <link rel="modulepreload" href="js/ui/kit-loader.js">
-    <link rel="modulepreload" href="js/ui/experience-drawer.js">
-    <link rel="modulepreload" href="js/ui/sheet-drag.js">
-    <link rel="modulepreload" href="js/ui/hero-typer.js">
-    <link rel="modulepreload" href="js/ui/menu-toggle.js">
-    <link rel="modulepreload" href="js/ui/lang-switch.js">
-    <link rel="modulepreload" href="js/ui/to-top.js">
-    <link rel="modulepreload" href="js/ui/nav-highlight.js">
-    <link rel="modulepreload" href="js/ui/tooltips.js">
-    <link rel="modulepreload" href="js/ui/edge-fade.js">
-    <link rel="modulepreload" href="js/ui/offscreen-pause.js">
-    <link rel="modulepreload" href="js/ui/copy-text.js">
-    <link rel="modulepreload" href="js/ui/mailto-new-tab.js">
+    <link rel="modulepreload" href="/js/main.js">
+    <link rel="modulepreload" href="/js/ui/theme-toggle.js">
+    <link rel="modulepreload" href="/js/ui/cursor-toggle.js">
+    <link rel="modulepreload" href="/js/ui/modal.js">
+    <link rel="modulepreload" href="/js/ui/kit-loader.js">
+    <link rel="modulepreload" href="/js/ui/experience-drawer.js">
+    <link rel="modulepreload" href="/js/ui/sheet-drag.js">
+    <link rel="modulepreload" href="/js/ui/hero-typer.js">
+    <link rel="modulepreload" href="/js/ui/menu-toggle.js">
+    <link rel="modulepreload" href="/js/ui/lang-switch.js">
+    <link rel="modulepreload" href="/js/ui/to-top.js">
+    <link rel="modulepreload" href="/js/ui/nav-highlight.js">
+    <link rel="modulepreload" href="/js/ui/tooltips.js">
+    <link rel="modulepreload" href="/js/ui/edge-fade.js">
+    <link rel="modulepreload" href="/js/ui/offscreen-pause.js">
+    <link rel="modulepreload" href="/js/ui/copy-text.js">
+    <link rel="modulepreload" href="/js/ui/mailto-new-tab.js">
     <!-- contact form + easter egg: loaded on demand by main.js (not preloaded) -->
-    <script type="module" src="js/main.js"></script>
+    <script type="module" src="/js/main.js"></script>
 </head>
 
 <body>
@@ -138,7 +145,7 @@
             <button type="button" class="avatar-btn" data-modal-open="info-drawer" aria-haspopup="dialog"
                 aria-label="Sobre este portafolio">
                 <span class="avatar-btn__photo avatar-crop">
-                    <img src="./img/jjr-avatar-button.webp" alt="" width="694" height="896">
+                    <img src="/img/jjr-avatar-button.webp" alt="" width="694" height="896">
                 </span>
                 <!-- visible only in the open mobile menu (styles.css) -->
                 <span class="avatar-btn__text" aria-hidden="true">
@@ -192,7 +199,7 @@
              generic container, and headings here would come before the page's h1. -->
         <aside aria-label="Perfil">
             <figure class="glass glass-intense border-radius-b">
-                <img src="./img/jjr-avatar.webp" srcset="./img/jjr-avatar-480.webp 480w, ./img/jjr-avatar.webp 694w"
+                <img src="/img/jjr-avatar.webp" srcset="/img/jjr-avatar-480.webp 480w, /img/jjr-avatar.webp 694w"
                     sizes="(max-width: 1199px) 250px, (max-width: 1439px) 280px, (max-width: 1919px) 300px, 350px" alt="Retrato de Juan Roa" class="avatar" width="694" height="896"
                     fetchpriority="high">
             </figure>
@@ -863,8 +870,8 @@
     <dialog id="about-dialog" class="about-popup about-popup--dense"aria-labelledby="about-popup-title">
         <!-- No loading="lazy": inside a closed <dialog> it would only start loading on open -->
         <div class="about-popup__media">
-            <img src="./img/outdoor-portrait-900.webp"
-                srcset="./img/outdoor-portrait-600.webp 600w, ./img/outdoor-portrait-900.webp 900w, ./img/outdoor-portrait-1122.webp 1122w"
+            <img src="/img/outdoor-portrait-900.webp"
+                srcset="/img/outdoor-portrait-600.webp 600w, /img/outdoor-portrait-900.webp 900w, /img/outdoor-portrait-1122.webp 1122w"
                 sizes="(max-aspect-ratio: 1/1) 100vw, min(50vw, 80vh)"
                 alt="Juan Roa al aire libre, con gafas de sol" width="1122" height="1402"
                 decoding="async" fetchpriority="low">
@@ -961,7 +968,7 @@
         <div class="info-drawer__inner">
             <div class="info-drawer__header">
                 <span class="info-drawer__avatar avatar-crop">
-                    <img src="./img/jjr-avatar-button.webp" alt="" width="694" height="896" loading="lazy" decoding="async">
+                    <img src="/img/jjr-avatar-button.webp" alt="" width="694" height="896" loading="lazy" decoding="async">
                 </span>
                 <h2 id="info-drawer-title">Sobre este portafolio</h2>
             </div>
