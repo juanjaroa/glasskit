@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://glass-layout.jroa.win/sitemap.xml
+Sitemap: https://jroa.win/sitemap.xml
