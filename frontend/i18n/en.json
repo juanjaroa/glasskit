@@ -49,5 +49,52 @@
 		"p3": "I like to understand how things work, try different options and find solutions that make sense both for the people who use a product and for the people who have to maintain it and help it grow.",
 		"p4": "Over the years I've grown my knowledge through practice, research and teaching myself. I enjoy exploring new technologies and facing problems that push me out of my comfort zone, while always trying to stay practical about the tools and solutions I use.",
 		"p5": "I think this mix of curiosity, experience and a good visual eye is an important part of how I see web development."
+	},
+	"dates": {
+		"m2016_02": "Feb 2016",
+		"m2021_04": "Apr 2021",
+		"m2021_08": "Aug 2021",
+		"m2021_09": "Sep 2021",
+		"m2022_02": "Feb 2022",
+		"m2023_03": "Mar 2023",
+		"m2023_05": "May 2023",
+		"m2023_10": "Oct 2023",
+		"m2024_02": "Feb 2024",
+		"m2025_08": "Aug 2025"
+	},
+	"experience": {
+		"title": "Experience",
+		"seeDetails": "See details",
+		"present": "Present",
+		"remote": "Remote",
+		"onsite": "On-site",
+		"drawerNav": "Browse experiences",
+		"prev": "Previous",
+		"next": "Next",
+		"freelance": {
+			"org": "Independent development and consulting",
+			"badge": "Freelance",
+			"summary": "Growing my technical profile with my own projects, new technologies and independent consulting.",
+			"p1": "A period focused on growing my knowledge, exploring new technologies and building my own projects, while I keep working on professional collaborations through independent advising and consulting.",
+			"p2": "I've gone deeper into tools and technologies like Nuxt, Supabase and Cloudflare, exploring different ways to build applications, connect services and create backend solutions. I've also experimented with AI APIs and tools to support the development process.",
+			"p3": "At the same time, I've kept doing informal collaboration, sharing knowledge and supporting other developers.",
+			"p4": "This stage is a step forward in my technical profile: a chance to look beyond interface development, use my experience in different professional settings and learn more about different parts of building digital products."
+		},
+		"websiteness": {
+			"role": "WordPress Developer",
+			"summary": "Development, maintenance and support of WordPress sites for clients in the United States.",
+			"p1": "I was part of a multicultural team in charge of building, maintaining and supporting websites for clients in the United States.",
+			"p2": "My work included building sites and interfaces from scratch, implementing designs from the team and making changes to existing projects. I worked mostly with WordPress, using page builders and custom themes, and I also built specific solutions when the requirements needed it.",
+			"p3": "I was also in charge of fixing visual and functional issues, improving site performance with tools like PageSpeed Insights and handling security incidents, including finding and cleaning malware.",
+			"p4": "This experience made me better at working on many kinds of projects, adapting to different structures and solving problems efficiently, while keeping the sites looking good and working well."
+		},
+		"eos": {
+			"role": "Frontend Developer",
+			"summary": "Vue 3 interfaces for web apps in the cryptocurrency industry.",
+			"p1": "I was part of the frontend team at EOS Technology, helping build interfaces for web applications in the cryptocurrency industry.",
+			"p2": "I worked mainly with Vue 3 and JavaScript, using component libraries like Bootstrap, Vuetify and Prime to build responsive and consistent interfaces. Some of the things I built were dashboards and different app views, including forms and authentication features.",
+			"p3": "My work focused on building interfaces from the project requirements, trying to keep a clear structure, use semantic HTML and follow good frontend practices.",
+			"p4": "I was also part of the team's shared workflow with Git and GitHub, following a process based on Git Flow."
+		}
 	}
 }
