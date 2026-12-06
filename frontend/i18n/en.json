@@ -35,5 +35,19 @@
 		"lead": "I connect design and development to build web experiences that work well, feel easy to use and look good.",
 		"ctaProjects": "See my projects",
 		"ctaTalk": "Let's talk"
+	},
+	"common": {
+		"close": "Close"
+	},
+	"about": {
+		"title": "About me",
+		"summary": "I'm a web developer and I love connecting design and technology. Along the way, I've mixed hands-on experience with learning and experimenting, to explore new possibilities, solve problems and turn visual ideas into functional, well-built web experiences.",
+		"readMore": "Read more about me",
+		"photoAlt": "Juan Roa outdoors, wearing sunglasses",
+		"p1": "I got into web development out of curiosity, long before it became my job. Over time, that curiosity turned into a career where I've had the chance to work with designers, creative teams and developers from different parts of the world.",
+		"p2": "A big part of my path has been in frontend, an area I really enjoy because it lets me mix two sides that, for me, always go together: the visual one and the technical one.",
+		"p3": "I like to understand how things work, try different options and find solutions that make sense both for the people who use a product and for the people who have to maintain it and help it grow.",
+		"p4": "Over the years I've grown my knowledge through practice, research and teaching myself. I enjoy exploring new technologies and facing problems that push me out of my comfort zone, while always trying to stay practical about the tools and solutions I use.",
+		"p5": "I think this mix of curiosity, experience and a good visual eye is an important part of how I see web development."
 	}
 }

@@ -280,9 +280,9 @@
                      SOBRE MÍ
                 ========================== -->
                 <section id="sobre-mi">
-                    <h2>Sobre mí</h2>
+                    <h2 data-i18n="about.title">Sobre mí</h2>
 
-                    <p class="summary">
+                    <p class="summary" data-i18n="about.summary">
                         Soy desarrollador web, me apasiona conectar diseño y tecnología. A lo largo de mi
                         recorrido, he combinado la experiencia práctica con el aprendizaje y la experimentación
                         para explorar nuevas posibilidades, resolver problemas y transformar conceptos visuales en
@@ -290,7 +290,7 @@
                     </p>
 
                     <button type="button" class="read-more-btn" data-modal-open="about-dialog"
-                        aria-haspopup="dialog">Leer más sobre mí</button>
+                        aria-haspopup="dialog" data-i18n="about.readMore">Leer más sobre mí</button>
                 </section>
 
                 <!-- =========================
@@ -873,50 +873,50 @@
             <img src="/img/outdoor-portrait-900.webp"
                 srcset="/img/outdoor-portrait-600.webp 600w, /img/outdoor-portrait-900.webp 900w, /img/outdoor-portrait-1122.webp 1122w"
                 sizes="(max-aspect-ratio: 1/1) 100vw, min(50vw, 80vh)"
-                alt="Juan Roa al aire libre, con gafas de sol" width="1122" height="1402"
+                alt="Juan Roa al aire libre, con gafas de sol" data-i18n-attr="alt:about.photoAlt" width="1122" height="1402"
                 decoding="async" fetchpriority="low">
         </div>
 
         <div class="about-popup__content">
             <div class="about-popup__text">
-                <h2 id="about-popup-title">Sobre mí</h2>
+                <h2 id="about-popup-title" data-i18n="about.title">Sobre mí</h2>
 
-                <p class="lead">
+                <p class="lead" data-i18n="about.summary">
                     Soy desarrollador web, me apasiona conectar diseño y tecnología. A lo largo de mi recorrido, he
                     combinado la experiencia práctica con el aprendizaje y la experimentación para explorar nuevas
                     posibilidades, resolver problemas y transformar conceptos visuales en experiencias web funcionales
                     y bien construidas.
                 </p>
-                <p>
+                <p data-i18n="about.p1">
                     Mi acercamiento al desarrollo web comenzó por curiosidad, mucho antes de convertirlo en mi
                     profesión. Con el tiempo, esa curiosidad se transformó en una carrera en la que he tenido la
                     oportunidad de trabajar junto a diseñadores, equipos creativos y desarrolladores de diferentes
                     partes del mundo.
                 </p>
-                <p>
+                <p data-i18n="about.p2">
                     Gran parte de mi trayectoria ha estado relacionada con el frontend, un área que disfruto
                     especialmente porque me permite combinar dos perspectivas que considero inseparables: la visual y
                     la técnica.
                 </p>
-                <p>
+                <p data-i18n="about.p3">
                     Me gusta entender cómo funcionan las cosas, experimentar con distintas posibilidades y encontrar
                     soluciones que tengan sentido tanto para quienes utilizan un producto como para quienes deben
                     mantenerlo y hacerlo evolucionar.
                 </p>
-                <p>
+                <p data-i18n="about.p4">
                     A lo largo de los años he ampliado mis conocimientos mediante la práctica, la investigación y el
                     aprendizaje autodidacta. Disfruto explorar tecnologías nuevas y enfrentarme a problemas que me
                     obligan a salir de mi zona de confort, procurando siempre mantener un criterio práctico sobre las
                     herramientas y soluciones que utilizo.
                 </p>
-                <p>
+                <p data-i18n="about.p5">
                     Creo que esa combinación de curiosidad, experiencia y sensibilidad visual es una parte importante
                     de mi manera de entender el desarrollo web.
                 </p>
             </div>
         </div>
 
-        <button type="button" class="close-btn dialog-close" aria-label="Cerrar">
+        <button type="button" class="close-btn dialog-close" aria-label="Cerrar" data-i18n-attr="aria-label:common.close">
             <i class="icon-xmark" aria-hidden="true"></i>
         </button>
     </dialog>
@@ -929,7 +929,7 @@
     <dialog id="exp-drawer" class="exp-drawer" aria-labelledby="exp-drawer-title">
         <!-- bottom sheet (narrow screens): drag down to close (js/ui/sheet-drag.js) -->
         <span class="sheet-handle" aria-hidden="true"></span>
-        <button type="button" class="close-btn dialog-close exp-drawer__close" aria-label="Cerrar">
+        <button type="button" class="close-btn dialog-close exp-drawer__close" aria-label="Cerrar" data-i18n-attr="aria-label:common.close">
             <i class="icon-xmark" aria-hidden="true"></i>
         </button>
 
@@ -961,7 +961,7 @@
     <dialog id="info-drawer" class="info-drawer" aria-labelledby="info-drawer-title">
         <!-- bottom sheet (narrow screens): drag down to close (js/ui/sheet-drag.js) -->
         <span class="sheet-handle" aria-hidden="true"></span>
-        <button type="button" class="close-btn dialog-close info-drawer__close" aria-label="Cerrar">
+        <button type="button" class="close-btn dialog-close info-drawer__close" aria-label="Cerrar" data-i18n-attr="aria-label:common.close">
             <i class="icon-xmark" aria-hidden="true"></i>
         </button>
 
@@ -1078,7 +1078,7 @@
     <dialog id="modal" class="cv-popup" aria-labelledby="modal-title">
         <!-- bottom sheet (narrow screens): drag down to close (js/ui/sheet-drag.js) -->
         <span class="sheet-handle" aria-hidden="true"></span>
-        <button type="button" class="close-btn dialog-close cv-popup__close" aria-label="Cerrar">
+        <button type="button" class="close-btn dialog-close cv-popup__close" aria-label="Cerrar" data-i18n-attr="aria-label:common.close">
             <i class="icon-xmark" aria-hidden="true"></i>
         </button>
 
