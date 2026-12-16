@@ -36,7 +36,12 @@ toggle.addEventListener("change", () => {
   }
   if (!document.startViewTransition || reduceMotion.matches) {
     applyTheme();
-  } else {
-    document.startViewTransition(applyTheme);
+    return;
+  }
+  // type "theme": the circular reveal only (the language switch has its own)
+  try {
+    document.startViewTransition({ update: applyTheme, types: ["theme"] });
+  } catch {
+    document.startViewTransition(applyTheme); // older engines: no types, default crossfade
   }
 });

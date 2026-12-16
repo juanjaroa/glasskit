@@ -59,14 +59,20 @@ function route(request, env, ctx) {
 // the language switch (cookie "lang", set by js/ui/lang-switch.js) always wins;
 // without one, Accept-Language decides. Crawlers send none: they get Spanish.
 async function serveHome(request, url, env) {
+	// Prefetch/prerender (Sec-Purpose): only the language switch on /en/ asks for "/",
+	// to go to Spanish. Its cookie is saved on click, after the prerender, so neither
+	// the cookie nor the browser language must turn it into a redirect back to /en/.
+	const isPrefetch = (request.headers.get('Sec-Purpose') ?? '').includes('prefetch');
 	const choice = getCookie(request, 'lang');
-	const wantsEnglish = choice === 'en' || (choice !== 'es' && prefersEnglish(request.headers.get('Accept-Language')));
+	const wantsEnglish =
+		!isPrefetch && (choice === 'en' || (choice !== 'es' && prefersEnglish(request.headers.get('Accept-Language'))));
+	const vary = 'Accept-Language, Cookie, Sec-Purpose';
 	if (wantsEnglish) {
-		return new Response(null, { status: 302, headers: { Location: `/en/${url.search}`, Vary: 'Accept-Language, Cookie' } });
+		return new Response(null, { status: 302, headers: { Location: `/en/${url.search}`, Vary: vary } });
 	}
 	const page = await serveAsset(request, url, env);
 	const response = new Response(page.body, page);
-	response.headers.append('Vary', 'Accept-Language, Cookie');
+	response.headers.append('Vary', vary);
 	return response;
 }
 

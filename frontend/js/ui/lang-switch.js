@@ -8,6 +8,11 @@
 // swap and navigates when it ends. Modified clicks (new tab, etc.) are left to
 // the browser and save nothing.
 //
+// The other page is usually ready before the click: it's prerendered on hover
+// (speculation rules in index.html), and the navigation ends with a short
+// crossfade (@view-transition in styles.css). The new page arrives with the
+// labels in the same place the swap leaves them, so the header doesn't jump.
+//
 // The current label comes first through CSS "order" (DOM order is fixed, so
 // focus is never lost). The swap is animated with FLIP (measure → change →
 // animate from the old position) using the Web Animations API instead of a

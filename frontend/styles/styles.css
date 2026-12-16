@@ -767,3 +767,22 @@ main .content-wrapper::-webkit-scrollbar-thumb {
 main .content-wrapper:hover::-webkit-scrollbar-thumb {
   opacity: 1;
 }
+/* =========================
+   LANGUAGE SWITCH: cross-document transition between / and /en/
+   Short crossfade of the whole page (both pages opt in with this rule; 404.html
+   doesn't). The "lang" type keeps it apart from the theme reveal
+   (theme-transition.css, type "theme"). Unsupported browsers just navigate.
+   ========================= */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+    types: lang;
+  }
+}
+
+:root:active-view-transition-type(lang) {
+  &::view-transition-old(root),
+  &::view-transition-new(root) {
+    animation-duration: 0.25s;
+  }
+}
