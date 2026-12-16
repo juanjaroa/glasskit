@@ -689,13 +689,10 @@
       display: none;
     }
     &::before {
-      content: "";
-      width: 0.4em;
-      height: 0.4em;
-      margin-right: 0.7em;
-      border-right: 1.5px solid currentColor;
-      border-bottom: 1.5px solid currentColor;
-      transform: rotate(-45deg);
+      content: var(--icon-chevron-right) / "";
+      margin-right: 0.6em;
+      font: 400 0.9em/1 "Iconly";
+      letter-spacing: 0;
       transition: transform 0.2s ease;
     }
     &:hover {
@@ -710,7 +707,7 @@
   &[open] > summary {
     border-bottom: 1px solid var(--line-color);
     &::before {
-      transform: rotate(45deg);
+      transform: rotate(90deg);
     }
   }
 }

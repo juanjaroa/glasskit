@@ -412,7 +412,7 @@
             <!-- ---------- Iconografía ---------- -->
             <section class="kit-section" id="kit-sec-icons">
                 <h3>Iconografía</h3>
-                <p class="kit-desc">Fuente de iconos Iconly (<code>&lt;i class="icon-…"&gt;</code>) para los iconos de interfaz, y máscaras SVG en línea que heredan <code>currentColor</code> para los de componentes.</p>
+                <p class="kit-desc">Fuente de iconos Iconly (<code>&lt;i class="icon-…"&gt;</code>) para todos los iconos. Los que dibuja el CSS toman su código de las variables <code>--icon-*</code> (<code>icons.css</code>).</p>
 
                 <div class="kit-grid kit-grid--sm">
                     <div class="kit-tile"><i class="icon-bars" aria-hidden="true"></i><span class="kit-token">icon-bars</span><span class="kit-live">menú móvil</span></div>
@@ -422,17 +422,29 @@
                     <div class="kit-tile"><i class="icon-github" aria-hidden="true"></i><span class="kit-token">icon-github</span><span class="kit-live">red social, repos</span></div>
                     <div class="kit-tile"><i class="icon-envelop" aria-hidden="true"></i><span class="kit-token">icon-envelop</span><span class="kit-live">correo</span></div>
                     <div class="kit-tile"><i class="icon-file-word" aria-hidden="true"></i><span class="kit-token">icon-file-word</span><span class="kit-live">currículum</span></div>
+                    <div class="kit-tile"><i class="icon-arrow-right" aria-hidden="true"></i><span class="kit-token">icon-arrow-right</span><span class="kit-live">hero, «Ver detalles»</span></div>
+                    <div class="kit-tile"><i class="icon-chevron-right" aria-hidden="true"></i><span class="kit-token">icon-chevron-right</span><span class="kit-live">«Leer más», siguiente</span></div>
+                    <div class="kit-tile"><i class="icon-chevron-left" aria-hidden="true"></i><span class="kit-token">icon-chevron-left</span><span class="kit-live">anterior</span></div>
+                    <div class="kit-tile"><i class="icon-chevron-down" aria-hidden="true"></i><span class="kit-token">icon-chevron-down</span><span class="kit-live">sin uso aún</span></div>
+                    <div class="kit-tile"><i class="icon-location-dot" aria-hidden="true"></i><span class="kit-token">icon-location-dot</span><span class="kit-live">ubicación</span></div>
+                    <div class="kit-tile"><i class="icon-lock" aria-hidden="true"></i><span class="kit-token">icon-lock</span><span class="kit-live">slots bloqueados</span></div>
+                    <div class="kit-tile"><i class="icon-check" aria-hidden="true"></i><span class="kit-token">icon-check</span><span class="kit-live">envío correcto</span></div>
+                    <div class="kit-tile"><i class="icon-exclamation" aria-hidden="true"></i><span class="kit-token">icon-exclamation</span><span class="kit-live">error</span></div>
+                    <div class="kit-tile"><i class="icon-info" aria-hidden="true"></i><span class="kit-token">icon-info</span><span class="kit-live">aviso</span></div>
+                    <div class="kit-tile"><i class="icon-plus" aria-hidden="true"></i><span class="kit-token">icon-plus</span><span class="kit-live">sin uso aún</span></div>
+                    <div class="kit-tile"><i class="icon-minus" aria-hidden="true"></i><span class="kit-token">icon-minus</span><span class="kit-live">acordeón</span></div>
                 </div>
 
                 <table class="kit-spec">
-                    <caption>Iconos por máscara o SVG en línea</caption>
+                    <caption>Iconos dibujados por CSS</caption>
                     <thead><tr><th>Icono</th><th>Dónde</th></tr></thead>
                     <tbody>
-                        <tr><th>Flecha →</th><td><code>.exp-more::after</code>, <code>.hero__cta::after</code> (máscara, se desplaza al hover).</td></tr>
-                        <tr><th>Chevron del enlace</th><td><code>.read-more-btn::after</code> (bordes CSS).</td></tr>
-                        <tr><th>Pin de ubicación</th><td><code>.timeline__location::before</code> (máscara).</td></tr>
-                        <tr><th>Candado</th><td><code>&lt;svg class="project__lock"&gt;</code> en los slots bloqueados.</td></tr>
-                        <tr><th>Error de validación</th><td>SVG en <code>--form-error-icon</code> (<code>form.css</code>), dentro del campo.</td></tr>
+                        <tr><th>Flecha →</th><td><code>.exp-more::after</code>, <code>.hero__cta::after</code> (se desplaza al hover).</td></tr>
+                        <tr><th>Chevron del enlace</th><td><code>.read-more-btn::after</code>.</td></tr>
+                        <tr><th>Pin de ubicación</th><td><code>.timeline__location::before</code>.</td></tr>
+                        <tr><th>Más / menos</th><td><code>.details-group summary</code>: dos <code>icon-minus</code>, uno girado 90° que se tumba al abrir.</td></tr>
+                        <tr><th>Estado del formulario</th><td><code>.form-status::before</code>: check, exclamación o info sobre un círculo.</td></tr>
+                        <tr><th>Error de validación</th><td>Única excepción: SVG en <code>--form-error-icon</code> (<code>form.css</code>), porque un campo no admite <code>::before</code>.</td></tr>
                     </tbody>
                 </table>
                 <table class="kit-spec">
@@ -1099,7 +1111,7 @@ toggle.addEventListener("change", () => {
                             <div class="projects-wrap">
                                 <ul class="projects">
                                     <li class="project" data-status="en-desarrollo">
-                                        <p class="project__state"><svg class="project__lock" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>En desarrollo</span></p>
+                                        <p class="project__state"><i class="icon-lock project__lock" aria-hidden="true"></i><span>En desarrollo</span></p>
                                         <h3>Personal To-do</h3>
                                         <p class="project__desc">Los detalles de este proyecto se publicarán cuando esté disponible.</p>
                                     </li>
@@ -1395,9 +1407,9 @@ toggle.addEventListener("change", () => {
                                 <p>También me encargaba de corregir problemas visuales y funcionales.</p>
                             </div>
                             <nav class="exp-drawer__nav" aria-label="Ejemplo de navegación entre experiencias">
-                                <button type="button" class="exp-drawer__step" data-step="-1" disabled><span aria-hidden="true">‹</span> Anterior</button>
+                                <button type="button" class="exp-drawer__step" data-step="-1" disabled><i class="icon-chevron-left" aria-hidden="true"></i> Anterior</button>
                                 <span class="exp-drawer__count" aria-live="polite">1 / 6</span>
-                                <button type="button" class="exp-drawer__step" data-step="1">Siguiente <span aria-hidden="true">›</span></button>
+                                <button type="button" class="exp-drawer__step" data-step="1">Siguiente <i class="icon-chevron-right" aria-hidden="true"></i></button>
                             </nav>
                         </div>
                     </div>

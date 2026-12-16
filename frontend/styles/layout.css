@@ -556,12 +556,8 @@
     }
     /* arrow → (secondary only) */
     &:not(.hero__cta--primary)::after {
-      content: "";
-      width: 0.9em;
-      height: 0.9em;
-      background: currentColor;
-      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8h10M9 4l4 4-4 4'/%3E%3C/svg%3E")
-        center / contain no-repeat;
+      content: var(--icon-arrow-right) / "";
+      font: 400 0.9em/1 "Iconly";
       @media (prefers-reduced-motion: no-preference) {
         transition: transform 0.2s ease;
       }
@@ -608,9 +604,7 @@
 
   /* ---------- Read more (text-link trigger that opens a popup) ---------- */
   .read-more-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5em;
+    display: inline-block;
     padding: 0.25rem 0;
     font-size: var(--fs-8);
     font-weight: 500;
@@ -619,12 +613,11 @@
     text-decoration-color: var(--line-color);
     text-underline-offset: 0.25em;
     &::after {
-      content: "";
-      width: 0.4em;
-      height: 0.4em;
-      border-right: 1.5px solid currentColor;
-      border-bottom: 1.5px solid currentColor;
-      transform: rotate(-45deg);
+      content: var(--icon-chevron-right) / "";
+      /* inline-block: keeps the link underline off the icon */
+      display: inline-block;
+      margin-inline-start: 0.4em;
+      font: 400 0.75em/1 "Iconly";
       @media (prefers-reduced-motion: no-preference) {
         transition: transform 0.2s ease;
       }
@@ -632,7 +625,7 @@
     &:hover {
       text-decoration-color: currentColor;
       &::after {
-        transform: translateX(0.15em) rotate(-45deg);
+        transform: translateX(0.2em);
       }
     }
     &:focus-visible {
@@ -668,12 +661,8 @@
     }
     /* arrow → */
     &::after {
-      content: "";
-      width: 0.9em;
-      height: 0.9em;
-      background: currentColor;
-      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8h10M9 4l4 4-4 4'/%3E%3C/svg%3E")
-        center / contain no-repeat;
+      content: var(--icon-arrow-right) / "";
+      font: 400 0.9em/1 "Iconly";
       @media (prefers-reduced-motion: no-preference) {
         transition: transform 0.2s ease;
       }
@@ -837,12 +826,9 @@
     gap: 0.35em;
     flex-basis: 100%;
     &::before {
-      content: "";
+      content: var(--icon-location-dot) / "";
       flex: none;
-      width: 1em;
-      height: 1em;
-      background: currentColor;
-      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z'/%3E%3Ccircle cx='12' cy='9.5' r='2.5'/%3E%3C/svg%3E") center / contain no-repeat;
+      font: 400 1em/1 "Iconly";
     }
   }
 
@@ -1269,14 +1255,8 @@
   }
 
   .project__lock {
-    width: 0.95em;
-    height: 0.95em;
     flex-shrink: 0;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+    font-size: 0.95em;
   }
 
   /* Always exactly 2 lines (reserved + clamped): with the bottom alignment,

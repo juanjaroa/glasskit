@@ -7,12 +7,12 @@ form {
   /* caps the line length on very wide screens; centered in its section */
   max-width: 42rem;
   margin: 1rem auto 0;
-  /* error mark shown inside invalid fields; fill matches --form-error (theme.css, one per theme) */
-  --form-error-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='8' fill='rgb(200,45,45)'/%3E%3Cpath d='M8 4v5' stroke='%23fff' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='8' cy='11.75' r='1' fill='%23fff'/%3E%3C/svg%3E");
+  /* error mark shown inside invalid fields (an SVG: inputs have no ::before; the "!" is Iconly's); fill matches --form-error (theme.css, one per theme) */
+  --form-error-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='8' fill='rgb(200,45,45)'/%3E%3Cpath fill='%23fff' transform='matrix(.0115 0 0 -.0115 2.11 12.42)' d='M512 102c35 0 64-28 64-64s-29-64-64-64-64 29-64 64 29 64 64 64zm0 692c42 0 77-35 77-77v-3l-26-486c-1-28-24-49-51-49s-50 21-51 49l-26 486v3c0 42 34 77 77 77z'/%3E%3C/svg%3E");
 }
 
 .dark form {
-  --form-error-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='8' fill='rgb(255,91,91)'/%3E%3Cpath d='M8 4v5' stroke='%23fff' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='8' cy='11.75' r='1' fill='%23fff'/%3E%3C/svg%3E");
+  --form-error-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='8' fill='rgb(255,91,91)'/%3E%3Cpath fill='%23fff' transform='matrix(.0115 0 0 -.0115 2.11 12.42)' d='M512 102c35 0 64-28 64-64s-29-64-64-64-64 29-64 64 29 64 64 64zm0 692c42 0 77-35 77-77v-3l-26-486c-1-28-24-49-51-49s-50 21-51 49l-26 486v3c0 42 34 77 77 77z'/%3E%3C/svg%3E");
 }
 
 /* name + email share a line while each can keep ~14rem; otherwise they stack.
@@ -366,9 +366,7 @@ small.field-error {
       height: 1.35em;
       margin-top: 0.05em;
       border-radius: 50%;
-      font-family: var(--font-mono);
-      font-size: 0.85em;
-      font-weight: 700;
+      font: 400 0.85em/1 "Iconly";
       color: #fff;
       background: var(--status-color);
     }
@@ -376,17 +374,17 @@ small.field-error {
   &[data-state="success"] {
     --status-color: var(--form-success);
     &::before {
-      content: "✓" / "";
+      content: var(--icon-check) / "";
     }
   }
   &[data-state="error"] {
     --status-color: var(--form-error);
     &::before {
-      content: "!" / "";
+      content: var(--icon-exclamation) / "";
     }
   }
   &[data-state="info"]::before {
-    content: "i" / "";
+    content: var(--icon-info) / "";
   }
 }
 
