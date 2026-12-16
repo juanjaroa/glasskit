@@ -74,11 +74,7 @@
 }
 
 body {
-  background-color: rgb(34, 34, 34);
-  background-image: url("../img/bg.webp");
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-attachment: fixed;
+  background-color: var(--page-color);
   height: 100dvh;
   margin: 0;
   display: flex;
@@ -86,15 +82,25 @@ body {
   justify-content: center;
   position: relative;
   overflow: hidden;
-  background-blend-mode: screen;
   font-family: var(--font-body);
+  /* page background (--page-bg, theme.css): a fixed layer of its own, so it isn't
+     repainted on scroll; lvh = no resize when the mobile address bar hides */
   &::before {
     content: "";
-    position: absolute;
-    inset: 0;
-    background: var(--overlay-color);
+    position: fixed;
+    inset: 0 0 auto;
+    height: 100vh;
+    height: 100lvh;
+    background-image: var(--page-bg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: left bottom;
     z-index: 0;
     pointer-events: none;
+    /* stacked layout */
+    @media (max-width: 900px) {
+      background-position: center;
+    }
   }
   @media (max-width: 900px) {
     height: initial;
@@ -766,4 +772,23 @@ main .content-wrapper::-webkit-scrollbar-thumb {
 /* 👇 aparece cuando haces hover en TODO el contenedor */
 main .content-wrapper:hover::-webkit-scrollbar-thumb {
   opacity: 1;
+}
+/* =========================
+   LANGUAGE SWITCH: cross-document transition between / and /en/
+   Short crossfade of the whole page (both pages opt in with this rule; 404.html
+   doesn't). The "lang" type keeps it apart from the theme reveal
+   (theme-transition.css, type "theme"). Unsupported browsers just navigate.
+   ========================= */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+    types: lang;
+  }
+}
+
+:root:active-view-transition-type(lang) {
+  &::view-transition-old(root),
+  &::view-transition-new(root) {
+    animation-duration: 0.25s;
+  }
 }

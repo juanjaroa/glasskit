@@ -615,21 +615,19 @@ legend {
     &::-webkit-details-marker {
       display: none;
     }
-    /* plus / minus marker */
+    /* plus / minus marker: two minus icons, the second one turned upright */
     &::before,
     &::after {
-      content: "";
+      content: var(--icon-minus) / "";
       position: absolute;
-      top: 50%;
+      top: calc(50% - 0.5em);
       right: 0.25rem;
-      width: 0.75rem;
-      height: 1.5px;
-      border-radius: 2px;
-      background: var(--text-muted);
+      font: 400 1rem/1 "Iconly";
+      color: var(--text-muted);
       @media (prefers-reduced-motion: no-preference) {
         transition:
           transform 0.25s ease-in-out,
-          background-color 0.2s ease;
+          color 0.2s ease;
       }
     }
     &::after {
@@ -637,7 +635,7 @@ legend {
     }
     &:hover::before,
     &:hover::after {
-      background: var(--accent-color);
+      color: var(--accent-color);
     }
     &:focus-visible {
       outline: 2px solid var(--focus-ring);
@@ -649,7 +647,7 @@ legend {
   .details-group details[open] summary {
     &::before,
     &::after {
-      background: var(--accent-color);
+      color: var(--accent-color);
     }
     &::after {
       transform: rotate(0deg);

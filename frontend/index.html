@@ -80,8 +80,15 @@
     <link rel="preload" href="/fonts/JetBrainsMono-Latin.woff2" as="font" type="font/woff2" crossorigin>
 
     <!-- ICONS: rules self-hosted in styles/icons.css, font served by Iconly -->
-    <link rel="preload" href="https://dev.iconly.io/public/r9DjpOCUlamk/iconly.woff2?1778791053496" as="font"
+    <link rel="preload" href="https://dev.iconly.io/public/r9DjpOCUlamk/iconly.woff2?1797445027428" as="font"
         type="font/woff2" crossorigin>
+
+    <!-- Language switch: prerender the other language when the pointer rests on it
+         (or on touch), so the switch is near-instant. Chromium only; ignored elsewhere.
+         The Worker never redirects these prerenders of "/" (worker/src/index.js). -->
+    <script type="speculationrules">
+        { "prerender": [{ "where": { "selector_matches": ".lang-switch" }, "eagerness": "moderate" }] }
+    </script>
 
     <!-- BASE CSS -->
     <link rel="stylesheet" href="/styles/reset.css">
@@ -743,32 +750,32 @@
                     <div class="projects-wrap">
                         <ul class="projects">
                             <li class="project" data-status="en-desarrollo">
-                                <p class="project__state"><svg class="project__lock" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-i18n="projects.inProgress">En desarrollo</span></p>
+                                <p class="project__state"><i class="icon-lock project__lock" aria-hidden="true"></i><span data-i18n="projects.inProgress">En desarrollo</span></p>
                                 <h3>Personal To-do</h3>
                                 <p class="project__desc" data-i18n="projects.comingSoon">Los detalles de este proyecto se publicarán cuando esté disponible.</p>
                             </li>
                             <li class="project" data-status="en-desarrollo">
-                                <p class="project__state"><svg class="project__lock" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-i18n="projects.inProgress">En desarrollo</span></p>
+                                <p class="project__state"><i class="icon-lock project__lock" aria-hidden="true"></i><span data-i18n="projects.inProgress">En desarrollo</span></p>
                                 <h3>Inventory Manager</h3>
                                 <p class="project__desc" data-i18n="projects.comingSoon">Los detalles de este proyecto se publicarán cuando esté disponible.</p>
                             </li>
                             <li class="project" data-status="en-desarrollo">
-                                <p class="project__state"><svg class="project__lock" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-i18n="projects.inProgress">En desarrollo</span></p>
+                                <p class="project__state"><i class="icon-lock project__lock" aria-hidden="true"></i><span data-i18n="projects.inProgress">En desarrollo</span></p>
                                 <h3>Appointment Scheduler</h3>
                                 <p class="project__desc" data-i18n="projects.comingSoon">Los detalles de este proyecto se publicarán cuando esté disponible.</p>
                             </li>
                             <li class="project" data-status="en-desarrollo">
-                                <p class="project__state"><svg class="project__lock" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-i18n="projects.inProgress">En desarrollo</span></p>
+                                <p class="project__state"><i class="icon-lock project__lock" aria-hidden="true"></i><span data-i18n="projects.inProgress">En desarrollo</span></p>
                                 <h3>Store</h3>
                                 <p class="project__desc" data-i18n="projects.comingSoon">Los detalles de este proyecto se publicarán cuando esté disponible.</p>
                             </li>
                             <li class="project" data-status="en-desarrollo">
-                                <p class="project__state"><svg class="project__lock" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-i18n="projects.inProgress">En desarrollo</span></p>
+                                <p class="project__state"><i class="icon-lock project__lock" aria-hidden="true"></i><span data-i18n="projects.inProgress">En desarrollo</span></p>
                                 <h3>Deployment Engine</h3>
                                 <p class="project__desc" data-i18n="projects.comingSoon">Los detalles de este proyecto se publicarán cuando esté disponible.</p>
                             </li>
                             <li class="project" data-status="en-desarrollo">
-                                <p class="project__state"><svg class="project__lock" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-i18n="projects.inProgress">En desarrollo</span></p>
+                                <p class="project__state"><i class="icon-lock project__lock" aria-hidden="true"></i><span data-i18n="projects.inProgress">En desarrollo</span></p>
                                 <h3>Zero-Friction Publishing Platform</h3>
                                 <p class="project__desc" data-i18n="projects.comingSoon">Los detalles de este proyecto se publicarán cuando esté disponible.</p>
                             </li>
@@ -945,11 +952,11 @@
 
         <nav class="exp-drawer__nav" aria-label="Navegar entre experiencias" data-i18n-attr="aria-label:experience.drawerNav">
             <button type="button" class="exp-drawer__step" data-step="-1">
-                <span aria-hidden="true">‹</span> <span data-i18n="experience.prev">Anterior</span>
+                <i class="icon-chevron-left" aria-hidden="true"></i> <span data-i18n="experience.prev">Anterior</span>
             </button>
             <span class="exp-drawer__count" aria-live="polite"></span>
             <button type="button" class="exp-drawer__step" data-step="1">
-                <span data-i18n="experience.next">Siguiente</span> <span aria-hidden="true">›</span>
+                <span data-i18n="experience.next">Siguiente</span> <i class="icon-chevron-right" aria-hidden="true"></i>
             </button>
         </nav>
     </dialog>

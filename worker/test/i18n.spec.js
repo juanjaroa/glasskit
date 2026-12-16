@@ -129,6 +129,13 @@ describe('home language', () => {
 		expect(enChoice.status).toBe(302);
 	});
 
+	it('a prerender of / (language switch on /en/) is never redirected', async () => {
+		const res = await get('/', { 'Sec-Purpose': 'prefetch;prerender', 'Accept-Language': 'en-US', Cookie: 'lang=en' });
+		expect(res.status).toBe(200);
+		expect(await res.text()).toContain('<html lang="es">');
+		expect(res.headers.get('Vary')).toContain('Sec-Purpose');
+	});
+
 	it('/en/ never redirects back (no loop)', async () => {
 		const res = await get('/en/', { 'Accept-Language': 'es', Cookie: 'lang=es' });
 		expect(res.status).toBe(200);
