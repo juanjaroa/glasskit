@@ -32,6 +32,12 @@
 /img/*
   Cache-Control: public, max-age=2592000
 
+# Page background: the theme colors live in these files, so edits must arrive
+# as soon as the stylesheets do ("!" drops the /img/* rule above)
+/img/bg-*
+  ! Cache-Control
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
 /styles/*
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
 

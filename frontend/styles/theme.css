@@ -3,6 +3,11 @@
   --surface-color: rgba(0, 0, 0, 0.08);
   --surface-light-color:rgba(255, 255, 255, 0.2);
   --overlay-color: rgba(255, 255, 255, 0.5);
+  /* Page background: wave and shadow colors are edited inside each SVG. The other
+     theme's image sits hidden underneath, already loaded for the theme switch.
+     --page-color shows until the image loads (the SVG's --wave-1). */
+  --page-bg: url("/img/bg-light.svg"), url("/img/bg-dark.svg");
+  --page-color: #a5a5a5;
   color: var(--accent-color);
   --form-accent: rgb(51,122,183);
   /* keyboard focus outlines (≥3:1 against the theme background) */
@@ -47,6 +52,8 @@
   --surface-color: rgba(255, 255, 255, 0.08);
   --surface-light-color: var(--surface-color);
   --overlay-color: rgba(0, 0, 0, 0.2);
+  --page-bg: url("/img/bg-dark.svg"), url("/img/bg-light.svg");
+  --page-color: #3c3c3c;
   color: var(--accent-color);
   /* deep green, the dark theme's own accent (was rgb(30, 75, 55): a touch
      lighter and more saturated so it reads less muddy on the glass) */

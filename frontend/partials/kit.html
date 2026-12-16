@@ -372,7 +372,7 @@
                     <tbody>
                         <tr><th>Contorno</th><td><code>outline: 3px solid rgba(255,255,255,.033)</code> con <code>outline-offset: -1.5px</code> (2.5px / .02 en oscuro)</td></tr>
                         <tr><th>Sombra</th><td><code>box-shadow: 0 0 1rem var(--surface-color)</code></td></tr>
-                        <tr><th>Fondo de página</th><td><code>bg.webp</code> sobre <code>rgb(34,34,34)</code> con <code>background-blend-mode: screen</code> en ambos temas; el velo <code>--overlay-color</code> lo aclara (claro) u oscurece (oscuro)</td></tr>
+                        <tr><th>Fondo de página</th><td><code>--page-bg</code>: <code>bg-light.svg</code> o <code>bg-dark.svg</code>, mismas formas; los colores de las ondas y la sombra se editan dentro de cada SVG. Capa fija en <code>body::before</code></td></tr>
                         <tr><th>Brillos</th><td>Dos radiales de 300px con <code>blur(40px)</code> y <code>opacity .2</code> (.5 en <code>.glass-intense</code>)</td></tr>
                     </tbody>
                 </table>

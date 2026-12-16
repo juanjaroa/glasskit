@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1130" viewBox="0 0 2000 1130">
+  <!-- Page background, dark theme. Edit the colors here; same shapes as bg-light.svg -->
+  <style>
+    :root {
+      --wave-1: #3c3c3c;
+      --wave-2: #484848;
+      --wave-3: #5d5d5d;
+      --wave-4: #747474;
+      --shadow: #1b1b1b;
+    }
+    feFlood { flood-color: var(--shadow); flood-opacity: .32; }
+  </style>
+  <!-- Shadow: offset + blur, plus a faint noise, only inside it, that hides the bands between grays.
+       The shapes run past the canvas so the shadow keeps its width at the edges. -->
+  <filter id="s" x="-150" y="-150" width="2300" height="1430" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+    <feOffset in="SourceAlpha" dx="-9" dy="10"/>
+    <feGaussianBlur stdDeviation="26" result="b"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".8"/>
+    <feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0" result="n"/>
+    <feComposite in="b" in2="n" operator="arithmetic" k1=".8" k2=".6" result="a"/>
+    <feFlood/>
+    <feComposite in2="a" operator="in"/>
+    <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <path style="fill:var(--wave-1)" d="M0 0h2000v1130H0z"/>
+  <path style="fill:var(--wave-2)" filter="url(#s)" d="M-22.9 -150L137.5 4.8C163.7 30 166.8 29.7 186.9 63.5C276.6 214.3 256.7 516.8 353 663.5C482.9 861.2 824 794.4 974.2 999.5C1005.9 1042.7 1018.6 1079.6 1033.1 1129.5L1076.7 1280H2150V-150z"/>
+  <path style="fill:var(--wave-3)" filter="url(#s)" d="M361.8 -150L424.4 0.5C477.1 127.4 525.2 328.3 624.5 418.4C643.4 435.6 661.9 446.7 684.5 458C841.5 536.4 1062.2 487.5 1217.5 575.4C1412.3 685.7 1384.1 919.1 1516.8 1051.3C1549.1 1083.5 1588.1 1106.2 1628.5 1126.1L1942.3 1280H2150V-150z"/>
+  <path style="fill:var(--wave-4)" filter="url(#s)" d="M608.7 -150L704 0.5C716.9 20.9 729.2 40.4 742.8 60.5C756.1 80 771.6 102 786 120.5C800.1 138.6 821.9 164.6 838 180.5C856 198.4 876.7 215.7 898.5 229C1089.5 345.1 1368.6 166.6 1579.5 279.5C1749.7 370.5 1773.6 578.9 1940.5 665.5C1962.3 676.8 1976.9 681.6 1999.5 689.9L2150 745.2V-150z"/>
+</svg>
