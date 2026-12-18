@@ -3,18 +3,27 @@ import { handleCV } from './handlers/cv';
 import { handleCVRefresh } from './handlers/cv-refresh';
 import { isEnglishPath, loadDictionary, translate, prefersEnglish, getCookie } from './i18n';
 
-// Same basic security headers as frontend/_headers (which only covers static assets)
-const SECURITY_HEADERS = {
+// Same security headers as the /* block of frontend/_headers (a test keeps them equal).
+// CSP: scripts only from this origin and Turnstile, plus the inline scripts
+// by hash (theme in index.html and 404.html, speculation rules in index.html: edit one
+// and its hash must change, a test says which). Inline styles stay allowed (the kit uses them).
+export const SECURITY_HEADERS = {
 	'X-Content-Type-Options': 'nosniff',
 	'Referrer-Policy': 'strict-origin-when-cross-origin',
 	'X-Frame-Options': 'SAMEORIGIN',
-	'Content-Security-Policy': "frame-ancestors 'self'",
+	'Content-Security-Policy': "default-src 'self'; script-src 'self' https://challenges.cloudflare.com 'sha256-VTpQK4ylVbRwAcWxN+5qqkWaDIcFrMaY9LgI82hZZj0=' 'sha256-cAtsQoVjdJdvh5KSZ2ckq9bIrBuHzPchaYMwM1KwfaM=' 'sha256-iRrXOswrWENn3bLwvnP52V0SURz/2635oCCM0ALnZnE='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' https://dev.iconly.io; connect-src 'self'; frame-src 'self' https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'",
 	'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+	'Cross-Origin-Opener-Policy': 'same-origin',
+	'Cross-Origin-Resource-Policy': 'same-origin',
 };
 
+// A value already set wins: static assets bring theirs from _headers, where a
+// file can have an exception (e.g. the social preview image, readable cross-origin).
 function withSecurityHeaders(response) {
 	const secured = new Response(response.body, response);
-	for (const [name, value] of Object.entries(SECURITY_HEADERS)) secured.headers.set(name, value);
+	for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
+		if (!secured.headers.has(name)) secured.headers.set(name, value);
+	}
 	return secured;
 }
 

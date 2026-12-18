@@ -1,0 +1,5 @@
+# Security contact for jroa.win (RFC 9116). Renew "Expires" before it passes.
+Contact: mailto:contact@jroa.win
+Expires: 2027-12-18T00:00:00.000Z
+Preferred-Languages: es, en
+Canonical: https://jroa.win/.well-known/security.txt

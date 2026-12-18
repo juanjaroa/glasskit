@@ -2,6 +2,9 @@
 // lists the eager ones as <link rel="modulepreload"> so they are all fetched in
 // parallel from the first byte instead of one by one. Order matters only where
 // noted. The contact form and the easter egg load on demand (end of file).
+// Non-blocking stylesheets (index.html): media="print" until now
+document.querySelectorAll("link[data-async]").forEach((link) => (link.media = "all"));
+
 import "./ui/theme-toggle.js"; // before kit/menu: syncs the switch state
 import "./ui/cursor-toggle.js";
 import "./ui/modal.js";

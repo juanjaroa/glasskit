@@ -2,7 +2,7 @@
 // directly with a fake env; outbound fetch (Turnstile siteverify, Brevo) is
 // mocked, so no real email is sent and no real secret is needed.
 import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest';
-import worker from '../src';
+import worker, { SECURITY_HEADERS } from '../src';
 import { handleContactForm } from '../src/handlers/contact';
 import { docUrl } from '../src/handlers/cv';
 
@@ -423,7 +423,9 @@ describe('cv', () => {
 		for (const res of responses) {
 			expect(res.headers.get('X-Content-Type-Options')).toBe('nosniff');
 			expect(res.headers.get('X-Frame-Options')).toBe('SAMEORIGIN');
-			expect(res.headers.get('Content-Security-Policy')).toBe("frame-ancestors 'self'");
+			expect(res.headers.get('Content-Security-Policy')).toBe(SECURITY_HEADERS['Content-Security-Policy']);
+			expect(res.headers.get('Cross-Origin-Opener-Policy')).toBe('same-origin');
+			expect(res.headers.get('Cross-Origin-Resource-Policy')).toBe('same-origin');
 			expect(res.headers.get('Referrer-Policy')).toBe('strict-origin-when-cross-origin');
 		}
 		// handler headers are kept
