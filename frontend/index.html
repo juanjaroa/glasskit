@@ -82,7 +82,7 @@
     <link rel="preload" href="/fonts/JetBrainsMono-Latin.woff2" as="font" type="font/woff2" crossorigin>
 
     <!-- ICONS: rules self-hosted in styles/icons.css, font served by Iconly -->
-    <link rel="preload" href="https://dev.iconly.io/public/r9DjpOCUlamk/iconly.woff2?1797445027428" as="font"
+    <link rel="preload" href="https://dev.iconly.io/public/r9DjpOCUlamk/iconly.woff2?1797623062674" as="font"
         type="font/woff2" crossorigin>
 
     <!-- Language switch: prerender the other language when the pointer rests on it
@@ -144,6 +144,7 @@
     <link rel="modulepreload" href="/js/ui/offscreen-pause.js">
     <link rel="modulepreload" href="/js/ui/copy-text.js">
     <link rel="modulepreload" href="/js/ui/mailto-new-tab.js">
+    <link rel="modulepreload" href="/js/ui/project-flip.js">
     <!-- contact form + easter egg: loaded on demand by main.js (not preloaded) -->
     <script type="module" src="/js/main.js"></script>
 </head>
@@ -733,6 +734,9 @@
                      PROYECTOS — franja oscura de borde a borde con slots.
                      Estados: data-status="en-desarrollo" (velado, con candado)
                               data-status="disponible"   (publicado)
+                     data-featured: tarjeta de dos caras (cristal claro, slot cuadrado): delante estado,
+                     versión, descripción y "Ver más"; detrás stack (.tags), código y changelog.
+                     Gira con js/ui/project-flip.js. Ejemplo: Vinnie. La versión se actualiza a mano.
                      Para publicar un proyecto: cambia data-status a "disponible",
                      cambia el texto de .project__state y añade sus enlaces:
                      <p class="project__links"><a href="…">Ver demo</a> <a href="…">Código</a></p>
@@ -752,10 +756,38 @@
 
                     <div class="projects-wrap">
                         <ul class="projects">
-                            <li class="project" data-status="en-desarrollo">
-                                <p class="project__state"><i class="icon-lock project__lock" aria-hidden="true"></i><span data-i18n="projects.inProgress">En desarrollo</span></p>
-                                <h3>Personal To-do</h3>
-                                <p class="project__desc" data-i18n="projects.comingSoon">Los detalles de este proyecto se publicarán cuando esté disponible.</p>
+                            <li class="project project--vinnie" data-status="disponible" data-featured>
+                                <!-- Two faces, flipped by js/ui/project-flip.js. The hidden one is inert. -->
+                                <div class="project__face project__face--front" id="vinnie-front">
+                                    <p class="project__state"><span class="project__dot" aria-hidden="true"></span><span data-i18n="projects.available">Disponible</span><span aria-hidden="true">·</span><span>v0.3.0</span></p>
+                                    <h3>Vinnie</h3>
+                                    <p class="project__desc" data-i18n="projects.vinnie.desc">Aplicación PWA de productividad personal para gestionar tareas y proyectos, con funcionamiento offline. Cada tarea cumplida es una pequeña victoria.</p>
+                                    <p class="project__links">
+                                        <a href="https://vinnie.jroa.win/" target="_blank" rel="noopener noreferrer"><i class="icon-arrow-up-right-from-square" aria-hidden="true"></i><span data-i18n="projects.openApp">Ver app</span><span class="visually-hidden" data-i18n="contact.newTab"> (se abre en una pestaña nueva)</span></a>
+                                        <button type="button" class="project__flip" aria-expanded="false" aria-controls="vinnie-back"><span data-i18n="projects.seeMore">Ver más</span><i class="icon-arrow-right" aria-hidden="true"></i></button>
+                                    </p>
+                                </div>
+                                <div class="project__face project__face--back" id="vinnie-back" inert>
+                                    <p class="project__state project__back-head">
+                                        <span data-i18n="projects.stack">Tecnologías</span>
+                                        <button type="button" class="project__flip" aria-expanded="true" aria-controls="vinnie-front"><i class="icon-chevron-left" aria-hidden="true"></i><span data-i18n="projects.back">Volver</span></button>
+                                    </p>
+                                    <ul class="tags project__stack">
+                                        <li>Vue 3</li>
+                                        <li>Vite</li>
+                                        <li>TypeScript</li>
+                                        <li data-i18n="projects.modernCss">CSS moderno</li>
+                                        <li>Dexie.js</li>
+                                        <li>IndexedDB</li>
+                                        <li>PWA (Workbox)</li>
+                                        <li>Vitest</li>
+                                        <li>Cloudflare Pages</li>
+                                    </ul>
+                                    <p class="project__links">
+                                        <a href="https://github.com/juanjaroa/Personal-To-do" target="_blank" rel="noopener noreferrer"><i class="icon-github" aria-hidden="true"></i><span data-i18n="projects.code">Código</span><span class="visually-hidden" data-i18n="contact.newTab"> (se abre en una pestaña nueva)</span></a>
+                                        <a href="https://github.com/juanjaroa/Personal-To-do/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer"><span>Changelog</span><span class="visually-hidden" data-i18n="contact.newTab"> (se abre en una pestaña nueva)</span></a>
+                                    </p>
+                                </div>
                             </li>
                             <li class="project" data-status="en-desarrollo">
                                 <p class="project__state"><i class="icon-lock project__lock" aria-hidden="true"></i><span data-i18n="projects.inProgress">En desarrollo</span></p>

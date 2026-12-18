@@ -20,6 +20,7 @@ import "./ui/edge-fade.js";
 import "./ui/offscreen-pause.js";
 import "./ui/copy-text.js";
 import "./ui/mailto-new-tab.js";
+import "./ui/project-flip.js";
 
 // Contact form: loaded when the form gets close to the viewport, or on focus
 // (keyboard users jumping straight to it), whichever comes first.

@@ -190,7 +190,17 @@
 	"projects": {
 		"title": "Projects",
 		"inProgress": "In progress",
-		"comingSoon": "Details about this project will be shared once it's ready."
+		"comingSoon": "Details about this project will be shared once it's ready.",
+		"available": "Available",
+		"openApp": "Open app",
+		"code": "Code",
+		"modernCss": "Modern CSS",
+		"seeMore": "See more",
+		"back": "Back",
+		"stack": "Tech stack",
+		"vinnie": {
+			"desc": "A personal productivity PWA to manage tasks and projects, with offline support. Every completed task is a small victory."
+		}
 	},
 	"contact": {
 		"title": "Contact",

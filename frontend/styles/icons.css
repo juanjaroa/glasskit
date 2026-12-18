@@ -13,7 +13,7 @@
   font-weight: 400;
   /* block: never show the private-use characters with a fallback font */
   font-display: block;
-  src: url("https://dev.iconly.io/public/r9DjpOCUlamk/iconly.woff2?1797445027428") format("woff2");
+  src: url("https://dev.iconly.io/public/r9DjpOCUlamk/iconly.woff2?1797623062674") format("woff2");
 }
 
 /* Codes for icons drawn by CSS in ::before / ::after:
@@ -59,3 +59,4 @@
 .icon-lock:before { content: "\e00f"; }
 .icon-location-dot:before { content: "\e010"; }
 .icon-check:before { content: "\e011"; }
+.icon-arrow-up-right-from-square:before { content: "\e012"; }

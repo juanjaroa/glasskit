@@ -1276,9 +1276,201 @@
   .project__links {
     display: flex;
     flex-wrap: wrap;
-    gap: 1rem;
+    gap: 0.25rem 1rem;
     margin: 0.5rem 0 0;
     font-size: var(--fs-8);
+  }
+
+  /* ---------- Featured project (data-featured): two-faced glass card ----------
+     Same square slot as the others (full row with 2 columns). Front: state, title, description, app
+     link and "Ver más"; back: stack, code and changelog. js/ui/project-flip.js
+     sets [data-flipped] and makes the hidden face inert.
+     Both faces share one grid cell, so the card is as tall as the taller one.
+     Each face turns on its own (perspective in its transform) instead of a
+     preserve-3d parent: backdrop-filter breaks inside preserve-3d.
+     Glass leaning to white: translucent gradient, bright edge, soft shadow;
+     the same recipe, dimmer, in dark. Local tokens, as in the band.
+     ".projects" in the selectors: they must beat the published and hover
+     rules further down. --brand: the project's own color. */
+  .projects .project[data-featured] {
+    --accent-color: #1d1d22;
+    --text-muted: rgba(29, 29, 34, 0.7);
+    --line-color: rgba(0, 0, 0, 0.12);
+    --form-surface: rgba(255, 255, 255, 0.45);
+    --link-color: var(--accent-color);
+    --brand: #15803d;
+    --face-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.62));
+    --face-border: rgba(255, 255, 255, 0.85);
+    --face-shine: rgba(255, 255, 255, 0.95);
+    --face-shadow: rgba(0, 0, 0, 0.2);
+
+    display: grid;
+    padding: 0;
+    overflow: visible;
+    color: var(--accent-color);
+    background: none;
+    border: 0;
+
+    &:hover {
+      background: none;
+      box-shadow: none;
+    }
+
+    .dark & {
+      --accent-color: rgb(238, 238, 242);
+      --text-muted: rgba(238, 238, 242, 0.74);
+      --line-color: rgba(255, 255, 255, 0.18);
+      --form-surface: rgba(255, 255, 255, 0.08);
+      --brand: #4ade80;
+      --face-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.09));
+      --face-border: rgba(255, 255, 255, 0.26);
+      --face-shine: rgba(255, 255, 255, 0.3);
+      --face-shadow: rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  .project__face {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+    padding: 1.25rem;
+    background: var(--face-bg);
+    border: 1px solid var(--face-border);
+    border-radius: var(--radius-card);
+    box-shadow:
+      inset 0 1px 0 var(--face-shine),
+      0 12px 32px -8px var(--face-shadow);
+    -webkit-backdrop-filter: blur(14px) saturate(1.3);
+    backdrop-filter: blur(14px) saturate(1.3);
+    backface-visibility: hidden;
+    transform: perspective(60rem) rotateY(0deg);
+    transition:
+      transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+      opacity 0.3s ease;
+
+    h3 {
+      margin: auto 0 0;
+    }
+  }
+
+  /* back waits turned away; [data-flipped] swaps the two */
+  .project__face--back {
+    transform: perspective(60rem) rotateY(180deg);
+  }
+  .project[data-flipped] {
+    .project__face--front {
+      transform: perspective(60rem) rotateY(-180deg);
+    }
+    .project__face--back {
+      transform: perspective(60rem) rotateY(0deg);
+    }
+  }
+
+  /* reduced motion: a crossfade instead of the turn */
+  @media (prefers-reduced-motion: reduce) {
+    .project__face,
+    .project__face--back,
+    .project[data-flipped] .project__face {
+      transform: none;
+    }
+    .project__face--back,
+    .project[data-flipped] .project__face--front {
+      opacity: 0;
+    }
+    .project[data-flipped] .project__face--back {
+      opacity: 1;
+    }
+  }
+
+  /* whole description, smaller, no 2-line clamp */
+  .content-wrapper .project[data-featured] .project__desc {
+    display: block;
+    min-height: 0;
+    font-size: var(--fs-9);
+    line-height: 1.45;
+  }
+
+  /* back: label + "Volver" on one line, stack, links at the bottom */
+  .project__back-head {
+    justify-content: space-between;
+  }
+
+  .content-wrapper .project__stack {
+    gap: 0.25rem;
+    margin: 0;
+
+    li {
+      min-height: 1.35rem;
+      padding: 0.05rem 0.5rem;
+      font-size: calc(var(--fs-9) * 0.92);
+    }
+  }
+
+  .project__dot {
+    width: 0.55em;
+    height: 0.55em;
+    border-radius: 50%;
+    background: var(--brand);
+  }
+
+  /* links and flip buttons share one look: icon + underlined text */
+  .project[data-featured] .project__links {
+    margin: 0;
+    align-items: center;
+  }
+  .project[data-featured] .project__face--back .project__links {
+    margin-top: auto;
+  }
+
+  .project[data-featured] :is(.project__links a, .project__flip) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    padding: 0;
+    font: inherit;
+    font-weight: 500;
+    color: var(--accent-color);
+    background: none;
+    border: 0;
+    cursor: pointer;
+    transition: color 0.2s ease;
+    /* underline on the text only, not under the icon and the gap */
+    text-decoration: none;
+
+    span:not(.visually-hidden) {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+      text-underline-offset: 0.22em;
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: var(--brand);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+  }
+
+  /* 2 columns (phones): a half-width slot is too narrow for the card, so it
+     takes the whole row at its own height; square again from 3 columns */
+  @container (min-width: 18rem) and (max-width: 33.99rem) {
+    .projects .project[data-featured] {
+      grid-column: 1 / -1;
+      min-height: 0;
+    }
+  }
+
+  .project__flip i {
+    font-size: 0.85em;
+  }
+  .project__back-head .project__flip {
+    font-size: inherit;
   }
 
   /* ---------- Locked state: dimmed title, veiled description ---------- */

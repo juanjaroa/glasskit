@@ -429,6 +429,7 @@
                     <div class="kit-tile"><i class="icon-location-dot" aria-hidden="true"></i><span class="kit-token">icon-location-dot</span><span class="kit-live">ubicación</span></div>
                     <div class="kit-tile"><i class="icon-lock" aria-hidden="true"></i><span class="kit-token">icon-lock</span><span class="kit-live">slots bloqueados</span></div>
                     <div class="kit-tile"><i class="icon-check" aria-hidden="true"></i><span class="kit-token">icon-check</span><span class="kit-live">envío correcto</span></div>
+                    <div class="kit-tile"><i class="icon-arrow-up-right-from-square" aria-hidden="true"></i><span class="kit-token">icon-arrow-up-right-from-square</span><span class="kit-live">app en vivo</span></div>
                     <div class="kit-tile"><i class="icon-exclamation" aria-hidden="true"></i><span class="kit-token">icon-exclamation</span><span class="kit-live">error</span></div>
                     <div class="kit-tile"><i class="icon-info" aria-hidden="true"></i><span class="kit-token">icon-info</span><span class="kit-live">aviso</span></div>
                     <div class="kit-tile"><i class="icon-plus" aria-hidden="true"></i><span class="kit-token">icon-plus</span><span class="kit-live">sin uso aún</span></div>
@@ -1305,6 +1306,25 @@ toggle.addEventListener("change", () => {
                         <p class="project__links"><a href="…">Ver demo</a> <a href="…">Código</a></p>
                     </li>
                 </template>
+
+                <template data-kit-recipe="HTML · proyecto destacado (dos caras, gira con js/ui/project-flip.js)">
+                    <li class="project" data-status="disponible" data-featured>
+                        <div class="project__face project__face--front" id="nombre-front">
+                            <p class="project__state"><span class="project__dot" aria-hidden="true"></span><span>Disponible</span><span aria-hidden="true">·</span><span>v1.0.0</span></p>
+                            <h3>Nombre del proyecto</h3>
+                            <p class="project__desc">Descripción completa, en tamaño pequeño.</p>
+                            <p class="project__links"><a href="…"><i class="icon-arrow-up-right-from-square" aria-hidden="true"></i><span>Ver app</span></a> <button type="button" class="project__flip" aria-expanded="false" aria-controls="nombre-back"><span>Ver más</span><i class="icon-arrow-right" aria-hidden="true"></i></button></p>
+                        </div>
+                        <div class="project__face project__face--back" id="nombre-back" inert>
+                            <p class="project__state project__back-head"><span>Tecnologías</span> <button type="button" class="project__flip" aria-expanded="true" aria-controls="nombre-front"><i class="icon-chevron-left" aria-hidden="true"></i><span>Volver</span></button></p>
+                            <ul class="tags project__stack"><li>Tecnología</li> <li>Tecnología</li></ul>
+                            <p class="project__links"><a href="…"><i class="icon-github" aria-hidden="true"></i><span>Código</span></a> <a href="…"><span>Changelog</span></a></p>
+                        </div>
+                    </li>
+                </template>
+                <!-- La cara oculta lleva inert (sin JS se queda la de delante). Color del punto y del hover:
+                     --brand (hoy, el verde de Vinnie en .project[data-featured]). Para otro proyecto, una
+                     clase propia: .project--nombre { --brand: …; } en layout.css. -->
 
                 <h4 class="kit-sub">Nivel de habilidad nuevo</h4>
                 <template data-kit-recipe="CSS · pasos">
